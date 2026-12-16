@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نماذج اختبار تجريبية — Cloud Computing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif;
+  --font-en:"IBM Plex Sans",system-ui,sans-serif;
+  --font-paper:"IBM Plex Serif",Georgia,serif;
+  --bg:#eef0f5; --surface:#fff; --surface-2:#f4f6fa; --paper:#fffdf8;
+  --ink:#18202f; --ink-2:#44506a; --ink-3:#6b7690; --line:#dde2ee; --rule:#c9ccd4;
+  --l1:#2563eb; --l3:#0d9488; --l4:#7c3aed; --acc:#0d9488;
+  --ok:#15803d; --ok-bg:#e8f6ed; --bad:#b91c1c; --bad-bg:#fdecec; --warn:#b45309; --warn-bg:#fff4e0;
+  --radius:14px; --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+}
+[data-theme="dark"]{
+  --bg:#0f1420; --surface:#161d2c; --surface-2:#1c2538; --paper:#1a2131;
+  --ink:#e8ecf5; --ink-2:#b9c2d6; --ink-3:#8b96ae; --line:#2a3550; --rule:#36415c;
+  --ok:#4ade80; --ok-bg:#12301f; --bad:#f87171; --bad-bg:#3a1717; --warn:#fbbf24; --warn-bg:#35280f;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);font-size:17px;line-height:1.75;color:var(--ink);background:var(--bg)}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.en,[lang="en"]{font-family:var(--font-en)}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .bar{max-width:1080px;margin:auto;display:flex;align-items:center;gap:.8rem;padding:.55rem 1rem;flex-wrap:wrap}
+.brand{font-weight:700;display:flex;gap:.5rem;align-items:center;text-decoration:none;white-space:nowrap}
+.brand .logo{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--l1),var(--l4));color:#fff}
+.tabs{display:flex;gap:.3rem;flex-wrap:wrap;margin-inline-start:auto}
+.tab{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);padding:.3rem .8rem;border-radius:999px;font-size:.9rem;font-weight:500}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.tab .dot{display:inline-block;width:.55em;height:.55em;border-radius:50%;margin-inline-end:.35em;vertical-align:middle}
+.icon-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:10px;padding:.25rem .6rem}
+.home-link{font-size:.88rem;color:var(--ink-3);text-decoration:none}
+.home-link:hover{color:var(--ink)}
+
+main{max-width:1080px;margin:auto;padding:1.4rem 1rem 5rem}
+.panel{display:none}
+.panel.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ---------- intro / analysis ---------- */
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1.5rem;box-shadow:var(--shadow);margin-bottom:1.2rem}
+.hero h1{margin:0 0 .3rem;font-size:1.6rem;line-height:1.4}
+.hero p{margin:.3rem 0;color:var(--ink-2)}
+.grid{display:grid;gap:1rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;box-shadow:var(--shadow)}
+.card h3{margin:0 0 .5rem;font-size:1.08rem}
+.card ul,.card ol{margin:.3rem 0;padding-inline-start:1.2rem}
+.card li{margin:.25rem 0}
+h2.sec{font-size:1.25rem;margin:2rem 0 .8rem;display:flex;align-items:center;gap:.5rem}
+h2.sec::before{content:"";width:6px;height:1.2em;border-radius:3px;background:var(--acc)}
+table.t{width:100%;border-collapse:collapse;font-size:.95rem;background:var(--surface);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+.t th,.t td{padding:.55rem .75rem;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.t th{background:var(--surface-2);font-weight:600;color:var(--ink-2)}
+.t tr:last-child td{border-bottom:0}
+.num{font-family:var(--font-en);font-weight:700}
+.rule-box{border-inline-start:4px solid var(--acc);background:var(--surface);border-radius:10px;padding:.8rem 1rem;margin:.6rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line)}
+.rule-box b{color:var(--acc)}
+.ex{direction:ltr;text-align:start;font-family:var(--font-en);background:var(--surface-2);border-radius:8px;padding:.35rem .7rem;margin:.35rem 0;font-size:.92rem;unicode-bidi:isolate}
+.tag{display:inline-block;font-size:.78rem;padding:.05rem .55rem;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2);font-weight:500}
+.model-cards .card{border-top:5px solid var(--c);cursor:pointer;transition:transform .15s}
+.model-cards .card:hover{transform:translateY(-2px)}
+.model-cards .big{font-family:var(--font-en);font-size:2rem;font-weight:700;color:var(--c);line-height:1}
+
+/* ---------- exam paper ---------- */
+.toolbar{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:.9rem}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:.45rem 1rem;font-weight:500}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.timer{font-family:var(--font-en);font-weight:700;font-size:1.1rem;padding:.35rem .9rem;border-radius:10px;background:var(--surface);border:1px solid var(--line);direction:ltr;unicode-bidi:isolate;min-width:5.5em;text-align:center}
+.timer.low{color:var(--bad);border-color:var(--bad)}
+.score{margin-inline-start:auto;font-weight:700;padding:.35rem 1rem;border-radius:10px;background:var(--ink);color:var(--surface);display:none}
+.score.show{display:inline-block}
+.score .en{font-size:1.15rem}
+
+.paper{background:var(--paper);border:1px solid var(--rule);box-shadow:var(--shadow);border-radius:4px;padding:1.2rem 1.3rem 1.6rem}
+.p-head{display:grid;grid-template-columns:1fr auto 1fr;gap:1rem;align-items:center;border:1px solid var(--rule);padding:.6rem .9rem;font-size:.9rem}
+.p-head .mid{text-align:center;line-height:1.6}
+.p-head .mid b{display:block;font-size:1rem}
+.p-head .fields{color:var(--ink-3);line-height:2}
+.p-head .badge{justify-self:end;font-family:var(--font-en);font-weight:700;border:2px solid var(--c);color:var(--c);border-radius:8px;padding:.2rem .6rem;text-align:center;line-height:1.3}
+.p-head .badge small{display:block;font-family:var(--font);font-weight:500;font-size:.72rem}
+.p-instr{text-align:center;font-weight:700;font-size:.92rem;margin:.6rem 0 .8rem}
+.qtable{width:100%;border-collapse:collapse;border:1px solid var(--rule)}
+.qtable > tbody > tr > td{border:1px solid var(--rule);vertical-align:top}
+.qtable td.qn,.qtable td.qm{width:2.6rem;text-align:center;font-family:var(--font-en);font-weight:700;padding-top:.8rem;color:var(--ink-2)}
+.qbody{direction:ltr;text-align:start;font-family:var(--font-paper);padding:.6rem 1rem .9rem;unicode-bidi:isolate}
+.qbody h4{font-family:var(--font-en);margin:.1rem 0 .5rem;font-size:.98rem;text-decoration:underline;text-underline-offset:3px}
+.item{margin:.55rem 0 .9rem;padding:.45rem .6rem;border-radius:8px;transition:background .2s}
+.item .stem{font-size:1.02rem;line-height:1.6}
+.item .stem .n{font-family:var(--font-en);font-weight:700;margin-inline-end:.35rem}
+.tf-choices,.opts{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.35rem}
+.opts{flex-direction:column;gap:.25rem;margin-inline-start:1.2rem}
+.choice{display:flex;align-items:center;gap:.5rem;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:.2rem .7rem;font-family:var(--font-en);font-size:.95rem;cursor:pointer;user-select:none}
+.choice input{accent-color:var(--acc);margin:0}
+.choice:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--surface))}
+.opts .choice{width:fit-content;min-width:15rem}
+.fill-in{font-family:var(--font-en);font-size:1rem;border:0;border-bottom:2px dashed var(--ink-3);background:transparent;color:var(--ink);padding:0 .3rem;min-width:9rem;width:12rem;text-align:center}
+.fill-in:focus{outline:none;border-bottom-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,transparent)}
+textarea.essay{width:100%;min-height:9rem;margin-top:.5rem;border:1px solid var(--line);border-radius:8px;padding:.6rem .8rem;font-family:var(--font-en);font-size:.98rem;line-height:1.6;background:var(--surface);color:var(--ink);resize:vertical;direction:ltr}
+.lines{background-image:repeating-linear-gradient(transparent 0 1.55rem,var(--line) 1.55rem 1.6rem);background-position:0 .55rem}
+
+/* graded states */
+.item.ok{background:var(--ok-bg)}
+.item.bad{background:var(--bad-bg)}
+.choice.right{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.choice.wrong{border-color:var(--bad);text-decoration:line-through}
+.fb{display:none;direction:rtl;text-align:start;font-family:var(--font);font-size:.92rem;margin-top:.5rem;border-top:1px dashed var(--line);padding-top:.45rem;color:var(--ink-2)}
+.graded .fb{display:block}
+.fb .verdict{font-weight:700}
+.ok .fb .verdict{color:var(--ok)}
+.bad .fb .verdict{color:var(--bad)}
+.fb .ans{font-family:var(--font-en);font-weight:600;color:var(--ink);direction:ltr;unicode-bidi:isolate}
+.fb .src{display:inline-block;margin-top:.2rem;font-size:.8rem;color:var(--ink-3)}
+.model-ans{display:none;margin-top:.7rem;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+.graded .model-ans{display:block}
+.model-ans .ma-en{direction:ltr;text-align:start;font-family:var(--font-en);padding:.7rem .9rem;font-size:.95rem;line-height:1.65;border-bottom:1px solid var(--line)}
+.model-ans .ma-en p{margin:.3rem 0}
+.model-ans .ma-ar{direction:rtl;text-align:start;font-family:var(--font);padding:.7rem .9rem;font-size:.92rem}
+.rubric{list-style:none;padding:0;margin:.4rem 0 0}
+.rubric li{display:flex;gap:.5rem;align-items:flex-start;padding:.25rem 0}
+.rubric input{margin-top:.45rem;accent-color:var(--ok);width:1.05rem;height:1.05rem}
+.rubric .pts{font-family:var(--font-en);font-weight:700;color:var(--ink-3);margin-inline-start:auto;white-space:nowrap}
+.essay-score{font-weight:700;color:var(--acc)}
+.p-foot{display:flex;justify-content:space-between;margin-top:1rem;font-size:.95rem;color:var(--ink-2)}
+
+/* bank */
+.bank{margin-top:1.6rem}
+.bank h3{font-size:1.1rem;margin:1.2rem 0 .5rem}
+.bank details{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:.4rem 0;padding:.5rem .9rem}
+.bank summary{cursor:pointer;list-style:none;display:flex;gap:.6rem;align-items:baseline}
+.bank summary::-webkit-details-marker{display:none}
+.bank summary .q{direction:ltr;text-align:start;font-family:var(--font-en);flex:1;unicode-bidi:isolate}
+.bank summary .k{font-size:.75rem;color:var(--ink-3);white-space:nowrap}
+.bank details[open] summary{margin-bottom:.4rem}
+.bank .a{border-top:1px dashed var(--line);padding-top:.4rem;font-size:.93rem;color:var(--ink-2)}
+.bank .a .en{font-weight:600;color:var(--ok)}
+
+.orig .item{background:transparent}
+.orig .ans-line{direction:rtl;text-align:start;font-family:var(--font);font-size:.93rem;margin-top:.3rem}
+.orig .ans-line .en{font-weight:700;color:var(--ok)}
+.orig .flag{color:var(--bad);font-weight:700}
+
+@media (max-width:640px){
+  .p-head{grid-template-columns:1fr;text-align:center}
+  .p-head .badge{justify-self:center}
+  .qtable td.qn,.qtable td.qm{width:1.8rem;font-size:.85rem}
+  .qbody{padding:.5rem .5rem .8rem}
+  .opts{margin-inline-start:0}
+}
+@media print{
+  .top,.toolbar,.bank,.no-print{display:none!important}
+  body{background:#fff}
+  main{padding:0}
+  .panel{display:none!important}
+  .panel.active{display:block!important}
+  .paper{box-shadow:none;border:0}
+}
+.ready{direction:rtl;text-align:start;font:1rem/1.75 var(--font);color:var(--ink-2);overflow-wrap:anywhere}
+.ready p,.solutions h3{font:1.07rem/1.65 var(--font-en);direction:ltr;unicode-bidi:isolate;text-align:start;color:var(--ink);margin:.6rem 0}
+.solutions h3{font-weight:700}
+.ready a{display:inline-block;color:var(--ok);font-size:.9rem;text-decoration:underline}
+.solutions article{background:var(--surface);padding:1rem;margin:.75rem 0 1.25rem;border:1px solid var(--line);border-radius:12px;break-inside:avoid}
+.solutions{max-width:820px;margin:auto}
+@media print{.solutions h2,.solutions b{break-after:avoid}.solutions article{padding:.5rem}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="index.html"><span class="logo">☁</span><span>نماذج اختبار تجريبية <span class="en" style="font-weight:500;color:var(--ink-3)">Cloud Computing</span></span></a>
+    <nav class="tabs" role="tablist" id="tabs"></nav>
+    <button class="icon-btn" id="themeBtn" title="الوضع الليلي">◐</button>
+    <a class="home-link" href="index.html">موقع المذاكرة</a>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<script>
+/* =====================================================================
+   البيانات: 4 نماذج على نفس هيكل اختبار الدكتورة رؤى البناء
+   Q1 صح/خطأ ×2 (2) · Q2 اختيار ×2 (2) · Q3 أكمل الفراغ ×2 (3) · Q4 مقالي (3) = 10
+   ===================================================================== */
+const L12 = "⁦1+2⁩";
+const EXAMS = [
+{
+  id:"m1", color:"var(--l3)", code:"1", short:"النموذج 1", focus:"المحاضرة 3",
+  title:"نموذج 1 — تركيز على المحاضرة 3 (Deployment Models)",
+  why:"المحاضرة 3 جاء منها نصف الاختبار النصفي تقريبًا، لذلك هذا النموذج يغطي ما لم يُسأل عنه بعد: Cloud Burst وEdge وAPI Gateway وطبقات المعمارية وCAPEX/OPEX، ومقارنة Hybrid مع Multi-Cloud.",
+  items:[
+    {sec:"tf", q:"An API Gateway acts as a centralized entry point for services, managing access, security, and routing.", a:true,
+     why:"نص الشريحة حرفيًا. لاحظ أن الدكتورة تضع جملة صحيحة كما هي في الشريحة، وجملة أخرى مقلوبة.", src:"Lec 3 · Integration Patterns"},
+    {sec:"tf", q:"A private cloud is generally more elastic than a public cloud because its resources are dedicated to a single organization.", a:false,
+     why:"العكس: من عيوب الـ Private «less elastic than public». تخصيص الموارد يعطي تحكمًا وأداءً متوقعًا، لا مرونة. والتوسع فيها يحتاج شراء أو تركيب عتاد.", src:"Lec 3 · Private Cloud: Pros and Cons"},
+    {sec:"mcq", q:"A retail company's on-premises servers reach full capacity during holiday sales. Which pattern temporarily expands the workload to the public cloud?",
+     opts:["Edge Processing","Cloud Burst","Data Federation","API Gateway"], a:1,
+     why:"Cloud Burst: «Temporarily expands workloads to the cloud when on-premises resources reach capacity». الكلمات المفتاحية في السؤال: temporarily وcapacity.", src:"Lec 3 · Edge Processing and Cloud Burst"},
+    {sec:"mcq", q:"Which layer of the cloud architecture acts as an interface between the resources and the user (cloud OS) and handles scheduling and provisioning?",
+     opts:["User/Client Layer","Network Layer","Cloud Management Layer","Hardware Resource Layer"], a:2,
+     why:"Layer 3 (Cloud Management Layer) برمجية تعمل كواجهة بين الموارد والمستخدم (cloud OS)، وتدير الـ scheduling والـ provisioning والـ optimization والـ governance.", src:"Lec 3 · Cloud Architecture (4 Layers)"},
+    {sec:"fill", pre:"", post:" performs data analysis near the source (e.g., IoT devices) to reduce latency and bandwidth usage.",
+     accept:["edge processing","edge","edge computing"], show:"Edge Processing",
+     why:"المعالجة قرب المصدر لتقليل الـ latency والـ bandwidth. كلمة IoT في السؤال تكفي للتعرف عليه.", src:"Lec 3 · Integration Patterns"},
+    {sec:"fill", pre:"One of the primary criteria for choosing a deployment model is the cost model preference: Capital Expenditure (CAPEX) vs ", post:".",
+     accept:["opex","operational expenditure","operating expenditure","operational expenditure (opex)","opex (operational expenditure)"], show:"Operational Expenditure (OPEX)",
+     why:"معايير الاختيار الأربعة: data sensitivity & compliance، وload pattern & scalability، وcost model (CAPEX vs OPEX)، وoperational capabilities & vendor strategy.", src:"Lec 3 · Choosing a Model: Primary Criteria"},
+    {sec:"essay", q:"Explain the fundamental difference between Hybrid Cloud and Multi-Cloud. When is a Multi-Cloud strategy the better option despite its operational complexity?",
+     ready:"A hybrid cloud combines private and public clouds with orchestration between them. Multi-cloud uses services from multiple public cloud providers. Hybrid cloud combines deployment types, while multi-cloud combines providers. Multi-cloud is preferable when avoiding vendor lock-in or choosing the best service from each provider outweighs the extra integration cost and operational complexity.",hint:"في Hybrid نربط الخاص بالعام. في Multi-Cloud نستخدم أكثر من مزوّد عام. اختم بسبب يبرّر التعقيد مثل تقليل الاعتماد على مزوّد واحد.",link:"lec3.html#hybrid",
+     model:`<p><b>Hybrid Cloud</b> is a combination of <b>private and public clouds</b> with orchestration (secure integration) between them. It keeps sensitive data on-premises and bursts to the public cloud for scale.</p>
+<p><b>Multi-Cloud</b> means using services from <b>multiple public cloud providers</b> simultaneously, to avoid vendor lock-in and use best-of-breed services.</p>
+<p><b>Fundamental difference:</b> hybrid mixes <i>different deployment types</i> (private + public), while multi-cloud mixes <i>several public providers</i>. Hybrid is mainly about control and compliance; multi-cloud is about reducing dependency on one vendor.</p>
+<p><b>Multi-Cloud is better when:</b> the organization must avoid vendor lock-in, needs the best service for each function, wants to improve resilience and negotiation leverage, or is a global company needing geographic or functional distribution. This is worth the price of operational complexity, higher integration cost and fragmented visibility.</p>`,
+     ar:"الخلاصة للحفظ: Hybrid = خاصة + عامة (أنواع مختلفة). Multi = أكثر من مزوّد عام (نوع واحد، مزوّدون متعددون). والسؤال الثاني «متى يكون أفضل؟» يُجاب بالمزايا: lock-in، وbest-of-breed، وresilience، وnegotiation leverage، والتوزيع الجغرافي.",
+     rubric:[["تعريف Hybrid: دمج private + public مع orchestration/secure integration",.75],["تعريف Multi-Cloud: خدمات من عدة مزوّدين عامّين في وقت واحد",.75],["ذكر الفرق الجوهري صراحةً (أنواع نشر مختلفة مقابل مزوّدين عامّين متعددين، والهدف من كلٍّ منهما)",.75],["متى يكون Multi أفضل: تجنّب lock-in، أفضل خدمة لكل وظيفة، resilience، negotiation، توزيع جغرافي، رغم التعقيد",.75]],
+     src:"Lec 3 · Slides 14–17"}
+  ],
+  bank:[
+    {t:"tf", q:"Community cloud offers extremely high scalability compared to other deployment models.", a:"False", ar:"Limited: تعتمد على قدرة المجتمع على الاستثمار والتوسع جماعيًا."},
+    {t:"tf", q:"Rearchitect / Replace offers the most long-term benefits but requires more time and resources.", a:"True", ar:"نص الشريحة."},
+    {t:"tf", q:"Data Replication copies data from one system to another, ensuring availability in multiple locations.", a:"True", ar:"عكسه Federation، أي الوصول دون نسخ."},
+    {t:"tf", q:"In the network layer, the connection is primarily a LAN in the case of a public cloud.", a:"False", ar:"Internet للعامة وLAN للخاصة."},
+    {t:"tf", q:"Hybrid cloud integration may introduce latency.", a:"True", ar:"جدول المقارنة الثاني، عمود Performance."},
+    {t:"mcq", q:"A bank handling regulated data needs full control over network, encryption, access and data location. Which deployment model fits best? (Public / Private / Multi-Cloud / Community)", a:"Private Cloud", ar:"Highest security level with full control. مناسبة للبنوك والجهات الحكومية."},
+    {t:"mcq", q:"A startup needs high scalability with low upfront cost for a web application. Which model? (Private / Public / Community / Hybrid)", a:"Public Cloud", ar:"Ideal for startups, web applications, and dynamic scaling."},
+    {t:"mcq", q:"Which connectivity options are key considerations for a hybrid cloud? (VPN & Direct Connect / CDN & DNS / IAM & MFA / SIEM & logs)", a:"VPN, Direct Connect", ar:"إلى جانب bandwidth وlatency."},
+    {t:"mcq", q:"Several hospitals with common regulatory needs want to share infrastructure costs. Which model? (Public / Private / Community / Multi-Cloud)", a:"Community Cloud", ar:"Healthcare networks، والتحالفات الحكومية، والمؤسسات التعليمية."},
+    {t:"fill", q:"A deployment model defines where and how cloud resources are provisioned and who ____ them.", a:"manages", ar:"ويحدد control وisolation وoperational responsibility."},
+    {t:"fill", q:"____ is the process of making logical components of resources over the existing physical resources.", a:"Virtualization", ar:"المكوّن الرابع من مكونات المعمارية الخمسة."},
+    {t:"fill", q:"The Back End consists of services, management, and ____.", a:"Infrastructure", ar:"والـ Front End: browser أو app."},
+    {t:"fill", q:"Indirect TCO costs include staff, training, migration, and ____.", a:"integration", ar:"والمباشرة: compute وstorage وnetwork، ثم data transfer وegress."},
+    {t:"fill", q:"Legal/regulatory constraints on where data may reside are called data ____ & sovereignty.", a:"residency", ar:"وتؤثر على اختيار النموذج وعلى نقل البيانات عبر الحدود."},
+    {t:"essay",q:"Compare an API Gateway and a Message Bus. Which one is more suitable for event-driven communication?",a:"An API Gateway is a centralized entry point that manages access, security and routing for services. A Message Bus enables asynchronous communication between systems. A Message Bus is more suitable for event-driven communication because the sender can publish an event without waiting for the receiver to finish processing it.",ar:"اربط نقطة الدخول وتوجيه الطلبات بالبوابة، والاتصال غير المتزامن بين الأنظمة بناقل الرسائل.",src:"Lec 3 · Slide 23",link:"lec3.html#integration"},
+    {t:"essay", q:"Explain the difference between Data Replication and Data Federation.",a:"Data replication copies data from one system to another so it is available in multiple locations. Data federation accesses data from multiple sources and presents a unified view without duplicating it. The key difference is whether a separate copy is created.",ar:"ركّز على وجود نسخة إضافية في Replication، مقابل عرض موحّد من المصادر في Federation.",src:"Lec 3 · Slide 23",link:"lec3.html#integration"},
+    {t:"essay", q:"Describe the four layers of cloud architecture.",a:"The User/Client Layer is where the user initiates the connection. The Network Layer connects the user to the cloud. The Cloud Management Layer schedules, provisions and optimizes resources and enforces governance. The Hardware Resource Layer contains the physical servers, storage and network components.",ar:"تتبّع الطلب من المستخدم إلى الشبكة، ثم إدارة الموارد، ثم العتاد الفعلي.",src:"Lec 3 · Slide 5",link:"lec3.html#layers"},
+    {t:"essay", q:"Compare public and private cloud in terms of control, cost and scalability.",a:"A public cloud uses shared infrastructure operated by a provider. It offers low upfront costs and high elasticity, but customers have less control. A private cloud dedicates resources to one organization. It offers greater control, but usually costs more to operate and is less elastic than a public cloud.",ar:"قارن بالترتيب نفسه في الحالتين. اذكر التحكم والتكلفة وسهولة التوسع.",src:"Lec 3 · Slides 10–13, 18–19",link:"lec3.html#table2"}
+  ]
+},
+{
+  id:"m2", color:"var(--l1)", code:"2", short:"النموذج 2", focus:"المحاضرة "+L12,
+  title:"نموذج 2 — تركيز على المحاضرة "+L12+" (Fundamentals & Security)",
+  why:"المحاضرة "+L12+" هي الأطول (24 شريحة)، ومليئة بجمل قصيرة تصلح للصح والخطأ والفراغات، مثل stateful/stateless وcustomer-side وSIEM وsegmentation. والدكتورة سألت منها بالفعل عن least privilege والـ containers.",
+  items:[
+    {sec:"tf", q:"Security groups are stateless, while network ACLs (NACLs) are stateful.", a:false,
+     why:"مقلوبة: Security groups (stateful) وNACLs (stateless). هذا النوع من القلب هو فخ الدكتورة المفضل.", src:"Lec "+L12+" · Virtual Networks and Segmentation"},
+    {sec:"tf", q:"Misconfigurations in the cloud are usually on the provider side.", a:false,
+     why:"الشريحة: «Misconfigurations are usually customer-side». العميل مسؤول عن الـ OS والتطبيقات والبيانات والإعدادات والـ IAM.", src:"Lec "+L12+" · Where Security Lives"},
+    {sec:"mcq", q:"A company wants to store large amounts of unstructured files such as images, videos and backups. Which storage type is the best fit?",
+     opts:["Block storage (EBS)","Object storage (S3)","File storage (NFS)","Cache"], a:1,
+     why:"Object (S3) for blobs. أما Block (EBS) فللأقراص، وFile (NFS) للمجلدات المشتركة، وmanaged DBs للبيانات المهيكلة.", src:"Lec "+L12+" · Object, Block, File, DB, Cache"},
+    {sec:"mcq", q:"An online store's resources automatically scale out during peak traffic and scale back in afterward. Which essential characteristic does this describe?",
+     opts:["Measured service","Resource pooling","Rapid elasticity","Broad network access"], a:2,
+     why:"Rapid elasticity: توسّع وانكماش سريع حسب الحمل. أما Measured service فهي القياس والفوترة، وResource pooling مشاركة الموارد بين العملاء.", src:"Lec "+L12+" · Five Essential Characteristics"},
+    {sec:"fill", pre:"Security logs should be forwarded to a ", post:" for detection and forensic readiness.",
+     accept:["siem","security information and event management","siem system","security information & event management"], show:"SIEM",
+     why:"Security Information and Event Management. ومعها: حدّد مدة الاحتفاظ (retention) وصلاحيات الوصول.", src:"Lec "+L12+" · Logs, Metrics, Traces, SIEM"},
+    {sec:"fill", pre:"In virtual networks, use ", post:" to limit blast radius.",
+     accept:["segmentation","network segmentation","segmentations"], show:"segmentation",
+     why:"تقسيم الشبكة إلى subnets (public/private) يحصر أثر أي اختراق في جزء صغير.", src:"Lec "+L12+" · Virtual Networks and Segmentation"},
+    {sec:"essay", q:"Explain the fundamental difference between virtual machines and containers. What is the security trade-off between them?",
+     ready:"Each virtual machine runs a full guest operating system on a hypervisor. Containers share the host kernel, so they start faster and allow more workloads on the same host. The security trade-off is that virtual machines generally provide stronger isolation, while containers rely on a shared kernel.",hint:"لكل آلة افتراضية نظام مستقل. تشارك الحاويات النواة فيسرع تشغيلها، وتوفّر الآلات الافتراضية عادةً عزلًا أقوى.",link:"lec1-2.html#virt",
+     model:`<p><b>Virtual machines (VMs)</b> run on a hypervisor, and each VM has a <b>full operating system per instance</b>. This gives strong isolation but uses more resources and starts slowly.</p>
+<p><b>Containers</b> <b>share the host kernel</b>, so they are lightweight, have a <b>faster start</b> and <b>higher density</b> (more workloads on the same server). Kubernetes orchestrates containers at scale.</p>
+<p><b>Security trade-off:</b> kernel sharing means a vulnerability in the shared kernel can affect all containers on the host, while VMs provide <b>stronger isolation</b> because each has its own OS. So containers win on speed and efficiency, and VMs win on isolation.</p>`,
+     ar:"المفتاح: VM = نظام تشغيل كامل لكل نسخة. Container = تشارك kernel المضيف، فهي أسرع وأكثف. المقايضة الأمنية بنص الشريحة: kernel sharing vs stronger isolation.",
+     rubric:[["VM: نظام تشغيل كامل لكل instance فوق hypervisor",.75],["Containers: تشارك الـ kernel، أسرع إقلاعًا وأعلى كثافة",.75],["المقايضة الأمنية: kernel sharing مقابل stronger isolation في الـ VMs",.75],["ذكر Kubernetes (orchestration) أو مثال على متى نستخدم كلًّا منهما",.75]],
+     src:"Lec 1+2 · Slide 13"}
+  ],
+  bank:[
+    {t:"tf", q:"Containers start faster and offer higher density than virtual machines.", a:"True", ar:"لأنها تشارك الـ kernel."},
+    {t:"tf", q:"It is acceptable to store secrets in code repositories if access is restricted.", a:"False", ar:"«Don't store secrets in code or repos». استخدم secrets manager أو KMS أو HSM."},
+    {t:"tf", q:"Egress charges and long-lived test resources are hidden cloud costs.", a:"True", ar:"Watch for hidden costs: egress و long-lived test resources."},
+    {t:"tf", q:"Prefer long-lived credentials over roles to simplify access management.", a:"False", ar:"Prefer roles & short-lived credentials."},
+    {t:"tf", q:"The provider is responsible for physical facilities, the hypervisor and global infrastructure.", a:"True", ar:"والعميل: OS وapps وdata وconfig وIAM."},
+    {t:"mcq", q:"Which practice helps mitigate cost surprises by labeling resources for tracking? (Tagging / Encryption / SIEM / NAT)", a:"Tagging", ar:"أدوات التخفيف: governance وtagging وIaC وtraining."},
+    {t:"mcq", q:"Which storage type is best for disks attached to a virtual machine? (Object / Block / File / Cache)", a:"Block (EBS)", ar:"Object للـ blobs، وFile للـ shared mounts."},
+    {t:"mcq", q:"Which of the following is NOT one of the five essential characteristics? (On-demand self-service / Resource pooling / Vendor lock-in / Measured service)", a:"Vendor lock-in", ar:"هذا خطر وليس خاصية. الخمس: on-demand self-service، وbroad network access، وresource pooling، وrapid elasticity، وmeasured service."},
+    {t:"mcq", q:"Which mistake can lead to data exfiltration? (Public storage buckets / Enabling MFA / Key rotation / Segmentation)", a:"Public storage buckets", ar:"أخطاء الإعداد الشائعة: open storage، وpermissive IAM، وexposed endpoints، وmissing encryption، وmisrouted ACLs."},
+    {t:"fill", q:"Cloud adoption shifts spending from CAPEX to ____.", a:"OPEX", ar:"من الفوائد: rapid provisioning، وOPEX model، وglobal scale، وmanaged services."},
+    {t:"fill", q:"Enable ____ for privileged accounts.", a:"MFA", ar:"Multi-Factor Authentication."},
+    {t:"fill", q:"____ orchestrates containers at scale.", a:"Kubernetes", ar:"نص شريحة Virtualization vs Containers."},
+    {t:"fill", q:"CI/CD security sequence: Build → Scan → ____ → Push → Runtime Enforcement.", a:"Sign", ar:"التوقيع الرقمي لإثبات الأصالة."},
+    {t:"fill", q:"Apply encryption in transit and at ____.", a:"rest", ar:"وإدارة المفاتيح بشكل صحيح."},
+    {t:"fill", q:"Cloud computing follows a utility/energy model, meaning ____.", a:"pay-for-use", ar:"من التعريف العملي."},
+    {t:"essay", q:"Compare provider and customer security responsibilities in the cloud.",a:"The provider secures physical facilities, the hypervisor and the global infrastructure. The customer manages data, access permissions and configuration. Responsibility for the operating system and applications depends on the service model. For example, the customer patches the guest OS in IaaS, while the provider patches it in PaaS.",ar:"ابدأ بالمسؤوليات الثابتة ثم وضّح بمثال كيف تتغيّر مسؤولية نظام التشغيل حسب نموذج الخدمة. راجع أيضًا المحاضرة الرابعة، الشريحتين 6 و10.",src:"Lec 1+2 · Slide 9",link:"lec1-2.html#security-lives"},
+    {t:"essay", q:"Compare CAPEX and OPEX and explain hidden cloud costs.",a:"CAPEX is an upfront investment in assets such as servers. OPEX is an ongoing operating expense, such as paying for cloud resources as they are used. Hidden costs include data transfer out of the cloud (egress) and charges for idle resources, such as test servers left running.",ar:"اربط شراء الخادم بالنفقات الرأسمالية وتشغيله بالنفقات التشغيلية. اذكر تكلفة نقل البيانات للخارج والموارد غير المستخدمة.",src:"Lec 1+2 · Slides 10–12",link:"lec1-2.html#costs"},
+    {t:"essay", q:"Explain the principle of least privilege and the main IAM elements.",a:"Least privilege means granting only the permissions required to perform a task. IAM uses users to represent identities, groups to organize users, roles to grant permissions that can be assumed, and policies to define allowed or denied actions. Prefer roles and short-lived credentials, and enable MFA for privileged accounts.",ar:"عرّف أقل صلاحية، ثم اذكر وظيفة كل عنصر من عناصر IAM وختمها بحماية الحسابات ذات الامتيازات.",src:"Lec 1+2 · Slide 16",link:"lec1-2.html#iam"}
+  ]
+},
+{
+  id:"m3", color:"var(--l4)", code:"3", short:"النموذج 3", focus:"المحاضرة 4",
+  title:"نموذج 3 — تركيز على المحاضرة 4 (IaaS · PaaS · SaaS)",
+  why:"الدكتورة تحب أسئلة السيناريو في المحاضرة 4: «شركة تحتاج كذا، أي نموذج؟». الجواب دائمًا من جدول المسؤولية، أي من يدير الـ OS والـ runtime. هذا النموذج يغطي SaaS والـ lock-in والـ exit strategy والأمثلة الحقيقية.",
+  items:[
+    {sec:"tf", q:"In SaaS, the customer is responsible for maintaining the application stack, while the provider only manages data storage.", a:false,
+     why:"في SaaS المزوّد يدير «entire stack»، والعميل مسؤول فقط عن usage وconfiguration وdata management policies.", src:"Lec 4 · SaaS: Responsibility & Use Cases"},
+    {sec:"tf", q:"PaaS offers faster delivery but creates a higher platform dependency.", a:true,
+     why:"شريحة Cost & Vendor Lock-in: الـ IaaS تكاليف موارد متوقعة، والـ PaaS تسليم أسرع مع اعتماد أعلى على المنصة، والـ SaaS اشتراك مع قابلية نقل محدودة.", src:"Lec 4 · Cost & Vendor Lock-in Considerations"},
+    {sec:"mcq", q:"A company needs a standard email and collaboration system with fast onboarding and minimal IT overhead. Which service model is the best fit?",
+     opts:["IaaS","PaaS","SaaS","Private cloud"], a:2,
+     why:"When to use SaaS: standard business functions، وfast onboarding، وminimal IT overhead. ولاحظ المشتّت «Private cloud»، وهو نموذج نشر وليس نموذج خدمة، بنفس أسلوب الاختبار النصفي.", src:"Lec 4 · When to Use SaaS / Scenario 3"},
+    {sec:"mcq", q:"Which of the following is an example of Infrastructure as a Service (IaaS)?",
+     opts:["Heroku","Google App Engine","Amazon EC2","Salesforce"], a:2,
+     why:"IaaS: EC2 وAzure VMs وGCE. أما PaaS فـ Heroku وApp Engine وAzure App Service، وSaaS هي Gmail وSalesforce وDropbox وOffice 365.", src:"Lec 4 · Example Services Mapped"},
+    {sec:"fill", pre:"In PaaS, the provider manages the OS, runtime, and ", post:", while the user deploys applications.",
+     accept:["middleware","middlewares","the middleware"], show:"middleware",
+     why:"PaaS: «Provider manages OS, runtime, and middleware; user deploys apps». العميل مسؤول عن الكود والإعدادات والبيانات.", src:"Lec 4 · What is PaaS?"},
+    {sec:"fill", pre:"When choosing a service model, always evaluate integration/APIs and the ", post:" strategy.",
+     accept:["exit","exit strategy"], show:"exit",
+     why:"آخر سطر في Decision Flow & Practical Guidance. جملة مميزة جدًا وتصلح للفراغ.", src:"Lec 4 · Decision Flow & Practical Guidance"},
+    {sec:"essay", q:"Explain the fundamental difference between IaaS and PaaS in terms of responsibility. When is IaaS the better choice despite the extra management effort?",
+     ready:"In IaaS, the provider manages the physical hardware and hypervisor, while the customer manages the guest OS, middleware, applications and patches. In PaaS, the provider also manages the OS, runtime and middleware, leaving application code, configuration and data to the customer. IaaS is preferable when a legacy application requires a custom OS or specialized middleware.",hint:"حدّد من يدير نظام التشغيل في كل نموذج. الحاجة إلى تخصيص النظام تبرّر عبء إدارته في IaaS.",link:"lec4.html#iaas",
+     model:`<p><b>IaaS</b> provides virtualized compute, storage and network. The <b>provider</b> manages the physical hardware, hypervisor and basic platform services; the <b>customer</b> manages the <b>OS, middleware, runtime, applications and security patching</b> (e.g., Amazon EC2).</p>
+<p><b>PaaS</b> provides a managed runtime and platform stack. The <b>provider</b> manages the <b>OS, runtime and middleware</b>; the <b>customer</b> manages only the <b>application code, configuration and data</b> (e.g., Heroku, Google App Engine).</p>
+<p><b>Difference:</b> IaaS gives more control but more management work; PaaS reduces operations so teams focus on code. Responsibility shifts from customer to provider as we move up.</p>
+<p><b>IaaS is better when:</b> the company needs OS-level control or custom networking, is migrating legacy applications without major refactor (lift-and-shift), or runs specialized workloads such as HPC or custom middleware.</p>`,
+     ar:"المفتاح: الخط الفاصل هو الـ OS. في IaaS أنت تدير من الـ OS فما فوق، وفي PaaS تدير الكود والبيانات فقط. والسؤال «متى IaaS أفضل؟» جوابه من شريحة When to Choose IaaS حرفيًا.",
+     rubric:[["IaaS: المزوّد يدير hardware/hypervisor، والعميل يدير OS/middleware/apps/patching",.75],["PaaS: المزوّد يدير OS/runtime/middleware، والعميل يدير الكود والإعدادات والبيانات",.75],["الفرق: التحكم مقابل عبء الإدارة، مع مثال لكلٍّ منهما (EC2، Heroku)",.75],["متى IaaS أفضل: OS-level control، legacy lift-and-shift، HPC/custom middleware",.75]],
+     src:"Lec 4 · Slides 6–8, 10, 16–17"}
+  ],
+  bank:[
+    {t:"tf", q:"In IaaS, the customer is responsible for OS maintenance and security patching.", a:"True", ar:"والمزوّد: physical hardware وhypervisor وbasic platform services."},
+    {t:"tf", q:"SaaS provides high portability between providers.", a:"False", ar:"SaaS: subscription economy مع limited portability."},
+    {t:"tf", q:"A regulated healthcare app is likely to use Private or Hybrid cloud with strong IAM.", a:"True", ar:"السيناريو 1 في Real-World Trade-offs."},
+    {t:"tf", q:"PaaS monitoring includes platform and app metrics with less infrastructure noise.", a:"True", ar:"أما IaaS فـ full-stack monitoring."},
+    {t:"tf", q:"Integrated CI/CD pipelines are a typical capability of SaaS.", a:"False", ar:"هذه من قدرات PaaS."},
+    {t:"mcq", q:"A marketing website with traffic spikes is best served by: (Private IaaS / Public IaaS/PaaS + CDN / SaaS / Community cloud)", a:"Public IaaS/PaaS + CDN", ar:"السيناريو 2."},
+    {t:"mcq", q:"A research team needs short-term compute for batch jobs and HPC with custom middleware. (IaaS / PaaS / SaaS / Community)", a:"IaaS", ar:"IaaS use cases: lift-and-shift، وcustom OS/middleware، وshort-term compute."},
+    {t:"mcq", q:"A startup wants to focus on code and speed to market without maintaining infrastructure. (IaaS / PaaS / SaaS / On-site)", a:"PaaS", ar:"Startups and teams prioritizing speed to market."},
+    {t:"mcq", q:"Security focus in SaaS is mainly: (Secure OS & patching / Secure app code / Data governance, user provisioning, vendor SLAs / Network controls)", a:"Data governance, user provisioning, vendor SLAs", ar:"IaaS: OS وpatching وnetwork. PaaS: app code وplatform settings وidentity."},
+    {t:"fill", q:"Gmail, Salesforce and Dropbox are examples of ____.", a:"SaaS", ar:"ويُضاف إليها Office 365."},
+    {t:"fill", q:"Migration Option B: Replatform to ____ (moderate change, lower ops).", a:"PaaS", ar:"A: lift-and-shift إلى IaaS. وC: اعتماد SaaS بديل."},
+    {t:"fill", q:"SaaS monitoring focuses on usage analytics and ____ health.", a:"integration", ar:"Monitoring & Ops Implications."},
+    {t:"fill", q:"IaaS: predictable ____ costs; migration effort moderate.", a:"resource", ar:"Cost & Vendor Lock-in."},
+    {t:"fill", q:"Responsibility shifts from customer to ____ as you move up from IaaS to SaaS.", a:"provider", ar:"القاعدة العامة."},
+    {t:"essay", q:"Compare IaaS, PaaS and SaaS in terms of responsibility, and give one example of each.",a:"In IaaS, the provider manages the infrastructure and the customer manages the OS and applications. Amazon EC2 is an example. In PaaS, the provider also manages the OS and runtime, while the customer deploys code and manages configuration and data. Heroku is an example. In SaaS, the provider runs the entire application, while the customer manages users, settings and data policies. Gmail is an example.",ar:"اذكر ما يديره الطرفان ومثالًا لكل نموذج. تزداد مسؤوليات المزوّد كلما انتقلنا من IaaS إلى SaaS.",src:"Lec 4 · Slides 6, 10, 14–16",link:"lec4.html#matrix"},
+    {t:"essay", q:"Describe three options for migrating a web application to the cloud.",a:"The first option is to lift and shift the application to IaaS for a fast move with little code change. The second is to replatform it to PaaS, making moderate changes to reduce operational work. The third is to replace it with a SaaS application if the available features meet the business requirements.",ar:"رتّب الخيارات حسب مقدار التغيير. نقل سريع، ثم تعديل لتقليل عبء التشغيل، ثم استبدال التطبيق إذا توفرت الوظائف المطلوبة.",src:"Lec 4 · Slide 23",link:"lec4.html#migration"},
+    {t:"essay", q:"Explain security considerations for each service model.",a:"In IaaS, the customer secures and patches the operating system and configures network controls. In PaaS, the customer focuses on secure application code, platform settings and identity integration. In SaaS, the customer focuses on data governance, user provisioning and reviewing the vendor’s service-level agreements.",ar:"ابدأ بنظام التشغيل والشبكة، ثم الكود وإعدادات المنصة، ثم حوكمة البيانات وصلاحيات المستخدمين واتفاقيات الخدمة.",src:"Lec 4 · Slide 24",link:"lec4.html#security"}
+  ]
+},{
+ id:"m4",color:"#0d766d",code:"4",short:"النموذج 4",focus:"فرضية الحذف",
+ title:"نموذج مختلط من المحاضرات 1 و2 و4",
+ why:"إذا استُبعدت مقارنة نماذج النشر بسبب التكليف، فهل تُستبعد الثالثة كلها؟ لا يوجد تأكيد. لهذا يمكن حلّ الورقة كاملة من المحاضرات 1 و2 و4، مع مراجعة احتياطية منفصلة من الثالثة أسفل الورقة.",
+ items:[
+ {sec:"tf",q:"In IaaS, the provider maintains the physical hardware and is also responsible for patching the customer's guest operating system.",a:false,why:"أول العبارة صحيح. الخطأ في إسناد تحديث نظام التشغيل الضيف للمزوّد، فهو مسؤولية العميل في IaaS.",src:"Lec 4 · Slide 6"},
+ {sec:"tf",q:"Containers typically start faster than virtual machines, but sharing the host kernel can provide weaker isolation than separate virtual machines.",a:true,why:"تجمع الجملة ميزة ومقابلها. الحاويات أسرع بدءًا، بينما توفّر الآلات الافتراضية عادةً عزلًا أقوى.",src:"Lec 1+2 · Slide 13"},
+ {sec:"mcq",q:"A development team has accidentally committed database passwords to its code repository. Which practice most directly prevents the same mistake in future deployments?",opts:["Give every developer full access to the repository","Keep the passwords in a separate file in the same repository","Retrieve credentials from a secrets manager and automate rotation","Use a single long-lived password for all applications"],a:2,why:"المشكلة هي وجود الأسرار داخل المستودع. نقلها إلى ملف آخر فيه لا يحلّها. استخدم مخزن أسرار ودوّر بيانات الاعتماد، وغيّر أي كلمة مرور انكشفت.",src:"Lec 1+2 · Slide 17"},
+ {sec:"mcq",q:"A research group needs computing resources for a two-day batch job. It must install specialized middleware and configure the operating system. Which service model is the best fit?",opts:["PaaS","IaaS","SaaS","Managed email"],a:1,why:"المدة القصيرة وحدها لا تحسم الجواب. تثبيت برمجيات وسيطة خاصة وضبط النظام يتطلبان تحكمًا على مستوى نظام التشغيل.",src:"Lec 4 · Slides 7, 17"},
+ {sec:"fill",pre:"In IAM, roles and short-lived credentials are preferred, and ",post:" should be enabled for privileged accounts.",accept:["MFA","multi-factor authentication","multifactor authentication","multi factor authentication"],show:"MFA",why:"الحسابات ذات الامتيازات تحتاج إلى مصادقة متعددة العوامل. مبدأ أقل صلاحية يحدّد ما يُسمح للحساب بفعله.",src:"Lec 1+2 · Slide 16"},
+ {sec:"fill",pre:"In IaaS, full-stack monitoring covers the operating system, the network, and the ",post:".",accept:["applications","application","apps","app"],show:"applications (apps)",why:"التعداد في الشريحة هو OS, network, apps. اربط نطاق المراقبة بالطبقات التي يديرها العميل.",src:"Lec 4 · Slide 25"},
+ {sec:"essay",q:"Explain the functional difference between PaaS and SaaS from the customer's perspective. When would PaaS be the better choice despite the extra development effort?",
+ ready:"With PaaS, the customer develops and deploys application code while the provider manages the OS, runtime and middleware. With SaaS, the customer uses a ready-made application and manages user access, settings and data policies. PaaS is preferable when a business needs custom features that a ready-made application cannot provide.",hint:"في PaaS تستلم بيئة لتطوير تطبيقك، وفي SaaS تستلم تطبيقًا جاهزًا. الحاجة إلى وظائف خاصة تبرّر جهد التطوير.",link:"lec4.html#paas",
+     model:"<p>With <b>PaaS</b>, the customer develops and deploys application code while the provider manages the OS, runtime and middleware.</p><p>With <b>SaaS</b>, the customer uses a ready-made application managed by the provider and handles user access, configuration and data policies.</p><p><b>PaaS</b> is preferable when a company needs a custom application that a standard product cannot provide, such as a booking system with its own approval rules.</p>",
+ ar:"ركّز على ما يستلمه العميل. هل يستلم بيئة ينشر عليها كوده أم تطبيقًا جاهزًا؟ عبارة أن المزوّد يدير النظام تنطبق على الاثنين، فلا تكفي وحدها للمقارنة. هذا توزيع تدريبي للدرجات.",
+ rubric:[["في PaaS ينشر العميل كوده ويدير المزوّد بيئة التشغيل",1],["في SaaS يستخدم العميل تطبيقًا جاهزًا ويضبط الاستخدام والصلاحيات",1],["بيان متى يبرّر الاحتياج إلى وظائف مخصّصة تطوير التطبيق على PaaS",1]],src:"Lec 4 · Slides 8, 10, 12, 14, 18–19"}
+ ],
+ bank:[
+ {t:"tf",q:"The browser used to access cloud services is part of the back end.",a:"False",ar:"المتصفح واجهة يستخدمها العميل، فهو جزء من Front End. الشريحة 4."},
+ {t:"mcq",q:"A company switches to a managed database without redesigning its application. Which strategy fits best? (Rehost / Refactor / Rearchitect / Replace)",a:"Refactor (Replatform)",ar:"تغيير محدود للاستفادة من السحابة. النقل دون تعديل يُسمّى Rehost. الشريحة 24."},
+ {t:"fill",q:"Scheduling and provisioning are functions of the Cloud ____ Layer.",a:"Management",ar:"الطبقة الثالثة تدير الموارد. الشريحة 5."},
+ {t:"fill",q:"A centralized entry point that manages access, security and routing is called an ____.",a:"API Gateway",ar:"أما الاتصال غير المتزامن فيشير إلى Message Bus. الشريحة 23."},
+ {t:"essay",q:"Explain the difference between Data Replication and Data Federation. Which is preferable when data must remain at its original sources without duplication?",a:"Data replication creates copies of data in other locations to improve availability. Data federation provides a unified view by accessing the original sources without duplicating the data. Federation is preferable here because the data must remain at its original sources without additional copies.",ar:"بعد شرح الفرق، اربط الاختيار بشرط عدم إنشاء نسخ إضافية.",src:"Lec 3 · Slide 23",link:"lec3.html#integration"}
+ ]
+}];
+
+/* الاختباران الأصليان (النصفي) — للمرجعية */
+const ORIG = [
+ {name:"نموذج A (الأصلي)", items:[
+  ["T/F","Containers usually require a separate guest operating system for every container, just as virtual machines do.","False","الحاويات تشارك kernel المضيف."],
+  ["T/F","A multi-cloud strategy can reduce dependence on one provider, but it may increase operational complexity.","True",""],
+  ["MCQ","A development team wants to deploy application code quickly while the provider manages the OS, runtime, and middleware. Which model?","B) PaaS",""],
+  ["MCQ","A company wants to move a legacy application to the cloud with minimal or no architectural changes. Which migration strategy?","D) Rehost (lift and shift)","<span class='flag'>المظلَّل في الورقة (Refactor) خطأ.</span> Refactor = تعديلات بسيطة، وRehost = بلا تعديل."],
+  ["Fill","A ____ is particularly suitable for asynchronous, event-driven communication between systems.","Message Bus",""],
+  ["Fill","The three direct cost categories in TCO are compute, storage, and ____.","network",""],
+  ["Essay","Explain the functional difference between the front and back end of the cloud architecture.","The front end is the client interface, such as a browser or an application, that users rely on to access cloud services. The back end consists of the services, management systems and infrastructure that provide those services. The front end handles user interaction, while the back end manages the resources needed to fulfil requests.","الواجهة الأمامية هي ما يتعامل معه المستخدم، والخلفية تدير الموارد والخدمات التي تنفّذ الطلب.","Lec 3 · Slide 4","lec3.html#architecture"]
+ ]},
+ {name:"نموذج B (الأصلي)", items:[
+  ["T/F","Data federation creates and stores a separate copy of the source data in each participating system.","False","هذا Replication. أما Federation فبلا نسخ."],
+  ["T/F","In a PaaS environment, the customer is normally responsible for maintaining the operating system and runtime patches.","False","المزوّد يدير الـ OS والـ runtime."],
+  ["MCQ","Which option most directly reduces the risk of excessive permissions in cloud accounts?","B) Applying least privilege through IAM policies and roles",""],
+  ["MCQ","A company needs to run a legacy application that requires a customized operating system and middleware. Which service model?","C) IaaS","<span class='flag'>المظلَّل في الورقة (PaaS) خطأ.</span> «Custom OS or middleware requirements» من IaaS use cases."],
+  ["Fill","In IaaS, the provider manages the physical hardware and ____, while the customer manages the guest operating system.","virtualization (hypervisor)",""],
+  ["Fill","A ____ cloud is sometimes physically located inside the organization's own premises.","Private",""],
+  ["Essay","Explain the fundamental difference between the migration strategies Rehost and Refactor. When is using Refactor the better option despite the extra effort?","Rehost (lift and shift) moves an application to the cloud without changing its architecture. It is the fastest option for a legacy system. Refactor (replatform) makes limited changes to optimize the application for the cloud. Refactor is preferable when switching to a managed database or using cloud-native services adds value without requiring a complete redesign.","اربط Rehost بسرعة النقل دون تغيير المعمارية، وRefactor بتعديلات محدودة مثل تغيير قاعدة البيانات. استخدمت مصطلحات الشريحة نفسها.","Lec 3 · Slide 24","lec3.html#migration"]
+ ]}
+];
+
+/* ===================================================================== */
+const store={get(k,d){try{const v=localStorage.getItem("ccx:"+k);return v===null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem("ccx:"+k,JSON.stringify(v))}catch{}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>String(s).toLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim().replace(/^(a|an|the) /,"");
+const LET=["A","B","C","D"];
+const bq=t=>String(t).replace(/«([^«»\u0600-\u06FF]+)»/g,'«<bdi dir="ltr">$1</bdi>»');
+
+/* theme (shared key with the study site) */
+const root=document.documentElement;
+(function(){let t;try{t=JSON.parse(localStorage.getItem("cc:theme"))}catch{}root.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})();
+document.getElementById("themeBtn").onclick=()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("cc:theme",JSON.stringify(root.dataset.theme))}catch{}};
+
+/* ---------- tabs ---------- */
+function answerBox(a,ar,src,link){
+ return `<div class="ready"><p lang="en" dir="ltr">${esc(a)}</p><div>${esc(ar)}</div><a dir="ltr" target="_blank" rel="noopener" href="${link}">${esc(src)} ↗</a></div>`
+}
+function essaysHTML(){
+ const card=(q,...args)=>`<article><h3 lang="en" dir="ltr">${esc(q)}</h3>${answerBox(...args)}</article>`
+ return `<section class="panel solutions" id="p-essays"><h1>إجابات المقالي</h1>
+ <p>إجابات قصيرة بالإنجليزية مبنية على الشرائح، وتحت كل إجابة شرح بالعربي. يفتح رابط الشريحة القسم المقابل في ملخص المذاكرة.</p>
+ <button class="btn no-print" onclick="window.print()">طباعة الإجابات</button>
+ ${[...EXAMS].reverse().map(e=>{const i=e.items.find(x=>x.sec==="essay");return `<h2 class="sec">${e.short} · ${e.focus}</h2>${card(i.q,i.ready,i.hint,i.src,i.link)}<b>${e.id==="m4"?"احتياط من الثالثة خارج درجة النموذج":"من بنك المراجعة"}</b>${e.bank.filter(b=>b.t==="essay").map(b=>card(b.q,b.a,b.ar,b.src,b.link)).join("")}`}).join("")}
+ ${ORIG.map(o=>`<h2 class="sec">${o.name}</h2>${card(...o.items.find(i=>i[0]==="Essay").slice(1))}`).join("")}</section>`
+}
+const TABS=[{id:"essays",label:"إجابات المقالي",color:"#087765"},{id:"intro",label:"تحليل الأسلوب",color:"#64748b"},...EXAMS.map(e=>({id:e.id,label:e.short+" · "+e.focus,color:e.color})),{id:"orig",label:"النموذجان الأصليان",color:"#b45309"}];
+const tabsEl=document.getElementById("tabs"), main=document.getElementById("main");
+tabsEl.innerHTML=TABS.map(t=>`<button class="tab" role="tab" data-t="${t.id}" aria-selected="false"><span class="dot" style="background:${t.color}"></span>${t.label}</button>`).join("");
+function show(id){
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===id));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id==="p-"+id));
+  store.set("tab",id); history.replaceState(null,"","#"+id); scrollTo({top:0});
+}
+tabsEl.onclick=e=>{const b=e.target.closest(".tab");if(b)show(b.dataset.t)};
+
+/* ---------- intro panel ---------- */
+function introHTML(){
+  return `<section class="panel" id="p-intro">
+  <div class="hero">
+    <h1>أربعة نماذج اختبار بأسلوب الدكتورة رؤى البناء</h1>
+    <p>بُنيت على تحليل النموذجين الأصليين (A وB) سطرًا بسطر، وعلى نص الشرائح نفسه. كل نموذج بنفس الهيكل والدرجات والمدة، ويُصحَّح فورًا مع شرح ومصدر كل إجابة.</p>
+  </div>
+  <div class="grid g2 model-cards">
+    ${EXAMS.map(e=>`<div class="card" style="--c:${e.color}" data-go="${e.id}"><div class="big">${e.short.replace("النموذج ","")}</div><h3 style="margin-top:.4rem">${e.short} — ${e.focus}</h3><p style="margin:0;color:var(--ink-2);font-size:.93rem">${e.why}</p><p style="margin:.5rem 0 0"><span class="tag">ابدأ ←</span></p></div>`).join("")}
+  </div>
+
+  <h2 class="sec">هيكل الاختبار كما ظهر في الورقتين</h2>
+  <table class="t">
+   <thead><tr><th>السؤال</th><th>النوع</th><th>العدد</th><th>الدرجة</th><th>ماذا يقيس؟</th></tr></thead>
+   <tbody>
+    <tr><td class="num">1</td><td>True / False</td><td class="num">2</td><td class="num">2</td><td>دقة حفظ جملة الشريحة: هل انقلبت كلمة فيها؟</td></tr>
+    <tr><td class="num">2</td><td>Multiple Choice</td><td class="num">2</td><td class="num">2</td><td>تطبيق المفهوم على سيناريو شركة</td></tr>
+    <tr><td class="num">3</td><td>Fill in the Blanks</td><td class="num">2</td><td class="num">3</td><td>المصطلح الإنجليزي بالحرف</td></tr>
+    <tr><td class="num">4</td><td>Essay (قصير)</td><td class="num">1</td><td class="num">3</td><td>شرح الفرق بين مفهومين ومتى يُفضَّل أحدهما</td></tr>
+    <tr><th colspan="3">المجموع · المدة</th><th class="num">10</th><th>ساعة واحدة · نموذجان مختلفان (A وB) لنفس القاعة</th></tr>
+   </tbody>
+  </table>
+
+  <h2 class="sec">قواعد أسلوبها (استنتاج من الورقتين)</h2>
+  <div class="grid g2">
+   <div class="rule-box"><b>1. صياغة الشريحة حرفيًا.</b> فراغ «<bdi dir="ltr">asynchronous… event-driven</bdi>» منسوخ من شريحة Message Bus، و«<bdi dir="ltr">compute, storage, and ___</bdi>» من شريحة TCO. احفظ الكلمة الإنجليزية نفسها.
+     <div class="ex">Message Bus: Enables asynchronous communication between systems, ideal for event-driven architectures.</div></div>
+   <div class="rule-box"><b>2. الصح والخطأ يأتي على نمطين.</b> إما جملة صحيحة فيها «but» تجمع ميزة وعيبًا، وإما تعريف صحيح نُسب إلى المفهوم الخطأ (نسخ البيانات نُسب لـ Federation، وترقيع الـ OS نُسب للعميل في PaaS، وguest OS للحاويات).
+     <div class="ex">…can reduce dependence on one provider, but it may increase operational complexity. → True</div></div>
+   <div class="rule-box"><b>3. الاختيار من متعدد = سيناريو «<bdi dir="ltr">A company needs…</bdi>».</b> المفتاح كلمة واحدة في السؤال: legacy / customized OS تعني IaaS، وdeploy code quickly تعني PaaS، وminimal changes تعني Rehost.</div>
+   <div class="rule-box"><b>4. المشتّتات تخلط الفئات.</b> نموذج نشر (Community Cloud أو Private cloud) وسط نماذج خدمة، أو Replace وسط استراتيجيات الترحيل. استبعد ما ليس من نفس الفئة أولًا.</div>
+   <div class="rule-box"><b>5. المقالي = «<bdi dir="ltr">Explain the (fundamental/functional) difference between X and Y</bdi>».</b> وأحيانًا يُضاف «<bdi dir="ltr">When is X the better option despite…?</bdi>». الإجابة الكاملة: تعريف X، ثم تعريف Y، ثم الفرق صراحةً، ثم متى أو مثال.</div>
+   <div class="rule-box"><b>6. أسئلة أمنية في كل نموذج.</b> least privilege وIAM جاء في الاختيار. توقّع واحدًا على الأقل من: Security Groups/NACLs، أو secrets/KMS، أو misconfigs، أو SIEM، أو CI/CD.</div>
+  </div>
+
+  <h2 class="sec">من أين جاءت أسئلة النصفي؟</h2>
+  <table class="t">
+   <thead><tr><th>المحاضرة</th><th>ما سُئل فعلًا</th><th>ما لم يُسأل بعد، فتوقّعه</th></tr></thead>
+   <tbody>
+    <tr><td><b>3</b> (الأكثر)</td><td>Data Federation، وMessage Bus، وTCO network، وPrivate on-prem، وMulti-cloud، وRehost/Refactor، وFront/Back End</td><td>Cloud Burst، وEdge، وAPI Gateway، و4 Layers، و5 Components، وCAPEX/OPEX، وHybrid مقابل Multi، وCommunity</td></tr>
+    <tr><td><b>4</b></td><td>PaaS patches، وlegacy custom OS → IaaS، وdeploy quickly → PaaS، وIaaS virtualization</td><td>SaaS responsibility، وأمثلة الخدمات، وlock-in/portability، وexit strategy، وسيناريوهات Real-World</td></tr>
+    <tr><td><b>${L12}</b></td><td>Containers guest OS، وleast privilege IAM</td><td>SG مقابل NACL، وmisconfigs customer-side، وstorage types، و5 characteristics، وSIEM، وsegmentation، وsecrets، وCI/CD</td></tr>
+   </tbody>
+  </table>
+
+  <h2 class="sec">قالب إجابة المقالي (3 درجات في 6 أسطر)</h2>
+  <div class="card">
+   <ol>
+    <li><b>X is…</b> تعريف الأول بكلمات الشريحة (سطر واحد).</li>
+    <li><b>Y is…</b> تعريف الثاني بكلمات الشريحة (سطر واحد).</li>
+    <li><b>The fundamental difference is…</b> جملة مقارنة صريحة تبدأ بـ while أو whereas.</li>
+    <li><b>X is better when…</b> سببان أو ثلاثة من شريحة «<bdi dir="ltr">When to choose</bdi>» أو من عمود Best Fit.</li>
+    <li><b>Example:</b> مثال واحد (EC2 / Heroku / Gmail، أو بنك / متجر ناشئ).</li>
+   </ol>
+   <p style="margin:.4rem 0 0;color:var(--ink-2)">التقييم الذاتي للمقالي من ثلاث درجات. توزيع النقاط للتدريب، ولم يرد سلّم تصحيح رسمي في الورقتين.</p>
+  </div>
+  </section>`;
+}
+
+/* ---------- exam panel ---------- */
+function examHTML(e){
+  const tf=e.items.filter(i=>i.sec==="tf"), mcq=e.items.filter(i=>i.sec==="mcq"), fill=e.items.filter(i=>i.sec==="fill"), es=e.items.find(i=>i.sec==="essay");
+  let k=0; const idx=i=>e.items.indexOf(i);
+  const fb=i=>`<div class="fb"><span class="verdict"></span> <span class="ansline"></span><div>${bq(i.why)}</div><span class="src">📄 ${i.src}</span></div>`;
+  const tfH=tf.map((i,n)=>`<div class="item" data-i="${idx(i)}"><div class="stem"><span class="n">${n+1}.</span>${esc(i.q)}</div>
+     <div class="tf-choices">${["True","False"].map(v=>`<label class="choice" data-v="${v}"><input type="radio" name="${e.id}-${idx(i)}" value="${v}">${v}</label>`).join("")}</div>${fb(i)}</div>`).join("");
+  const mcqH=mcq.map((i,n)=>`<div class="item" data-i="${idx(i)}"><div class="stem"><span class="n">${n+1}.</span>${esc(i.q)}</div>
+     <div class="opts">${i.opts.map((o,j)=>`<label class="choice" data-v="${j}"><input type="radio" name="${e.id}-${idx(i)}" value="${j}">${LET[j]}) ${esc(o)}</label>`).join("")}</div>${fb(i)}</div>`).join("");
+  const fillH=fill.map((i,n)=>`<div class="item" data-i="${idx(i)}"><div class="stem"><span class="n">${n+1}.</span>${esc(i.pre)}<input class="fill-in" type="text" autocomplete="off" spellcheck="false" aria-label="blank ${n+1}">${esc(i.post)}</div>${fb(i)}</div>`).join("");
+  const esH=`<div class="item essay-item" data-i="${idx(es)}"><div class="stem">${esc(es.q)}</div>
+     <textarea class="essay lines" placeholder="Write your answer in English…"></textarea>
+     <details class="no-print" style="direction:rtl;text-align:start"><summary style="cursor:pointer">عرض إجابة جاهزة ومرجعها</summary>${answerBox(es.ready,es.hint,es.src,es.link)}</details>
+     <div class="model-ans"><div class="ma-en">${es.model}</div><div class="ma-ar"><b>🔑 </b>${bq(es.ar)}
+       <div style="margin-top:.6rem;font-weight:600">قيّم إجابتك بأمانة (كل نقطة كتبتها):</div>
+       <ul class="rubric">${es.rubric.map((r,j)=>`<li><input type="checkbox" data-r="${j}" id="${e.id}-r${j}"><label for="${e.id}-r${j}">${r[0]}</label><span class="pts">${r[1]}</span></li>`).join("")}</ul>
+       <div>درجة المقالي: <span class="essay-score en">0</span> / 3</div>
+       <span class="src" style="font-size:.8rem;color:var(--ink-3)">📄 ${es.src}</span></div></div></div>`;
+
+  const bankType={tf:"صح / خطأ",mcq:"اختيار",fill:"أكمل",essay:"مقالي"};
+  const bankH=["tf","mcq","fill","essay"].map(t=>{
+    const list=e.bank.filter(b=>b.t===t); if(!list.length) return "";
+    return `<h3>${bankType[t]} <span class="tag en">${list.length}</span></h3>`+list.map(b=>`<details><summary><span class="q">${esc(b.q)}</span><span class="k">اضغط للإجابة</span></summary><div class="a">${b.t==="essay"?answerBox(b.a,b.ar,b.src,b.link):`الإجابة: <span class="en">${esc(b.a)}</span>. ${bq(b.ar)}`}</div></details>`).join("");
+  }).join("");
+
+  return `<section class="panel" id="p-${e.id}" style="--acc:${e.color}">
+   ${e.id==="m4"?`<div class="rule-box no-print"><b>فرضية تدريبية فقط.</b> ${e.why}<details><summary style="cursor:pointer">لماذا اخترت هذه الأسئلة؟</summary>التكليف يقارن نماذج النشر الخمسة ويطلب تبرير الاختيار. لذلك استبعدت المقارنة ومعاييرها والتكلفة، بما فيها شرائح النشر في المحاضرتين 1 و2. أبقيت نماذج الخدمة لأن السؤال فيها يدور حول من يدير كل طبقة. ورد اختيار نموذج الخدمة في الورقتين، وظهر موضوع الحاويات في A والصلاحيات في B. لذلك جمعت هذه المواضيع وغيّرت السيناريوهات، واخترت للمقالي مقارنة تتطلب تبرير الاختيار كما في B.</details></div>`:""}
+   <div class="toolbar no-print">
+     <button class="btn" data-act="timer">⏱ ابدأ المؤقت (60 دقيقة)</button>
+     <span class="timer" data-timer>60:00</span>
+     <button class="btn primary" data-act="grade">✔ صحّح الاختبار</button>
+     <button class="btn" data-act="reset">↺ أعد المحاولة</button>
+     <button class="btn" data-act="print">🖨 اطبع</button>
+     <span class="score" data-score>الدرجة: <span class="en">0</span> / 10</span>
+   </div>
+   <div class="paper">
+     <div class="p-head">
+       <div class="fields">الاسم: ....................<br>التخصص: ................</div>
+       <div class="mid"><b>كلية الحاسوب وتكنولوجيا المعلومات</b>اختبار تجريبي لمقرر الحوسبة السحابية<br><span style="color:var(--ink-3)">${e.title}</span></div>
+       <div class="badge" style="--c:${e.color}">${e.code}<small>${e.short}</small></div>
+     </div>
+     <div class="p-instr">مستعينًا بالله أجب عن الآتي مراعيًا أن مدة الاختبار ساعة واحدة فقط</div>
+     <table class="qtable"><tbody>
+       <tr><td class="qm">2</td><td><div class="qbody"><h4>True / False</h4>${tfH}</div></td><td class="qn">1</td></tr>
+       <tr><td class="qm">2</td><td><div class="qbody"><h4>Multiple Choice</h4>${mcqH}</div></td><td class="qn">2</td></tr>
+       <tr><td class="qm">3</td><td><div class="qbody"><h4>Fill in the Blanks</h4>${fillH}</div></td><td class="qn">3</td></tr>
+       <tr><td class="qm">3</td><td><div class="qbody"><h4>Essay</h4>${esH}</div></td><td class="qn">4</td></tr>
+     </tbody></table>
+     <div class="p-foot"><span>وفقكم الله لكل خير</span><span>نموذج تجريبي للمذاكرة</span></div>
+   </div>
+   <div class="bank no-print">
+     <h2 class="sec">${e.id==="m4"?"احتياط من الثالثة إذا اقتصر الحذف على مقارنة نماذج النشر":"🎯 أسئلة متوقّعة إضافية بنفس الأسلوب ("+e.focus+")"}</h2>
+     <p style="color:var(--ink-2);margin-top:-.3rem">بنك سريع للمراجعة. فكّر في الإجابة أولًا ثم افتحها.</p>
+     ${bankH}
+   </div>
+  </section>`;
+}
+
+/* ---------- original papers panel ---------- */
+function origHTML(){
+  return `<section class="panel orig" id="p-orig" style="--acc:#b45309">
+   <div class="hero"><h1>النموذجان الأصليان مع الحل الصحيح</h1>
+   <p>انتبه: في الورقتين المصوّرتين إجابتان مظلَّلتان خاطئتان (Refactor في نموذج A، وPaaS في نموذج B). الحل الصحيح أدناه مطابق لنص الشرائح.</p></div>
+   <div class="grid g2">${ORIG.map(o=>`<div class="card"><h3>${o.name}</h3>${o.items.map((it,n)=>`<div class="item"><span class="tag en">${it[0]}</span><div class="ex" style="background:transparent;padding:.2rem 0">${esc(it[1])}</div><div class="ans-line">${it[0]==="Essay"?answerBox(...it.slice(2)):`✅ <span class="en">${esc(it[2])}</span>${it[3]?" · "+bq(it[3]):""}`}</div></div>`).join("")}</div>`).join("")}</div>
+  </section>`;
+}
+
+main.innerHTML=essaysHTML()+introHTML()+EXAMS.map(examHTML).join("")+origHTML();
+document.querySelectorAll("[data-go]").forEach(c=>c.onclick=()=>show(c.dataset.go));
+
+/* ---------- behaviour per exam ---------- */
+EXAMS.forEach(e=>{
+  const P=document.getElementById("p-"+e.id);
+  const saved=store.get("ans:"+e.id,{});
+  const save=()=>{const s={};P.querySelectorAll(".item").forEach(it=>{const i=it.dataset.i;const r=it.querySelector("input[type=radio]:checked");const f=it.querySelector(".fill-in");const t=it.querySelector("textarea");s[i]=r?r.value:f?f.value:t?t.value:""});s._r=[...P.querySelectorAll(".rubric input")].map(x=>x.checked);s._g=P.classList.contains("graded");store.set("ans:"+e.id,s)};
+  // restore
+  P.querySelectorAll(".item").forEach(it=>{const v=saved[it.dataset.i];if(v==null)return;const r=it.querySelector(`input[type=radio][value="${v}"]`);if(r)r.checked=true;const f=it.querySelector(".fill-in");if(f)f.value=v;const t=it.querySelector("textarea");if(t)t.value=v});
+  if(saved._r)P.querySelectorAll(".rubric input").forEach((x,j)=>x.checked=!!saved._r[j]);
+  P.addEventListener("input",save);
+
+  const scoreEl=P.querySelector("[data-score]");
+  function essayScore(){const es=e.items.find(i=>i.sec==="essay");let s=0;P.querySelectorAll(".rubric input").forEach((x,j)=>{if(x.checked)s+=es.rubric[j][1]});P.querySelector(".essay-score").textContent=s.toFixed(2).replace(/\.?0+$/,"")||"0";return s}
+  function grade(){
+    let total=0;
+    P.querySelectorAll(".item").forEach(it=>{
+      const i=e.items[it.dataset.i]; if(i.sec==="essay") return;
+      let ok=false, ansText="";
+      it.querySelectorAll(".choice").forEach(c=>c.classList.remove("right","wrong"));
+      if(i.sec==="tf"){const r=it.querySelector("input:checked");ok=r&&(r.value==="True")===i.a;ansText=i.a?"True":"False";
+        it.querySelector(`.choice[data-v="${ansText}"]`).classList.add("right");if(r&&!ok)r.parentElement.classList.add("wrong");}
+      if(i.sec==="mcq"){const r=it.querySelector("input:checked");ok=r&&+r.value===i.a;ansText=LET[i.a]+") "+i.opts[i.a];
+        it.querySelector(`.choice[data-v="${i.a}"]`).classList.add("right");if(r&&!ok)r.parentElement.classList.add("wrong");}
+      if(i.sec==="fill"){const v=norm(it.querySelector(".fill-in").value);ok=!!v&&i.accept.some(a=>norm(a)===v);ansText=i.show;}
+      const pts=i.sec==="fill"?1.5:1; if(ok) total+=pts;
+      it.classList.toggle("ok",!!ok); it.classList.toggle("bad",!ok);
+      it.querySelector(".verdict").textContent=ok?`✓ صحيح (+${pts})`:"✗ خطأ";
+      it.querySelector(".ansline").innerHTML=ok?"":`الإجابة الصحيحة: <span class="ans">${esc(ansText)}</span> ·`;
+    });
+    P.classList.add("graded");
+    const s=total+essayScore();
+    scoreEl.querySelector(".en").textContent=(Math.round(s*100)/100).toString();
+    scoreEl.classList.add("show");
+    P._auto=total; stopTimer(); save();
+  }
+  P.querySelectorAll(".rubric input").forEach(x=>x.addEventListener("change",()=>{if(P._auto==null)return;const s=P._auto+essayScore();scoreEl.querySelector(".en").textContent=(Math.round(s*100)/100).toString();save()}));
+
+  // timer
+  const tEl=P.querySelector("[data-timer]"); let tId=null, left=3600;
+  const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+  function stopTimer(){clearInterval(tId);tId=null;P.querySelector('[data-act="timer"]').textContent="⏱ ابدأ المؤقت (60 دقيقة)"}
+  function toggleTimer(){
+    if(tId){stopTimer();return}
+    P.querySelector('[data-act="timer"]').textContent="⏸ أوقف المؤقت";
+    tId=setInterval(()=>{left--;tEl.textContent=fmt(Math.max(left,0));tEl.classList.toggle("low",left<=300);if(left<=0){stopTimer();grade()}},1000);
+  }
+  function reset(){
+    P.querySelectorAll(".essay-item details").forEach(d=>d.open=false);P.querySelectorAll("input[type=radio],input[type=checkbox]").forEach(x=>x.checked=false);
+    P.querySelectorAll(".fill-in,textarea").forEach(x=>x.value="");
+    P.querySelectorAll(".item").forEach(it=>it.classList.remove("ok","bad"));
+    P.querySelectorAll(".choice").forEach(c=>c.classList.remove("right","wrong"));
+    P.classList.remove("graded"); scoreEl.classList.remove("show"); P._auto=null;
+    stopTimer(); left=3600; tEl.textContent="60:00"; tEl.classList.remove("low");
+    store.set("ans:"+e.id,{}); scrollTo({top:0,behavior:"smooth"});
+  }
+  P.querySelector(".toolbar").addEventListener("click",ev=>{
+    const a=ev.target.closest("[data-act]")?.dataset.act;
+    if(a==="grade")grade(); if(a==="reset")reset(); if(a==="timer")toggleTimer(); if(a==="print")print();
+  });
+  if(saved._g) grade();
+});
+
+const start=(location.hash||"").slice(1)||store.get("tab","intro");
+show(TABS.some(t=>t.id===start)?start:"intro");
+</script>
+</body>
+</html>

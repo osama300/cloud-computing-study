@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المحاضرة 3 — نماذج النشر السحابي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js"></script>
+<style>
+  /* رسم المعمارية: أعمدة جانبية + مكدّس في الوسط */
+  .arch { display: grid; grid-template-columns: 56px 1fr 56px; gap: .5rem; max-width: 560px; margin: 1.2rem auto; }
+  .arch .top { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: .35rem; }
+  .arch .pillar { writing-mode: vertical-rl; display: grid; place-items: center; border-radius: 10px; font-family: var(--font-en); font-weight: 700; color: #fff; padding: .6rem 0; }
+  .arch .pillar.mgmt { background: var(--l3); }
+  .arch .pillar.sec { background: var(--warn); }
+  .arch .mid { display: flex; flex-direction: column; gap: .35rem; }
+  .arch .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; }
+  .arch .cloud { background: var(--surface-2); border: 2px dashed var(--line); border-radius: 999px; padding: .3rem 1.4rem; font-family: var(--font-en); font-weight: 700; }
+  .arch .down { color: var(--ink-3); line-height: 1; }
+  .arch .tag { font-size: .78rem; color: var(--ink-3); }
+  .map { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; margin: 1.2rem 0; text-align: center; }
+  .map .m { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: .8rem .4rem; }
+  .map .m b { display: block; font-family: var(--font-en); color: var(--card-c); }
+  .map .m span { font-size: .85rem; color: var(--ink-2); }
+  .map .hy { grid-column: 1 / 3; border: 2px dashed var(--card-c); }
+  @media (max-width: 640px) { .map { grid-template-columns: 1fr 1fr; } .map .hy { grid-column: 1 / -1; } }
+</style>
+</head>
+<body data-page="l3" data-lec="3">
+<header data-nav></header>
+
+<div class="hero">
+  <div class="inner">
+    <div class="hero-num">3</div>
+    <div>
+      <h1 class="hero-title">نماذج النشر السحابي <span class="en">Lecture 3 — Cloud Deployment Models</span></h1>
+      <p class="hero-sub">أين توجد السحابة؟ ومن يملكها؟ ومن يديرها؟ تبدأ المحاضرة بمعمارية السحابة وطبقاتها ومكوّناتها، ثم تشرح النماذج الخمسة بالتفصيل وتقارن بينها، ثم تنتقل إلى التكلفة والامتثال وأنماط التكامل واستراتيجيات الترحيل.</p>
+      <div class="hero-meta">
+        <span class="pill l3">25 شريحة</span>
+        <span class="pill">جدولا مقارنة مهمّان للامتحان</span>
+        <span class="pill">المحاضِرة: <span class="en plain">Roa'a Mousa Al-Bana'a</span></span>
+      </div>
+      <div class="hero-progress"><div class="track"><div class="fill"></div></div><span class="txt"></span></div>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+<aside class="toc"></aside>
+<main class="content">
+
+<!-- ================= 1. Objectives ================= -->
+<section class="sec" id="objectives" data-slides="1-2">
+  <h2 data-short="أهداف المحاضرة">أهداف المحاضرة <span class="en">Lecture Objectives</span></h2>
+  <p class="lead">تحدّد الشريحة الثانية ستة أهداف. كل هدف منها يصلح أن يكون سؤالًا مقاليًا مستقلًا:</p>
+  <div class="cards cols-3">
+    <div class="card c-blue"><span class="card-num">1</span><span class="card-en">Characteristics of cloud computing</span><div class="card-body">خصائص الحوسبة السحابية (الخصائص الخمس).</div></div>
+    <div class="card c-green"><span class="card-num">2</span><span class="card-en">Advantages and risks of Cloud Computing</span><div class="card-body">مزايا الحوسبة السحابية ومخاطرها.</div></div>
+    <div class="card c-teal"><span class="card-num">3</span><span class="card-en">Cloud Architectures and Functionality</span><div class="card-body">معمارية السحابة ووظيفة كل جزء فيها.</div></div>
+    <div class="card c-violet"><span class="card-num">4</span><span class="card-en">Define major cloud deployment models</span><div class="card-body">تعريف نماذج النشر الرئيسية.</div></div>
+    <div class="card c-amber"><span class="card-num">5</span><span class="card-en">Identify use-cases for each model</span><div class="card-body">تحديد حالات الاستخدام المناسبة لكل نموذج.</div></div>
+    <div class="card c-red"><span class="card-num">6</span><span class="card-en">Discuss migration and hybrid integration patterns</span><div class="card-body">مناقشة استراتيجيات الترحيل وأنماط التكامل في البيئة الهجينة.</div></div>
+  </div>
+  <div class="callout exam"><strong class="callout-title">🎯 كيف تستفيد من الأهداف؟</strong>
+    الأهداف هي ما ستقيسه المحاضِرة في الامتحان. لاحظ الأفعال المستخدمة: <span class="en">Define</span> (عرّف)، و<span class="en">Identify use-cases</span> (حدّد متى يُستخدم)، و<span class="en">Discuss</span> (ناقش). لذلك لكل نموذج يجب أن تعرف: <strong>تعريفه، ومتى يُستخدم، ومزاياه وعيوبه</strong>.</div>
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>اذكر أهداف المحاضرة الثالثة الستة.</summary><div class="answer">الخصائص، والمزايا والمخاطر، والمعمارية والوظائف، وتعريف نماذج النشر، وحالات استخدام كل نموذج، والترحيل وأنماط التكامل الهجين.</div></details>
+  </div>
+</section>
+
+<!-- ================= 2. Characteristics ================= -->
+<section class="sec" id="characteristics" data-slides="3">
+  <h2 data-short="الخصائص الخمس (مراجعة)">خصائص الحوسبة السحابية <span class="en">Characteristics of Cloud Computing</span></h2>
+  <p class="lead">رسمت المحاضِرة الخصائص الخمس على شكل <strong>مظلة</strong>: كلها تحت مظلة واحدة اسمها الحوسبة السحابية، وإذا غابت واحدة منها فالخدمة ليست سحابة حقيقية.</p>
+  <div class="cards cols-5">
+    <div class="card c-blue"><span class="card-icon">🧑‍💻</span><span class="card-en">On-demand self-service</span><div class="card-body"><span class="c">Users manage resources independently</span>: المستخدم يطلب الموارد ويديرها بنفسه دون الرجوع إلى موظف عند المزوّد.</div></div>
+    <div class="card c-teal"><span class="card-icon">🌐</span><span class="card-en">Broad network access</span><div class="card-body"><span class="c">Services accessible via standard networks</span>: الخدمة متاحة عبر الشبكات القياسية (الإنترنت) ومن أي جهاز: هاتف أو حاسوب أو جهاز لوحي.</div></div>
+    <div class="card c-violet"><span class="card-icon">⚡</span><span class="card-en">Rapid elasticity</span><div class="card-body"><span class="c">Quick scaling of resources</span>: الموارد تزيد وتنقص بسرعة حسب الحمل.</div></div>
+    <div class="card c-amber"><span class="card-icon">👥</span><span class="card-en">Resource pooling</span><div class="card-body"><span class="c">Shared resources across applications</span>: الموارد مجمّعة ومشتركة بين عدة تطبيقات ومستخدمين.</div></div>
+    <div class="card c-green"><span class="card-icon">📏</span><span class="card-en">Measured service</span><div class="card-body"><span class="c">Tracked resource utilization for billing</span>: الاستخدام مُقاس ومُتتبَّع، والفاتورة حسب الاستهلاك.</div></div>
+  </div>
+  <div class="mnemo"><strong class="callout-title">🔑 للحفظ</strong>
+    <span class="big">O-B-R-R-M</span> = <span class="en plain">On-demand</span>، <span class="en plain">Broad</span>، <span class="en plain">Rapid</span>، <span class="en plain">Resource pooling</span>، <span class="en plain">Measured</span>.<br>
+    جملة مساعدة: «<strong>O</strong>ne <strong>B</strong>ig <strong>R</strong>ed <strong>R</strong>ain <strong>M</strong>achine»، والمظلة تحميك من المطر 🌂.</div>
+  <div class="callout analogy"><strong class="callout-title">🏨 تشبيه: الفندق</strong>
+    تحجز غرفتك عبر التطبيق بنفسك (<span class="en">self-service</span>)، من أي مكان (<span class="en">network access</span>). الفندق نفسه يخدم مئات النزلاء (<span class="en">pooling</span>)، وتستطيع أن تضيف غرفة أو تلغيها بسرعة (<span class="en">elasticity</span>)، وتدفع عن الليالي التي قضيتها فقط (<span class="en">measured</span>).</div>
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>ما الخاصية المسؤولة عن أن الفاتورة تعتمد على الاستهلاك؟</summary><div class="answer"><span class="en">Measured service</span>: يُتتبَّع استخدام الموارد لأجل الفوترة (<span class="en">tracked resource utilization for billing</span>).</div></details>
+    <details class="recall"><summary>ما الفرق بين <span class="en">resource pooling</span> و<span class="en">rapid elasticity</span>؟</summary><div class="answer">الـ <span class="en">pooling</span> يعني أن الموارد مشتركة بين عدة مستخدمين وتطبيقات. أما الـ <span class="en">elasticity</span> فتعني أن الكمية المخصصة لك تكبر وتصغر بسرعة حسب حاجتك.</div></details>
+  </div>
+</section>
+
+<!-- ================= 3. Front/Back End ================= -->
+<section class="sec" id="architecture" data-slides="4">
+  <h2 data-short="المعمارية: الواجهة والخلفية">المعمارية: الواجهة الأمامية والخلفية <span class="en">Architecture — Front End &amp; Back End</span></h2>
+  <p class="lead">تنقسم معمارية السحابة إلى جزأين يربط بينهما الإنترنت: جزء عند المستخدم وجزء عند مزوّد الخدمة.</p>
+  <div class="vs">
+    <div class="vs-col">
+      <h4>🖥️ الواجهة الأمامية <span class="en">Front End</span></h4>
+      <ul>
+        <li><span class="en">The client interfaces which help to access the cloud computing</span>: الواجهات التي يستخدمها العميل للوصول إلى السحابة.</li>
+        <li>مثال: <span class="c">المتصفح</span> (<span class="en">Browser</span>) أو <span class="c">تطبيق</span> صنعته الشركة نفسها (<span class="en">an app created by the company itself</span>).</li>
+        <li>في الرسم اسمها <span class="en">Client Infrastructure</span>.</li>
+      </ul>
+    </div>
+    <div class="vs-mid">VS</div>
+    <div class="vs-col">
+      <h4>🏭 الواجهة الخلفية <span class="en">Back End</span></h4>
+      <ul>
+        <li><span class="en c">Services</span>: الخدمات التي تُقدَّم للمستخدم.</li>
+        <li><span class="en c">Management</span>: الإدارة، أي تنظيم الموارد وتوزيعها.</li>
+        <li><span class="en c">Infrastructure</span>: البنية التحتية من خوادم وتخزين وشبكات.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>رسم المعمارية كما في الشريحة</h3>
+  <div class="arch" dir="ltr">
+    <div class="top">
+      <div class="layer you" style="width:70%"><span class="en">Client Infrastructure</span><small>Front End</small></div>
+      <div class="down">⇅</div>
+      <div class="cloud">Internet</div>
+      <div class="down">⇅</div>
+    </div>
+    <div class="pillar mgmt">Management</div>
+    <div class="mid">
+      <div class="layer span"><span class="en">Application</span></div>
+      <div class="row2">
+        <div class="layer"><span class="en">Service</span></div>
+        <div class="layer"><span class="en">Cloud Runtime</span></div>
+      </div>
+      <div class="layer shared"><span class="en">Storage</span></div>
+      <div class="layer shared"><span class="en">Infrastructure</span></div>
+      <div class="tag" style="text-align:center">Back End</div>
+    </div>
+    <div class="pillar sec">Security</div>
+  </div>
+  <div class="callout key"><strong class="callout-title">📌 اقرأ الرسم هكذا</strong>
+    <ul>
+      <li>العميل (<span class="en">Client Infrastructure</span>) هو الـ <span class="c">Front End</span>، ويتصل بالسحابة عبر <span class="c">الإنترنت</span>.</li>
+      <li>داخل الـ <span class="en">Back End</span>، من الأعلى إلى الأسفل: <span class="en">Application</span> ثم <span class="en">Service</span> و<span class="en">Cloud Runtime</span> ثم <span class="en">Storage</span> ثم <span class="en">Infrastructure</span>.</li>
+      <li>على الجانبين عمودان يغطّيان كل الطبقات: <span class="c">Management</span> و<span class="c">Security</span>. الرسالة هنا أن الإدارة والأمان ليسا طبقة واحدة، بل يمتدّان عبر كل الطبقات.</li>
+    </ul>
+  </div>
+  <div class="callout analogy"><strong class="callout-title">🍽️ تشبيه: المطعم</strong>
+    صالة الطعام والقائمة هما الـ <span class="en">Front End</span>، والمطبخ والمخزن والطهاة هم الـ <span class="en">Back End</span>. والنادل هو الإنترنت الذي ينقل الطلبات بينهما. مدير المطعم (<span class="en">Management</span>) والحراسة (<span class="en">Security</span>) يشرفان على المكان كله.</div>
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>اذكر مثالين على الـ <span class="en">Front End</span>.</summary><div class="answer">المتصفح (<span class="en">Browser</span>)، أو تطبيق صنعته الشركة نفسها.</div></details>
+    <details class="recall"><summary>ما مكوّنات الـ <span class="en">Back End</span> الثلاثة؟ وما العمودان الجانبيان في الرسم؟</summary><div class="answer">المكوّنات: <span class="en">Services</span> و<span class="en">Management</span> و<span class="en">Infrastructure</span>. والعمودان: <span class="en">Management</span> و<span class="en">Security</span>.</div></details>
+  </div>
+</section>
+
+<!-- ================= 4. 4 Layers ================= -->
+<section class="sec" id="layers" data-slides="5">
+  <h2 data-short="الطبقات الأربع">الطبقات الأربع لمعمارية السحابة <span class="en">Cloud Architecture — 4 Layers</span></h2>
+  <p class="lead">هذه نظرة ثانية إلى المعمارية: نتتبّع رحلة الطلب من المستخدم حتى العتاد الفعلي، مرورًا بأربع طبقات.</p>
+  <div class="cards cols-2">
+    <div class="card c-blue"><span class="card-num">1</span><div class="card-title">طبقة المستخدم / العميل</div><span class="card-en">Layer 1 — User/Client Layer</span>
+      <div class="card-body"><ul>
+        <li><span class="en">All the users or client belong to this layer</span>: كل المستخدمين والعملاء ينتمون إلى هذه الطبقة.</li>
+        <li>هنا <span class="c">يبدأ العميل الاتصال</span> (<span class="en">initiates the connection</span>).</li>
+      </ul></div></div>
+    <div class="card c-teal"><span class="card-num">2</span><div class="card-title">طبقة الشبكة</div><span class="card-en">Layer 2 — Network Layer</span>
+      <div class="card-body"><ul>
+        <li>تسمح للمستخدمين بالاتصال بالسحابة (<span class="en">connects users to the cloud</span>).</li>
+        <li>في السحابة <span class="c">العامة</span> هي غالبًا <span class="c">الإنترنت</span>.</li>
+        <li>في السحابة <span class="c">الخاصة</span> هي غالبًا <span class="c">الشبكة المحلية</span> (<span class="en">LAN</span>).</li>
+      </ul></div></div>
+    <div class="card c-violet"><span class="card-num">3</span><div class="card-title">طبقة إدارة السحابة</div><span class="card-en">Layer 3 — Cloud Management Layer</span>
+      <div class="card-body"><ul>
+        <li>برنامج يعمل <span class="c">واجهةً بين الموارد والمستخدم</span>، ويُسمّى <span class="en c">cloud OS</span> (نظام تشغيل السحابة).</li>
+        <li><strong>إدارة الموارد</strong> (<span class="en">resource management</span>): الجدولة (<span class="en c">scheduling</span>) والتزويد (<span class="en c">provisioning</span>).</li>
+        <li><strong>التحسين</strong> (<span class="en">optimization</span>): دمج الخوادم (<span class="en c">server consolidation</span>) ودمج أحمال التخزين (<span class="en c">storage workload consolidation</span>).</li>
+        <li><strong>الحوكمة الداخلية للسحابة</strong> (<span class="en c">internal cloud governance</span>).</li>
+      </ul></div></div>
+    <div class="card c-amber"><span class="card-num">4</span><div class="card-title">طبقة موارد العتاد</div><span class="card-en">Layer 4 — Hardware Resource Layer</span>
+      <div class="card-body"><ul>
+        <li>الموارد المادية الفعلية: <span class="c">الخوادم والتخزين ومكوّنات الشبكة</span> (<span class="en">servers, storage, network components</span>).</li>
+        <li>في الرسم: <span class="en">Physical servers and storage components</span>.</li>
+      </ul></div></div>
+  </div>
+  <h3>شرح المصطلحات الصعبة في الطبقة الثالثة</h3>
+  <div class="table-wrap"><table class="cmp">
+    <thead><tr><th>المصطلح</th><th>معناه</th><th>مثال</th></tr></thead>
+    <tbody>
+      <tr><th><span class="en">Scheduling</span></th><td>تقرير أي مهمة تعمل على أي خادم ومتى.</td><td>توزيع 100 آلة افتراضية على الخوادم المتاحة.</td></tr>
+      <tr><th><span class="en">Provisioning</span></th><td>تجهيز المورد وتسليمه للمستخدم عند طلبه.</td><td>إنشاء خادم افتراضي خلال دقيقة بعد الضغط على زر.</td></tr>
+      <tr><th><span class="en">Server consolidation</span></th><td>جمع أحمال عدة خوادم شبه فارغة على خوادم أقل، لتوفير الطاقة والتكلفة.</td><td>10 خوادم يعمل كل منها بنسبة 10% تُدمج في خادمين.</td></tr>
+      <tr><th><span class="en">Storage workload consolidation</span></th><td>تجميع بيانات وأحمال التخزين المتفرقة في موارد تخزين أقل وأكفأ.</td><td>نقل أقراص متفرقة إلى نظام تخزين مركزي مشترك.</td></tr>
+      <tr><th><span class="en">Internal cloud governance</span></th><td>سياسات وقواعد تنظّم استخدام الموارد: من يستخدم ماذا، وما الحدود والصلاحيات.</td><td>حدّ أقصى لعدد الخوادم لكل قسم.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="mnemo"><strong class="callout-title">🔑 للحفظ: الترتيب من المستخدم إلى العتاد</strong>
+    <span class="big">U-N-M-H</span>: <span class="en plain">User → Network → Management → Hardware</span><br>
+    جملة مساعدة: «<strong>U</strong>sers <strong>N</strong>eed <strong>M</strong>ore <strong>H</strong>ardware».</div>
+  <div class="callout warn"><strong class="callout-title">⚠️ انتبه</strong>
+    الشريحة رسمت الطبقات بترتيب معكوس، فالـ <span class="en">Hardware</span> في الأعلى والـ <span class="en">User</span> في الأسفل، لكن الترقيم الصحيح: <strong>Layer 1 = User</strong> و<strong>Layer 4 = Hardware</strong>. ولا تخلط بين الطبقات الأربع هنا والمكوّنات الخمسة في القسم التالي.</div>
+  <div class="callout exam"><strong class="callout-title">🎯 كيف يأتي في الامتحان؟</strong>
+    «<span class="en">Explain the four layers of cloud architecture</span>»: اكتب عنوانًا لكل طبقة، وتحته وظيفتها، ومثالًا. والطبقة الثالثة تحتاج أطول شرح، لأن فيها الـ <span class="en">cloud OS</span> ووظائفه الثلاث: <span class="en">management</span> و<span class="en">optimization</span> و<span class="en">governance</span>.</div>
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>ما طبقة الشبكة في السحابة العامة؟ وما هي في السحابة الخاصة؟</summary><div class="answer">في السحابة العامة هي الإنترنت، وفي السحابة الخاصة هي الشبكة المحلية <span class="en">LAN</span>.</div></details>
+    <details class="recall"><summary>ما الوظائف الثلاث لطبقة إدارة السحابة؟</summary><div class="answer">إدارة الموارد (<span class="en">scheduling</span> و<span class="en">provisioning</span>)، والتحسين (<span class="en">server consolidation</span> و<span class="en">storage workload consolidation</span>)، والحوكمة الداخلية (<span class="en">internal cloud governance</span>). وكلها يقوم بها برنامج يعمل كـ <span class="en">cloud OS</span>.</div></details>
+    <details class="recall"><summary>في أي طبقة يبدأ الاتصال؟</summary><div class="answer">في الطبقة الأولى: <span class="en">User/Client Layer</span>.</div></details>
+  </div>
+</section>
+
+<!-- ================= 5. 5 Components ================= -->
+<section class="sec" id="components" data-slides="6">
+  <h2 data-short="المكوّنات الخمسة">مكوّنات معمارية الحوسبة السحابية <span class="en">Components of Cloud Computing Architecture</span></h2>
+  <p class="lead">خمسة مكوّنات مرتّبة من الأعلى (ما يراه المستخدم) إلى الأسفل (العتاد الفعلي). كل مكوّن يعتمد على الذي تحته.</p>
+  <div class="stack-row">
+    <div class="stack">
+      <div class="stack-title">المكدّس كما في الشريحة</div>
+      <div class="layer you"><span class="en">1. Application</span></div>
+      <div class="layer you"><span class="en">2. Platform</span></div>
+      <div class="layer shared"><span class="en">3. Virtualized infrastructure</span></div>
+      <div class="layer shared"><span class="en">4. Virtualization</span></div>
+      <div class="layer provider"><span class="en">5. Server / storage / datacenters</span></div>
+    </div>
+    <div>
+      <ol>
+        <li><strong><span class="en">Application</span></strong>: الطبقة العليا، وفيها <span class="c">تُنفَّذ التطبيقات</span>.</li>
+        <li><strong><span class="en">Platform</span></strong>: المنصّات <span class="c">المسؤولة عن تنفيذ التطبيق</span>، وتقع <span class="c">بين البنية التحتية والتطبيق</span>.</li>
+        <li><strong><span class="en">Virtualized Infrastructure</span></strong>: الموارد التي تعمل فوقها المكوّنات الأخرى، وتوفّر <span class="c">القدرة الحاسوبية</span> للمستخدم.</li>
+        <li><strong><span class="en">Virtualization</span></strong>: عملية <span class="c">إنشاء مكوّنات منطقية فوق الموارد المادية</span> الموجودة. هذه المكوّنات المنطقية <span class="c">معزولة ومستقلة</span>، ومنها تتكوّن البنية التحتية.</li>
+        <li><strong><span class="en">Physical hardware</span></strong>: العتاد المادي الذي توفّره <span class="c">وحدات الخوادم والتخزين</span> (<span class="en">server and storage units</span>).</li>
+      </ol>
+    </div>
+  </div>
+  <div class="def">
+    <span class="def-term">Virtualization</span><span class="def-ar">المحاكاة الافتراضية</span>
+    <div class="def-body"><p>تحويل خادم مادي واحد إلى عدة أجهزة منطقية (افتراضية)، كل منها معزول عن الآخر ومستقل عنه، كأنه جهاز حقيقي منفصل.</p></div>
+    <span class="quote">Virtualization is the process of making logical components of resources over the existing physical resources. The logical components are isolated and independent, which form the infrastructure.</span>
+  </div>
+  <div class="callout analogy"><strong class="callout-title">🏢 تشبيه: العمارة السكنية</strong>
+    الأرض والخرسانة هما العتاد المادي، وتقسيم المبنى إلى شقق مستقلة هو الـ <span class="en">Virtualization</span>. الشقق الجاهزة بالكهرباء والماء هي الـ <span class="en">Virtualized Infrastructure</span>، والأثاث والمطبخ المجهّز هما الـ <span class="en">Platform</span>، والحياة التي تعيشها داخل الشقة هي الـ <span class="en">Application</span>.</div>
+  <div class="callout tip"><strong class="callout-title">💡 ربط مع المحاضرة 4</strong>
+    هذا المكدّس مرتبط بنماذج الخدمة: الـ <span class="en">IaaS</span> يقدّم لك حتى طبقة <span class="en">Virtualized infrastructure</span>، والـ <span class="en">PaaS</span> يقدّم حتى طبقة <span class="en">Platform</span>، والـ <span class="en">SaaS</span> يقدّم الـ <span class="en">Application</span> كاملًا.</div>
+  <div class="mnemo"><strong class="callout-title">🔑 للحفظ من الأعلى إلى الأسفل</strong>
+    <span class="big">A-P-V-V-P</span>: <span class="en plain">Application, Platform, Virtualized infra, Virtualization, Physical</span><br>
+    جملة مساعدة: «<strong>A</strong>ll <strong>P</strong>eople <strong>V</strong>isit <strong>V</strong>irtual <strong>P</strong>laces».</div>
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>ما الفرق بين <span class="en">Virtualization</span> و<span class="en">Virtualized Infrastructure</span>؟</summary><div class="answer">الـ <span class="en">Virtualization</span> هي <strong>العملية</strong> التي تُنشئ مكوّنات منطقية معزولة فوق العتاد. والـ <span class="en">Virtualized Infrastructure</span> هي <strong>النتيجة</strong>: موارد جاهزة تعمل فوقها المكوّنات الأخرى وتوفّر القدرة الحاسوبية.</div></details>
+    <details class="recall"><summary>أين تقع الـ <span class="en">Platform</span>؟ وما وظيفتها؟</summary><div class="answer">بين البنية التحتية والتطبيق، وهي مسؤولة عن تنفيذ التطبيق.</div></details>
+  </div>
+</section>
+
+<!-- ================= 6. Deployment model def ================= -->
+<section class="sec" id="what-is" data-slides="7">
+  <h2 data-short="ما نموذج النشر؟">ما هو نموذج النشر؟ <span class="en">What is a Deployment Model?</span></h2>
+  <div class="def">
+    <span class="def-term">Deployment Model</span><span class="def-ar">نموذج النشر</span>
+    <div class="def-body"><p>يحدّد <span class="c">أين</span> تُجهَّز الموارد السحابية، و<span class="c">كيف</span>، و<span class="c">من يديرها</span>.</p></div>
+    <span class="quote">Definition: where and how cloud resources are provisioned and who manages them.</span>
+  </div>
+  <p>ونموذج النشر هو الذي يحدّد ثلاثة أمور (<span class="en">Determines</span>):</p>
+  <div class="cards cols-3">
+    <div class="card c-blue"><span class="card-icon">🎛️</span><span class="card-en">Control</span><div class="card-title">التحكّم</div><div class="card-body">إلى أي مدى تتحكّم في الموارد والإعدادات.</div></div>
+    <div class="card c-teal"><span class="card-icon">🧱</span><span class="card-en">Isolation</span><div class="card-body"><strong>العزل</strong>: هل مواردك منفصلة عن غيرك أم مشتركة معهم.</div></div>
+    <div class="card c-violet"><span class="card-icon">🧑‍🔧</span><span class="card-en">Operational responsibility</span><div class="card-body"><strong>المسؤولية التشغيلية</strong>: من يصون ويحدّث ويراقب.</div></div>
+  </div>
+  <div class="callout warn"><strong class="callout-title">⚠️ فخ شائع</strong>
+    نموذج <strong>النشر</strong> (<span class="en">Deployment</span>: Public و Private و Hybrid…) يجيب عن سؤال <strong>أين ومن يملك</strong>. أما نموذج <strong>الخدمة</strong> (<span class="en">Service</span>: IaaS و PaaS و SaaS، في المحاضرة 4) فيجيب عن سؤال <strong>ماذا تحصل عليه ومن يدير أي طبقة</strong>. النوعان مستقلان، ويمكن الجمع بينهما، مثل <span class="en">Public IaaS</span>.</div>
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>عرّف نموذج النشر، واذكر الأمور الثلاثة التي يحدّدها.</summary><div class="answer">هو أين وكيف تُجهَّز الموارد السحابية ومن يديرها. ويحدّد: التحكّم (<span class="en">control</span>)، والعزل (<span class="en">isolation</span>)، والمسؤولية التشغيلية (<span class="en">operational responsibility</span>).</div></details>
+  </div>
+</section>
+
+<!-- ================= 7. Models map ================= -->
+<section class="sec" id="models-map" data-slides="8">
+  <h2 data-short="خريطة النماذج الخمسة">خريطة نماذج النشر <span class="en">Cloud Deployment Models</span></h2>
+  <p class="lead">تعرض الشريحة خمسة نماذج: أربعة مستقلة، وخامسًا (<span class="en">Hybrid</span>) يتكوّن من دمج اثنين منها.</p>
+  <div class="map">
+    <div class="m" style="--card-c:#2563eb">🌍<b>Public Cloud</b><span>سحابة عامة</span></div>
+    <div class="m" style="--card-c:#dc2626">🔒<b>Private Cloud</b><span>سحابة خاصة</span></div>
+    <div class="m" style="--card-c:#16a34a">🤝<b>Community Cloud</b><span>سحابة مجتمعية</span></div>
+    <div class="m" style="--card-c:#7c3aed">☁️☁️<b>Multi-Cloud</b><span>سحابات متعددة</span></div>
+    <div class="m hy" style="--card-c:#d97706">🔗<b>Hybrid Cloud</b><span>هجينة = <span class="en plain">Public</span> + <span class="en plain">Private</span></span></div>
+  </div>
+  <div class="cards cols-5">
+    <div class="card c-blue"><span class="card-en">Public</span><div class="card-body">يملكها مزوّد خارجي ويتشاركها كثيرون.</div></div>
+    <div class="card c-red"><span class="card-en">Private</span><div class="card-body">مخصصة لمؤسسة واحدة.</div></div>
+    <div class="card c-amber"><span class="card-en">Hybrid</span><div class="card-body">خاصة وعامة معًا، مع تنسيق بينهما.</div></div>
+    <div class="card c-violet"><span class="card-en">Multi-Cloud</span><div class="card-body">عدة مزوّدين عامّين في وقت واحد.</div></div>
+    <div class="card c-green"><span class="card-en">Community</span><div class="card-body">تتشاركها مؤسسات من قطاع واحد.</div></div>
+  </div>
+  <div class="mnemo"><strong class="callout-title">🔑 للحفظ</strong>
+    <span class="big">P-P-H-M-C</span>: «<strong>P</strong>ublic <strong>P</strong>rivate <strong>H</strong>ybrid <strong>M</strong>ulti <strong>C</strong>ommunity». تخيّل السكن: <strong>فندق</strong> (عام)، و<strong>بيتك</strong> (خاص)، و<strong>بيتك مع حجز فندق وقت الضيوف</strong> (هجين)، و<strong>عدة فنادق من سلاسل مختلفة</strong> (متعدد)، و<strong>سكن جامعي مشترك</strong> (مجتمعي).</div>
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>أي نموذج يتكوّن من دمج نموذجين آخرين؟ وما هما؟</summary><div class="answer">الـ <span class="en">Hybrid Cloud</span>، ويتكوّن من دمج <span class="en">Public</span> و<span class="en">Private</span>.</div></details>
+  </div>
+</section>
+
+<!-- ================= 8. Criteria ================= -->
+<section class="sec" id="criteria" data-slides="9">
+  <h2 data-short="معايير اختيار النموذج">اختيار النموذج: المعايير الأساسية <span class="en">Choosing a Model: Primary Criteria</span></h2>
+  <p class="lead">كيف تقرّر أي نموذج يناسب مؤسستك؟ عبر أربعة أسئلة:</p>
+  <div class="cards cols-2">
+    <div class="card c-red"><span class="card-num">1</span><span class="card-en">Data sensitivity and compliance needs</span><div class="card-body"><strong>حساسية البيانات واحتياجات الامتثال</strong>: هل البيانات طبية أو مالية أو حكومية؟ هل هناك قوانين تفرض مكانها؟ كلما زادت الحساسية اتجهت نحو <span class="c">Private</span> أو <span class="c">Hybrid</span>.</div></div>
+    <div class="card c-blue"><span class="card-num">2</span><span class="card-en">Expected load pattern and scalability needs</span><div class="card-body"><strong>نمط الحمل المتوقع والحاجة إلى التوسّع</strong>: هل الحمل ثابت أم فيه قفزات (مثل مواسم التخفيضات)؟ القفزات الكبيرة تناسبها السحابة <span class="c">Public</span>.</div></div>
+    <div class="card c-amber"><span class="card-num">3</span><span class="card-en">Cost model preference (CAPEX vs OPEX)</span><div class="card-body"><strong>نموذج التكلفة المفضّل</strong>: هل تفضّل استثمارًا رأسماليًا مقدّمًا أم مصاريف تشغيلية مستمرة؟</div></div>
+    <div class="card c-violet"><span class="card-num">4</span><span class="card-en">Operational capabilities and vendor strategy</span><div class="card-body"><strong>القدرات التشغيلية واستراتيجية المزوّد</strong>: هل لديك فريق قادر على إدارة سحابة خاصة؟ وهل تريد مزوّدًا واحدًا أم عدة مزوّدين؟</div></div>
+  </div>
+  <h3><span class="en">CAPEX</span> مقابل <span class="en">OPEX</span></h3>
+  <div class="vs">
+    <div class="vs-col"><h4>💰 <span class="en">CAPEX</span>: <span class="en plain">Capital Expenditure</span></h4>
+      <p>نفقات <span class="c">رأسمالية</span>: تدفع مبلغًا كبيرًا <span class="c">مقدّمًا</span> لشراء أصول تملكها، مثل الخوادم ومركز البيانات.</p>
+      <p>ترتبط غالبًا بالسحابة الخاصة والبنية التقليدية.</p></div>
+    <div class="vs-mid">VS</div>
+    <div class="vs-col"><h4>🧾 <span class="en">OPEX</span>: <span class="en plain">Operational Expenditure</span></h4>
+      <p>نفقات <span class="c">تشغيلية</span>: تدفع <span class="c">باستمرار حسب الاستخدام</span>، شهريًا أو بالساعة، ولا تملك شيئًا.</p>
+      <p>ترتبط بالسحابة العامة ونموذج <span class="en">pay-as-you-go</span>.</p></div>
+  </div>
+  <div class="callout analogy"><strong class="callout-title">🚗 تشبيه</strong>
+    <span class="en">CAPEX</span> يشبه <strong>شراء سيارة</strong>: مبلغ كبير اليوم، والسيارة ملكك. و<span class="en">OPEX</span> يشبه <strong>استخدام تطبيقات النقل</strong>: تدفع عن كل مشوار فقط.</div>
+  <div class="callout exam"><strong class="callout-title">🎯 سؤال سيناريو متوقَّع</strong>
+    عندما يُعطى لك سيناريو ويُطلب منك اختيار نموذج، <strong>مرّ على المعايير الأربعة واحدًا واحدًا</strong>، وطبّق كل معيار على الحالة، ثم اختر النموذج. هذا ما يميّز الإجابة الكاملة عن الإجابة المختصرة.</div>
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>اذكر المعايير الأربعة لاختيار نموذج النشر.</summary><div class="answer">حساسية البيانات والامتثال، ونمط الحمل والحاجة إلى التوسّع، ونموذج التكلفة (<span class="en">CAPEX</span> مقابل <span class="en">OPEX</span>)، والقدرات التشغيلية واستراتيجية المزوّد.</div></details>
+    <details class="recall"><summary>ما الفرق بين <span class="en">CAPEX</span> و<span class="en">OPEX</span>؟</summary><div class="answer"><span class="en">CAPEX</span> استثمار رأسمالي مقدّم لشراء أصول تملكها. و<span class="en">OPEX</span> مصاريف تشغيلية مستمرة تدفعها حسب الاستخدام.</div></details>
+  </div>
+</section>
+
+<!-- ================= 9. Public ================= -->
+<section class="sec" id="public" data-slides="10-11">
+  <h2 data-short="السحابة العامة">السحابة العامة <span class="en">Public Cloud</span></h2>
+  <div class="def">
+    <span class="def-term">Public Cloud</span><span class="def-ar">السحابة العامة</span>
+    <div class="def-body"><p>موارد <span class="c">يملكها ويشغّلها مزوّد خارجي</span> (<span class="en">third-party provider</span>)، وتُقدَّم <span class="c">عند الطلب</span>، وهي <span class="c">متعددة المستأجرين</span>، وتدفع ثمنها <span class="c">حسب الاستخدام</span>.</p></div>
+    <span class="quote">Resources owned and operated by third-party providers · On-demand, multi-tenant, pay-as-you-go</span>
+  </div>
+  <div class="cards cols-3">
+    <div class="card c-blue"><span class="card-en">On-demand</span><div class="card-body">تحصل على المورد فور طلبه.</div></div>
+    <div class="card c-teal"><span class="card-en">Multi-tenant</span><div class="card-body">عدة عملاء (مستأجرين) يتشاركون نفس البنية التحتية، مع عزل منطقي بينهم.</div></div>
+    <div class="card c-violet"><span class="card-en">Pay-as-you-go</span><div class="card-body">تدفع حسب ما تستهلك، دون عقود كبيرة مقدّمة.</div></div>
+  </div>
+  <p>أمثلة: <span class="en">AWS</span> و<span class="en">Microsoft Azure</span> و<span class="en">Google Cloud</span>.</p>
+  <div class="pc">
+    <div class="pros"><h4>✅ المزايا <span class="en plain">Pros</span></h4><ul>
+      <li><span class="en c">Elasticity</span>: توسّع وتقليص سريع.</li>
+      <li><span class="en c">Low CAPEX</span>: لا استثمار كبير مقدّم.</li>
+      <li><span class="en c">Global footprint</span>: مراكز بيانات حول العالم، فتكون قريبًا من مستخدميك.</li>
+      <li><span class="en c">Managed services</span>: خدمات جاهزة يديرها المزوّد، مثل قواعد البيانات والتخزين.</li>
+    </ul></div>
+    <div class="cons"><h4>❌ العيوب <span class="en plain">Cons</span></h4><ul>
+      <li><span class="en c">Less control</span>: تحكّم أقل في البنية والمكان.</li>
+      <li><span class="en c">Data residency concerns</span>: مخاوف حول مكان تخزين البيانات (أي دولة).</li>
+      <li><span class="en c">Potential vendor lock-in</span>: احتمال الارتهان لمزوّد واحد وصعوبة الخروج منه.</li>
+    </ul></div>
+  </div>
+  <div class="callout analogy"><strong class="callout-title">🚌 تشبيه: الحافلة العامة</strong>
+    الحافلة يملكها غيرك، ويركبها كثيرون (<span class="en">multi-tenant</span>)، وتدفع ثمن التذكرة فقط (<span class="en">pay-as-you-go</span>). رخيصة ومتاحة في كل مكان، لكنك لا تختار المسار ولا السائق (<span class="en">less control</span>).</div>
+  <div class="callout warn"><strong class="callout-title">⚠️ انتبه</strong>
+    «<span class="en">Multi-tenant</span>» (عدة مستأجرين على بنية واحدة) يختلف عن «<span class="en">Multi-cloud</span>» (عدة مزوّدين). الأول صفة للسحابة العامة، والثاني نموذج نشر مستقل.</div>
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>اذكر الصفات الثلاث للسحابة العامة.</summary><div class="answer"><span class="en">On-demand</span> و<span class="en">multi-tenant</span> و<span class="en">pay-as-you-go</span>، ويملكها ويشغّلها مزوّد خارجي.</div></details>
+    <details class="recall"><summary>اذكر أربع مزايا وثلاثة عيوب للسحابة العامة.</summary><div class="answer">المزايا: <span class="en">elasticity</span> و<span class="en">low CAPEX</span> و<span class="en">global footprint</span> و<span class="en">managed services</span>. والعيوب: <span class="en">less control</span> و<span class="en">data residency concerns</span> و<span class="en">potential vendor lock-in</span>.</div></details>
+  </div>
+</section>
+
+<!-- ================= 10. Private ================= -->
+<section class="sec" id="private" data-slides="12-13">
+  <h2 data-short="السحابة الخاصة">السحابة الخاصة <span class="en">Private Cloud</span></h2>
+  <div class="def">
+    <span class="def-term">Private Cloud</span><span class="def-ar">السحابة الخاصة</span>
+    <div class="def-body"><p>موارد <span class="c">مخصصة لمؤسسة واحدة فقط</span>. يمكن أن تكون <span class="c">داخل مقرّ المؤسسة</span> (<span class="en">on-premises</span>)، أو <span class="c">مستضافة لدى مزوّد</span> بشرط أن تبقى لمستأجر واحد (<span class="en">single-tenant</span>).</p></div>
+    <span class="quote">Dedicated resources for a single organization · Can be on-premises or hosted by a vendor (single-tenant)</span>
+  </div>
+  <div class="callout warn"><strong class="callout-title">⚠️ فخ شائع</strong>
+    «خاصة» لا تعني بالضرورة «داخل مبنى الشركة». المعيار هو أنها <strong>مخصصة لمؤسسة واحدة</strong> (<span class="en">single-tenant</span>)، حتى لو استضافها مزوّد خارجي.</div>
+  <div class="pc">
+    <div class="pros"><h4>✅ المزايا <span class="en plain">Pros</span></h4><ul>
+      <li><span class="en c">Control</span>: تحكّم كامل في الشبكة والتخزين والسياسات.</li>
+      <li><span class="en c">Compliance</span>: الامتثال للقوانين أسهل.</li>
+      <li><span class="en c">Predictable performance</span>: أداء متوقَّع، لأنه لا يوجد جيران يستهلكون الموارد.</li>
+    </ul></div>
+    <div class="cons"><h4>❌ العيوب <span class="en plain">Cons</span></h4><ul>
+      <li><span class="en c">Higher OPEX/CAPEX</span>: تكلفة أعلى، سواء الاستثمار المقدّم أو التشغيل.</li>
+      <li><span class="en c">Requires in-house skills</span>: يحتاج فريقًا داخليًا خبيرًا.</li>
+      <li><span class="en c">Less elastic than public</span>: مرونة أقل من العامة، لأن التوسّع يعني شراء عتاد جديد.</li>
+    </ul></div>
+  </div>
+  <div class="callout analogy"><strong class="callout-title">🚗 تشبيه: سيارتك الخاصة</strong>
+    تتحكّم في كل شيء، ولا يشاركك فيها أحد، وأداؤها متوقّع. لكنها مكلفة، وتحتاج صيانة ومن يعرف إصلاحها، وإذا احتجت سبعة مقاعد فجأة فعليك شراء سيارة أخرى.</div>
+  <p>من يستخدمها؟ <strong>البنوك والجهات الحكومية والمؤسسات التي تتعامل مع بيانات حساسة أو منظّمة بالقانون</strong> (من الجدول).</p>
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>هل يمكن أن تكون السحابة الخاصة مستضافة لدى مزوّد خارجي؟</summary><div class="answer">نعم، بشرط أن تكون <span class="en">single-tenant</span>، أي مخصصة لمؤسسة واحدة فقط.</div></details>
+    <details class="recall"><summary>لماذا تُعدّ السحابة الخاصة أقل مرونة (<span class="en">elastic</span>) من العامة؟</summary><div class="answer">لأن مواردها محدودة بما تملكه المؤسسة، والتوسّع يتطلب شراء عتاد إضافي وتركيبه، وهذا يستغرق وقتًا ومالًا.</div></details>
+  </div>
+</section>
+
+<!-- ================= 11. Hybrid ================= -->
+<section class="sec" id="hybrid" data-slides="14-15">
+  <h2 data-short="السحابة الهجينة">السحابة الهجينة <span class="en">Hybrid Cloud</span></h2>
+  <div class="def">
+    <span class="def-term">Hybrid Cloud</span><span class="def-ar">السحابة الهجينة</span>
+    <div class="def-body"><p><span class="c">مزيج من سحابة خاصة وسحابة عامة</span>، مع <span class="c">تنسيق</span> (<span class="en">orchestration</span>) بينهما يجعلهما تعملان كنظام واحد. الفكرة: <span class="c">أبقِ البيانات الحساسة داخل المؤسسة</span>، وانتقل إلى العامة عند الحاجة إلى التوسّع (<span class="en c">burst to public for scale</span>).</p></div>
+    <span class="quote">Combination of private and public clouds with orchestration between them · Keep sensitive data on-prem, burst to public for scale</span>
+  </div>
+  <div class="callout analogy"><strong class="callout-title">🏠 تشبيه: بيتك والفندق</strong>
+    تسكن في بيتك (الخاصة) وتحتفظ فيه بأغراضك الثمينة. وفي العيد يزورك ضيوف كثيرون، فتحجز لهم غرفًا في فندق قريب (العامة) لأيام فقط. الـ <span class="en">orchestration</span> هو تنسيق المواصلات بين البيت والفندق.</div>
+
+  <h3>اعتبارات أساسية <span class="en">Key Considerations</span></h3>
+  <div class="cards cols-3">
+    <div class="card c-amber"><span class="card-num">1</span><span class="card-en">Data gravity and replication strategy</span>
+      <div class="card-body"><strong>جاذبية البيانات واستراتيجية النسخ</strong>
+        <ul>
+          <li><span class="en c">Data gravity</span>: البيانات الكبيرة «تجذب» التطبيقات والخدمات إليها. كلما كبرت البيانات صار نقلها أصعب وأغلى، فيُفضَّل نقل المعالجة إلى مكان البيانات.</li>
+          <li><span class="en c">Replication strategy</span>: ما البيانات التي تُنسخ بين البيئتين؟ وكم مرة؟ وفي أي اتجاه؟</li>
+        </ul></div></div>
+    <div class="card c-blue"><span class="card-num">2</span><span class="card-en">Connectivity</span>
+      <div class="card-body"><strong>الاتصال بين البيئتين</strong>
+        <ul>
+          <li><span class="en c">VPN</span>: نفق مشفّر عبر الإنترنت العام. رخيص وسريع الإعداد، لكن أداءه متغيّر.</li>
+          <li><span class="en c">Direct Connect</span>: خط خاص مخصّص بين مركز بياناتك والمزوّد. أداء ثابت وأمان أعلى، لكنه أغلى.</li>
+          <li><span class="en c">Bandwidth</span>: عرض النطاق، أي كمية البيانات التي تمرّ في الثانية.</li>
+          <li><span class="en c">Latency</span>: زمن التأخير، أي الوقت الذي تستغرقه الرسالة للوصول.</li>
+        </ul></div></div>
+    <div class="card c-violet"><span class="card-num">3</span><span class="card-en">Unified monitoring and identity</span>
+      <div class="card-body"><strong>مراقبة موحّدة وهوية موحّدة</strong>
+        <ul>
+          <li>لوحة واحدة تراقب البيئتين معًا، حتى لا تكون هناك نقاط عمياء.</li>
+          <li>نظام هوية واحد: المستخدم يسجّل دخوله مرة واحدة ويحمل نفس الصلاحيات في البيئتين.</li>
+        </ul></div></div>
+  </div>
+  <div class="vs">
+    <div class="vs-col"><h4><span class="en">VPN</span></h4><ul><li>عبر الإنترنت العام (مشفّر)</li><li>تكلفة منخفضة وإعداد سريع</li><li>زمن تأخير وأداء متغيّران</li></ul></div>
+    <div class="vs-mid">VS</div>
+    <div class="vs-col"><h4><span class="en">Direct Connect</span></h4><ul><li>خط خاص مخصّص</li><li>تكلفة أعلى</li><li>عرض نطاق كبير وزمن تأخير منخفض وثابت</li></ul></div>
+  </div>
+  <div class="pc">
+    <div class="pros"><h4>✅ المزايا (من الجدول)</h4><ul>
+      <li>البيانات الحساسة تبقى داخل المؤسسة، مع الاستفادة من العامة في التوسّع.</li>
+      <li>توازن بين التحكّم وكفاءة التكلفة (<span class="en">balances control with cost efficiency</span>).</li>
+    </ul></div>
+    <div class="cons"><h4>❌ التحديات (من الجدول)</h4><ul>
+      <li>تحتاج أدوات تكامل قوية وشبكات آمنة.</li>
+      <li>إدارة الهوية والمراقبة عبر بيئتين معقّدة.</li>
+      <li>التكامل قد يضيف زمن تأخير (<span class="en">latency</span>).</li>
+    </ul></div>
+  </div>
+  <div class="callout exam"><strong class="callout-title">🎯 متوقَّع في الامتحان</strong>
+    «<span class="en">Explain hybrid cloud and its key considerations</span>»: عرّفها (خاصة + عامة + <span class="en">orchestration</span>)، ثم اذكر الفكرة (بيانات حساسة في الداخل و<span class="en">burst</span> إلى العامة)، ثم الاعتبارات الثلاثة بالتفصيل، ثم مثالًا: مستشفى يحفظ سجلات المرضى في سحابة خاصة، ويستخدم العامة لتطبيق المواعيد في أوقات الذروة.</div>
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>ما المقصود بالـ <span class="en">data gravity</span>؟</summary><div class="answer">البيانات الضخمة تجذب التطبيقات والخدمات إليها، لأن نقلها صعب ومكلف. لذلك يُفضَّل نقل المعالجة إلى مكان البيانات، ويجب التخطيط لاستراتيجية النسخ بين البيئتين.</div></details>
+    <details class="recall"><summary>اذكر الاعتبارات الثلاثة للسحابة الهجينة.</summary><div class="answer">1) <span class="en">Data gravity and replication strategy</span>. 2) الاتصال: <span class="en">VPN</span> أو <span class="en">Direct Connect</span>، مع مراعاة <span class="en">bandwidth</span> و<span class="en">latency</span>. 3) <span class="en">Unified monitoring and identity</span>.</div></details>
+    <details class="recall"><summary>ما معنى <span class="en">burst to public for scale</span>؟</summary><div class="answer">عندما تمتلئ موارد السحابة الخاصة وقت الذروة، تنتقل الأحمال الزائدة مؤقتًا إلى السحابة العامة.</div></details>
+  </div>
+</section>
+
+<!-- ================= 12. Multi-cloud ================= -->
+<section class="sec" id="multi" data-slides="16-17">
+  <h2 data-short="السحابة المتعددة">السحابة المتعددة <span class="en">Multi-Cloud</span></h2>
+  <div class="def">
+    <span class="def-term">Multi-Cloud</span><span class="def-ar">السحابات المتعددة</span>
+    <div class="def-body"><p>استخدام خدمات من <span class="c">عدة مزوّدين للسحابة العامة</span> في نفس الوقت. والهدف: <span class="c">تجنّب الارتهان لمزوّد واحد</span> (<span class="en">vendor lock-in</span>)، والاستفادة من <span class="c">أفضل خدمة لدى كل مزوّد</span> (<span class="en">best-of-breed services</span>).</p></div>
+    <span class="quote">Using services from multiple public cloud providers · Intent: avoid vendor lock-in, leverage best-of-breed services</span>
+  </div>
+  <p>مثال: شركة تستخدم <span class="en">AWS</span> للخوادم، و<span class="en">Google Cloud</span> للذكاء الاصطناعي وتحليل البيانات، و<span class="en">Azure</span> لتكاملها مع <span class="en">Microsoft 365</span>.</p>
+  <div class="pc">
+    <div class="pros"><h4>✅ المزايا <span class="en plain">Pros</span></h4><ul>
+      <li><span class="en c">Resilience</span>: الصمود، فإذا تعطّل مزوّد يستمر العمل عند آخر.</li>
+      <li><span class="en c">Best service selection</span>: اختيار أفضل خدمة لكل وظيفة.</li>
+      <li><span class="en c">Negotiation leverage</span>: قوة تفاوضية على الأسعار، لأنك لست مرتبطًا بمزوّد واحد.</li>
+    </ul></div>
+    <div class="cons"><h4>❌ العيوب <span class="en plain">Cons</span></h4><ul>
+      <li><span class="en c">Operational complexity</span>: تعقيد تشغيلي، فلكل مزوّد أدوات وسياسات مختلفة.</li>
+      <li><span class="en c">Higher integration cost</span>: تكلفة تكامل أعلى.</li>
+      <li><span class="en c">Fragmented visibility</span>: رؤية مجزّأة، فيصعب أن ترى كل شيء في مكان واحد.</li>
+    </ul></div>
+  </div>
+  <div class="callout warn"><strong class="callout-title">⚠️ أهم فخ في المحاضرة: <span class="en">Hybrid</span> ليست <span class="en">Multi-Cloud</span></strong>
+    <div class="table-wrap"><table class="cmp" style="min-width:480px">
+      <thead><tr><th></th><th><span class="en">Hybrid Cloud</span></th><th><span class="en">Multi-Cloud</span></th></tr></thead>
+      <tbody>
+        <tr><th>المكوّنات</th><td><strong>خاصة + عامة</strong></td><td><strong>عامة + عامة + عامة…</strong> (عدة مزوّدين)</td></tr>
+        <tr><th>الهدف الأساسي</th><td>إبقاء الحساس في الداخل والتوسّع عند الحاجة</td><td>تجنّب <span class="en">lock-in</span> واختيار الأفضل</td></tr>
+        <tr><th>التحدي الأكبر</th><td>التكامل والشبكة والهوية بين بيئتين</td><td>التعقيد وتوحيد السياسات بين المزوّدين</td></tr>
+      </tbody>
+    </table></div>
+    والنموذجان قد يجتمعان: مؤسسة لديها سحابة خاصة وتستخدم مزوّدَين عامَّين، فهي هجينة ومتعددة في آن واحد.</div>
+  <div class="callout analogy"><strong class="callout-title">📱 تشبيه</strong>
+    الـ <span class="en">Multi-Cloud</span> يشبه أن تستخدم شريحتي اتصال من شركتين مختلفتين: إذا انقطعت شبكة الأولى عملت الثانية، وتختار الأرخص في المكالمات الدولية. لكن عليك متابعة فاتورتين وتطبيقين.</div>
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>ما الفرق الجوهري بين <span class="en">Hybrid</span> و<span class="en">Multi-Cloud</span>؟</summary><div class="answer">الـ <span class="en">Hybrid</span> يجمع خاصة وعامة مع تنسيق بينهما. والـ <span class="en">Multi-Cloud</span> يستخدم عدة مزوّدين <strong>عامّين</strong>.</div></details>
+    <details class="recall"><summary>اذكر ثلاث مزايا وثلاثة عيوب للسحابة المتعددة.</summary><div class="answer">المزايا: <span class="en">resilience</span> و<span class="en">best service selection</span> و<span class="en">negotiation leverage</span>. والعيوب: <span class="en">operational complexity</span> و<span class="en">higher integration cost</span> و<span class="en">fragmented visibility</span>.</div></details>
+  </div>
+</section>
+
+<!-- ================= 13. Community ================= -->
+<section class="sec" id="community" data-slides="18-19">
+  <h2 data-short="السحابة المجتمعية">السحابة المجتمعية <span class="en">Community Cloud</span></h2>
+  <p class="lead">لا توجد لها شريحة مستقلة، لكنها موجودة في جدولَي المقارنة. ادرسها بنفس القالب.</p>
+  <div class="def">
+    <span class="def-term">Community Cloud</span><span class="def-ar">السحابة المجتمعية</span>
+    <div class="def-body"><p>سحابة <span class="c">تتشاركها مؤسسات من مجتمع أو قطاع واحد</span> لها احتياجات متشابهة، وتُدار <span class="c">بشكل مشترك</span> أو عن طريق <span class="c">طرف ثالث</span>.</p></div>
+    <span class="quote">Shared by organizations within a specific community or sector, managed jointly or by a third party.</span>
+  </div>
+  <div class="pc">
+    <div class="pros"><h4>✅ المزايا</h4><ul>
+      <li><span class="c">تقاسم التكلفة</span> (<span class="en">cost sharing</span>).</li>
+      <li>بنية تحتية تعاونية (<span class="en">collaborative infrastructure</span>).</li>
+      <li>امتثال مصمّم على مقاس قطاع له متطلبات تنظيمية أو أمنية مشتركة.</li>
+      <li>أمان خاص بالقطاع وسياسات مشتركة.</li>
+    </ul></div>
+    <div class="cons"><h4>❌ العيوب</h4><ul>
+      <li><span class="c">قابلية توسّع محدودة</span> مقارنة بالنماذج الأخرى، فهي تعتمد على قدرة المجتمع على الاستثمار.</li>
+      <li>تحتاج <span class="c">تنسيقًا قويًا وحوكمة مشتركة</span> بين المشاركين.</li>
+      <li>يجب الاتفاق على التمويل والصيانة.</li>
+    </ul></div>
+  </div>
+  <p><strong>أمثلة الاستخدام</strong>: شبكات الرعاية الصحية، والتحالفات الحكومية، والمؤسسات التعليمية ذات الأهداف المشتركة، مثل عدة جامعات تتشارك سحابة بحثية واحدة.</p>
+  <div class="callout analogy"><strong class="callout-title">🏫 تشبيه: السكن الجامعي المشترك</strong>
+    عدة جامعات تبني سكنًا مشتركًا لطلابها: التكلفة موزّعة، والقواعد متّفق عليها. لكن أي توسعة تحتاج موافقة الجميع وتمويلهم.</div>
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>من يدير السحابة المجتمعية؟ واذكر مثالين.</summary><div class="answer">تُدار بشكل مشترك بين المؤسسات أو عن طريق طرف ثالث. أمثلة: شبكات الرعاية الصحية، والتحالفات الحكومية، والمؤسسات التعليمية.</div></details>
+    <details class="recall"><summary>لماذا تكون قابلية التوسّع فيها محدودة؟</summary><div class="answer">لأن التوسّع يعتمد على قدرة المجتمع على الاستثمار والتوسّع بشكل جماعي، وهذا يحتاج اتفاقًا وتمويلًا مشتركًا.</div></details>
+  </div>
+</section>
+
+<!-- ================= 14. Table 1 ================= -->
+<section class="sec" id="table1" data-slides="18">
+  <h2 data-short="جدول المقارنة 1">جدول المقارنة الأول: الملكية والمزايا والقيود والاستخدام <span class="en">Comparison Table 1</span></h2>
+  <p class="lead">هذا الجدول ملخّص المحاضرة كلها. اقرأه عموديًا (كل نموذج على حدة)، ثم أفقيًا (كل معيار عبر النماذج).</p>
+  <div class="table-wrap"><table class="cmp">
+    <thead><tr><th>النموذج <span class="en plain">Model</span></th><th>الملكية والإدارة <span class="en plain">Ownership &amp; Management</span></th><th>المزايا الرئيسية <span class="en plain">Key Advantages</span></th><th>القيود والتحديات <span class="en plain">Limitations &amp; Challenges</span></th><th>أفضل استخدام <span class="en plain">Best Fit Use Cases</span></th></tr></thead>
+    <tbody>
+      <tr><th><span class="en">Public</span></th>
+        <td>يديرها <span class="c">مزوّد خارجي</span> مثل <span class="en">AWS</span> أو <span class="en">Azure</span>، والبنية <span class="c">مشتركة بين المستخدمين</span>.</td>
+        <td><span class="c">قابلية توسّع عالية</span>، و<span class="c">تكلفة مقدّمة منخفضة</span>، وخدمات جاهزة (قواعد بيانات وتخزين) دون إدارة البنية مباشرة.</td>
+        <td><span class="c">تحكّم أقل</span> في مكان البيانات والبنية، وقد تواجه <span class="c">تحديات تنظيمية</span>، وخطر <span class="en">vendor lock-in</span> عند الاعتماد على مزوّد واحد.</td>
+        <td><span class="c">الشركات الناشئة</span> وتطبيقات الويب والأحمال التي تحتاج مرونة وتوسّعًا ديناميكيًا.</td></tr>
+      <tr><th><span class="en">Private</span></th>
+        <td>تملكها وتشغّلها <span class="c">مؤسسة واحدة</span>، إما <span class="en">on-premises</span> أو عبر مزوّد استضافة مخصّص.</td>
+        <td><span class="c">تحكّم كامل</span> في الشبكة والتخزين والسياسات، و<span class="c">تسهيل الامتثال</span> للقوانين، و<span class="c">أداء متوقَّع</span>.</td>
+        <td><span class="c">استثمار كبير</span> في البنية، وتحتاج <span class="c">خبرة داخلية</span>، و<span class="c">مرونة أقل</span> من العامة.</td>
+        <td><span class="c">البنوك والجهات الحكومية</span> والمؤسسات التي تتعامل مع بيانات حساسة أو منظّمة.</td></tr>
+      <tr><th><span class="en">Hybrid</span></th>
+        <td>تجمع <span class="c">العامة والخاصة</span> مع <span class="c">تكامل آمن</span> بينهما.</td>
+        <td>تُبقي البيانات الحساسة <span class="en">on-premises</span> وتستفيد من العامة للتوسّع، و<span class="c">توازن بين التحكّم وكفاءة التكلفة</span>.</td>
+        <td>تحتاج <span class="c">أدوات تكامل قوية وشبكات آمنة</span>، وإدارة الهوية والمراقبة عبر البيئات <span class="c">معقّدة</span>.</td>
+        <td>المؤسسات الكبيرة التي لديها <span class="c">بيانات حساسة وأحمال تحتاج التوسّع</span> معًا.</td></tr>
+      <tr><th><span class="en">Multi-Cloud</span></th>
+        <td>تستخدم خدمات من <span class="c">عدة مزوّدين عامّين</span> في وقت واحد.</td>
+        <td><span class="c">تقلّل الاعتماد على مزوّد واحد</span>، وتتيح اختيار أفضل خدمة لكل وظيفة، وتحسّن <span class="c">القوة التفاوضية</span>.</td>
+        <td><span class="c">تزيد التعقيد التشغيلي</span> بسبب اختلاف الأدوات والسياسات، والمراقبة والتكامل الموحّد صعبان.</td>
+        <td><span class="c">الشركات العالمية</span> أو المؤسسات التي تحتاج توزيعًا جغرافيًا أو وظيفيًا.</td></tr>
+      <tr><th><span class="en">Community</span></th>
+        <td>تتشاركها مؤسسات من <span class="c">مجتمع أو قطاع محدد</span>، وتُدار بشكل مشترك أو عبر طرف ثالث.</td>
+        <td><span class="c">تقاسم التكلفة</span>، وبنية تعاونية، وامتثال مصمّم لقطاعات لها متطلبات تنظيمية أو أمنية مشتركة.</td>
+        <td><span class="c">توسّع محدود</span> مقارنة بالنماذج الأخرى، وتحتاج <span class="c">تنسيقًا قويًا وحوكمة مشتركة</span>.</td>
+        <td><span class="c">شبكات الرعاية الصحية</span> والتحالفات الحكومية والمؤسسات التعليمية ذات الأهداف المشتركة.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout tip"><strong class="callout-title">💡 طريقة حفظ الجدول</strong>
+    ابدأ بـ<strong>كلمة واحدة</strong> لكل نموذج، ثم ابنِ عليها:
+    <strong>Public = رخيصة ومرنة</strong>، و<strong>Private = تحكّم وأمان</strong>، و<strong>Hybrid = توازن</strong>، و<strong>Multi = لا ارتهان</strong>، و<strong>Community = تقاسم</strong>. ثم تذكّر أن <strong>كل ميزة يقابلها عيب</strong>: المرونة يقابلها تحكّم أقل، والتحكّم يقابله تكلفة أعلى، والتوازن يقابله تعقيد، وتعدّد المزوّدين يقابله تعقيد وتكلفة تكامل، والتقاسم يقابله توسّع محدود وتنسيق.</div>
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>أي نموذج هو الأنسب للشركات الناشئة؟ ولماذا؟</summary><div class="answer">الـ <span class="en">Public</span>، لأن تكلفته المقدّمة منخفضة، وقابليته للتوسّع عالية، وخدماته جاهزة دون إدارة البنية.</div></details>
+    <details class="recall"><summary>أي نموذج يناسب الشركات العالمية التي تحتاج توزيعًا جغرافيًا؟</summary><div class="answer">الـ <span class="en">Multi-Cloud</span>.</div></details>
+  </div>
+</section>
+
+<!-- ================= 15. Table 2 ================= -->
+<section class="sec" id="table2" data-slides="19">
+  <h2 data-short="جدول المقارنة 2">جدول المقارنة الثاني: الأمان والأداء والإدارة والتكلفة والتوسّع <span class="en">Comparison Table 2</span></h2>
+  <div class="table-wrap"><table class="cmp">
+    <thead><tr><th>النموذج</th><th>الأمان <span class="en plain">Security</span></th><th>الأداء <span class="en plain">Performance</span></th><th>سهولة الإدارة <span class="en plain">Ease of Mgmt</span></th><th>التكلفة <span class="en plain">Cost</span></th><th>التوسّع <span class="en plain">Scalability</span></th></tr></thead>
+    <tbody>
+      <tr><th><span class="en">Public</span></th>
+        <td>طبقات أمان قوية يقدّمها المزوّد (تشفير و<span class="en">IAM</span>)، لكن <span class="c">التحكّم الداخلي محدود</span>.</td>
+        <td>جيد عمومًا، لكنه <span class="c">قد يتفاوت</span> بسبب مشاركة البنية مع مستأجرين آخرين.</td>
+        <td><span class="c">سهلة</span>، فالمزوّد يتولّى معظم المهام، لكنها تتطلب فهم أدوات المزوّد.</td>
+        <td><span class="c">تكلفة أولية منخفضة</span>، ونموذج <span class="en">pay-as-you-go</span> يناسب الميزانيات المحدودة.</td>
+        <td><span class="c">مرتفع جدًا</span>: الموارد تُضاف فورًا دون تغيير في البنية.</td></tr>
+      <tr><th><span class="en">Private</span></th>
+        <td><span class="c">أعلى مستوى أمان</span>، مع تحكّم كامل في الشبكة والتشفير والوصول ومكان البيانات.</td>
+        <td><span class="c">متوقَّع وقابل للضبط</span>، لأن الموارد مخصصة بالكامل لمؤسسة واحدة.</td>
+        <td><span class="c">أكثر تعقيدًا</span>، ويحتاج فريقًا داخليًا وخبرة في البنية.</td>
+        <td><span class="c">مرتفعة</span> بسبب البنية المخصصة والصيانة المستمرة.</td>
+        <td><span class="c">محدود</span>: التوسّع يتطلب شراء عتاد إضافي أو تركيبه.</td></tr>
+      <tr><th><span class="en">Hybrid</span></th>
+        <td>تتيح أمانًا <span class="c">مخصصًا لكل بيئة</span>، لكنها تحتاج تنسيقًا دقيقًا <span class="c">لتجنّب الثغرات</span>.</td>
+        <td>جيد إذا وُزّعت الأحمال بحكمة، لكن التكامل <span class="c">قد يضيف latency</span>.</td>
+        <td><span class="c">تعقيد متوسط</span>، وتحتاج أدوات مراقبة وتكامل بين البيئات.</td>
+        <td><span class="c">متوسطة</span>، تجمع موارد داخلية وخارجية فتسمح بميزانية مرنة.</td>
+        <td><span class="c">جيد</span>: يمكن التوسّع إلى العامة مع إبقاء الحساس <span class="en">on-premises</span>.</td></tr>
+      <tr><th><span class="en">Multi-Cloud</span></th>
+        <td>خيارات أمان متنوعة لكل مزوّد، لكن <span class="c">توحيد السياسات صعب</span>.</td>
+        <td>يمكن تحسينه باختيار أنسب الخدمات، لكن <span class="c">التوزيع غير المتوازن</span> قد يسبب مشكلات.</td>
+        <td><span class="c">معقّدة</span> بسبب اختلاف الأدوات والسياسات، وتحتاج مراقبة وتكاملًا موحّدين.</td>
+        <td><span class="c">قد تكون مرتفعة</span> بسبب تعدد المزوّدين وتكرار الخدمات، لكنها تمنح قوة تفاوضية.</td>
+        <td><span class="c">ممتاز</span>: الأحمال تتوزّع على المزوّدين، لكن ذلك يحتاج تخطيطًا دقيقًا.</td></tr>
+      <tr><th><span class="en">Community</span></th>
+        <td>أمان <span class="c">خاص بالقطاع</span> بسياسات مشتركة، لكنه يتطلب توافقًا بين المشاركين.</td>
+        <td>جيد إذا صُمّمت البنية تعاونيًا، وقد يتفاوت حسب مشاركة الموارد.</td>
+        <td>الإدارة المشتركة تتطلب <span class="c">تنسيقًا مستمرًا</span>، وقد تكون أسهل من الخاصة إذا كانت الأدوار واضحة.</td>
+        <td><span class="c">متوسطة</span>: التكلفة موزّعة، لكنها تحتاج اتفاقيات واضحة على التمويل والصيانة.</td>
+        <td><span class="c">محدود</span>: يعتمد على قدرة المجتمع على الاستثمار والتوسّع جماعيًا.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>الجدول الثاني في لمحة واحدة</h3>
+  <div class="table-wrap"><table class="cmp" style="min-width:560px">
+    <thead><tr><th></th><th>الأمان</th><th>الأداء</th><th>سهولة الإدارة</th><th>التكلفة</th><th>التوسّع</th></tr></thead>
+    <tbody>
+      <tr><th><span class="en">Public</span></th><td>قوي / تحكّم محدود</td><td>يتفاوت</td><td class="yes">سهل</td><td class="yes">منخفضة</td><td class="yes">مرتفع جدًا</td></tr>
+      <tr><th><span class="en">Private</span></th><td class="yes">الأعلى</td><td class="yes">متوقَّع</td><td class="no">معقّد</td><td class="no">مرتفعة</td><td class="no">محدود</td></tr>
+      <tr><th><span class="en">Hybrid</span></th><td>مخصص / ثغرات محتملة</td><td>جيد / <span class="en plain">latency</span></td><td>متوسط</td><td>متوسطة</td><td>جيد</td></tr>
+      <tr><th><span class="en">Multi</span></th><td>متنوّع / توحيده صعب</td><td>قابل للتحسين</td><td class="no">معقّد</td><td class="no">قد تكون مرتفعة</td><td class="yes">ممتاز</td></tr>
+      <tr><th><span class="en">Community</span></th><td>خاص بالقطاع</td><td>جيد / يتفاوت</td><td>تنسيق مستمر</td><td>متوسطة (مشتركة)</td><td class="no">محدود</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout key"><strong class="callout-title">📌 القاعدة التي تلخّص الجدول</strong>
+    <strong>العامة والخاصة طرفان متعاكسان</strong>: ما تتفوّق فيه العامة (التكلفة والتوسّع وسهولة الإدارة) تضعف فيه الخاصة، والعكس صحيح (الأمان والأداء المتوقَّع). والهجينة <strong>في المنتصف</strong> في كل شيء تقريبًا، والمتعددة <strong>ممتازة في التوسّع لكنها معقّدة</strong>، والمجتمعية <strong>متوسطة ومحدودة التوسّع</strong>.</div>
+  <div class="callout exam"><strong class="callout-title">🎯 متوقَّع في الامتحان</strong>
+    «<span class="en">Compare public and private cloud in terms of security, performance, management, cost and scalability</span>». أجب بجدول من خمسة صفوف، وكل خلية جملة قصيرة من الجدول أعلاه.</div>
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>لماذا قد يتفاوت أداء السحابة العامة؟</summary><div class="answer">لأن البنية التحتية مشتركة مع مستأجرين آخرين (<span class="en">shared infrastructure with other tenants</span>).</div></details>
+    <details class="recall"><summary>ما مشكلة الأمان في الـ <span class="en">Multi-Cloud</span>؟ وما مشكلته في الـ <span class="en">Hybrid</span>؟</summary><div class="answer">في الـ <span class="en">Multi-Cloud</span>: توحيد السياسات عبر المزوّدين صعب. وفي الـ <span class="en">Hybrid</span>: تحتاج تنسيقًا دقيقًا بين البيئتين لتجنّب الثغرات (<span class="en">gaps</span>).</div></details>
+    <details class="recall"><summary>أي نموذجين قابلية توسّعهما «محدودة»؟</summary><div class="answer">الـ <span class="en">Private</span> (التوسّع يحتاج شراء عتاد) والـ <span class="en">Community</span> (يعتمد على قدرة المجتمع على الاستثمار).</div></details>
+  </div>
+</section>
+
+<!-- ================= 16. TCO ================= -->
+<section class="sec" id="tco" data-slides="20">
+  <h2 data-short="التكلفة الإجمالية TCO">اعتبارات التكلفة: أساسيات التكلفة الإجمالية للملكية <span class="en">Total Cost of Ownership</span></h2>
+  <div class="def">
+    <span class="def-term">TCO — Total Cost of Ownership</span><span class="def-ar">التكلفة الإجمالية للملكية</span>
+    <div class="def-body"><p>كل ما ستدفعه فعليًا طوال عمر الحل، وليس سعر الخادم فقط. تشمل التكاليف <strong>المباشرة</strong> و<strong>غير المباشرة</strong> و<strong>تكاليف نقل البيانات</strong>.</p></div>
+  </div>
+  <div class="cards cols-3">
+    <div class="card c-blue"><span class="card-icon">🖥️</span><div class="card-title">تكاليف مباشرة</div><span class="card-en">Direct costs</span>
+      <div class="card-body"><ul><li><span class="en c">Compute</span>: الحوسبة</li><li><span class="en c">Storage</span>: التخزين</li><li><span class="en c">Network</span>: الشبكة</li></ul></div></div>
+    <div class="card c-amber"><span class="card-icon">👩‍🏫</span><div class="card-title">تكاليف غير مباشرة</div><span class="card-en">Indirect costs</span>
+      <div class="card-body"><ul><li><span class="en c">Staff</span>: الموظفون</li><li><span class="en c">Training</span>: التدريب</li><li><span class="en c">Migration</span>: الترحيل</li><li><span class="en c">Integration</span>: التكامل</li></ul></div></div>
+    <div class="card c-red"><span class="card-icon">📤</span><div class="card-title">نقل البيانات</div><span class="card-en">Data transfer &amp; egress charges</span>
+      <div class="card-body">رسوم نقل البيانات، وخاصة <span class="en c">egress</span>: رسوم <strong>إخراج</strong> البيانات من سحابة المزوّد. إدخال البيانات غالبًا مجاني، وإخراجها مدفوع.</div></div>
+  </div>
+  <div class="callout analogy"><strong class="callout-title">🧊 تشبيه: جبل الجليد</strong>
+    سعر الخادم هو الجزء الظاهر فوق الماء. وتحت الماء جزء أكبر بكثير: رواتب وتدريب وترحيل وتكامل ورسوم إخراج البيانات. والـ <span class="en">egress</span> يشبه فندقًا يسمح لك بإدخال حقائبك مجانًا، لكنه يأخذ رسومًا على كل حقيبة تخرجها.</div>
+  <div class="callout warn"><strong class="callout-title">⚠️ انتبه</strong>
+    تكاليف الـ <span class="en">egress</span> «مخفية» (<span class="en">hidden costs</span>، المحاضرة <bdi dir="ltr">1+2</bdi>)، وهي أحد أسباب الـ <span class="en">vendor lock-in</span>: إخراج بياناتك الضخمة إلى مزوّد آخر مكلف جدًا.</div>
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>صنّف التالي إلى مباشر وغير مباشر: التدريب، والتخزين، والترحيل، والشبكة، والموظفون.</summary><div class="answer">مباشر: التخزين والشبكة (ومعهما الحوسبة). وغير مباشر: التدريب والترحيل والموظفون (ومعها التكامل).</div></details>
+    <details class="recall"><summary>ما الـ <span class="en">egress charges</span>؟</summary><div class="answer">رسوم يفرضها المزوّد على نقل البيانات خارج سحابته.</div></details>
+  </div>
+</section>
+
+<!-- ================= 17. Data Residency ================= -->
+<section class="sec" id="residency" data-slides="21">
+  <h2 data-short="إقامة البيانات والسيادة">إقامة البيانات والسيادة <span class="en">Data Residency &amp; Sovereignty</span></h2>
+  <div class="vs">
+    <div class="vs-col"><h4>📍 <span class="en">Data Residency</span></h4><p><strong>المكان الجغرافي</strong> الذي تُخزَّن فيه البيانات فعليًا، مثل دولة معيّنة.</p></div>
+    <div class="vs-mid">&amp;</div>
+    <div class="vs-col"><h4>⚖️ <span class="en">Data Sovereignty</span></h4><p>البيانات تخضع <strong>لقوانين الدولة</strong> التي تُخزَّن فيها.</p></div>
+  </div>
+  <ul>
+    <li><span class="en">Legal/regulatory constraints on where data may reside</span>: هناك <span class="c">قيود قانونية وتنظيمية</span> على المكان الذي يُسمح فيه بتخزين البيانات.</li>
+    <li><span class="en">Impact on deployment choice and cross-border flows</span>: هذه القيود <span class="c">تؤثّر في اختيار نموذج النشر</span> وفي <span class="c">تدفّق البيانات عبر الحدود</span>.</li>
+  </ul>
+  <div class="callout analogy"><strong class="callout-title">🏦 مثال واقعي</strong>
+    بنك في دولة ما قد يفرض عليه القانون ألّا تخرج بيانات عملائه خارج الدولة. فإذا لم يكن لدى المزوّد العام منطقة (<span class="en">region</span>) داخل الدولة، يضطر البنك إلى اختيار سحابة <span class="en">Private</span> أو <span class="en">Hybrid</span>.</div>
+  <div class="callout tip"><strong class="callout-title">💡 الربط</strong>
+    هذا هو السبب في أن «<span class="en">data residency concerns</span>» من عيوب السحابة العامة، وأن «<span class="en">Residency</span>» أول بند في <span class="en">Compliance checklist</span> في المحاضرة <bdi dir="ltr">1+2</bdi>.</div>
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>كيف تؤثّر قوانين إقامة البيانات في اختيار نموذج النشر؟</summary><div class="answer">إذا فرض القانون بقاء البيانات داخل دولة معيّنة، فلا يمكن استخدام سحابة عامة ليس لها مراكز بيانات هناك، فيُختار <span class="en">Private</span> أو <span class="en">Hybrid</span>. كما تقيّد هذه القوانين تدفّق البيانات عبر الحدود.</div></details>
+  </div>
+</section>
+
+<!-- ================= 18. Security & governance ================= -->
+<section class="sec" id="security" data-slides="22">
+  <h2 data-short="الأمان والحوكمة">انعكاسات الأمان والحوكمة <span class="en">Security &amp; Governance Implications</span></h2>
+  <div class="cards cols-3">
+    <div class="card c-blue"><span class="card-num">1</span><span class="card-en">Centralized policy enforcement vs distributed controls</span>
+      <div class="card-body"><strong>تطبيق مركزي للسياسات أم ضوابط موزّعة؟</strong>
+        <ul><li><strong>مركزي</strong>: سياسة واحدة تُطبَّق من مكان واحد على كل البيئات. أسهل في التوحيد والتدقيق.</li>
+        <li><strong>موزّع</strong>: كل بيئة أو مزوّد له ضوابطه. أكثر مرونة، لكنه يعرّض للتضارب والثغرات (كما في <span class="en">Multi-Cloud</span> و<span class="en">Hybrid</span>).</li></ul></div></div>
+    <div class="card c-violet"><span class="card-num">2</span><span class="card-en">Identity federation, encryption, key management</span>
+      <div class="card-body"><ul>
+        <li><span class="en c">Identity federation</span>: ربط أنظمة الهوية بين البيئات، فيستخدم الموظف حسابًا واحدًا (مثل حساب الشركة) للدخول إلى عدة سحابات.</li>
+        <li><span class="en c">Encryption</span>: تشفير البيانات أثناء النقل وأثناء التخزين.</li>
+        <li><span class="en c">Key management</span>: إدارة مفاتيح التشفير، من ينشئها ويحفظها ويدوّرها (مثل <span class="en">KMS</span>).</li></ul></div></div>
+    <div class="card c-green"><span class="card-num">3</span><span class="card-en">Auditability and compliance reporting</span>
+      <div class="card-body"><ul>
+        <li><span class="en c">Auditability</span>: القدرة على التدقيق، أي تسجيل من فعل ماذا ومتى.</li>
+        <li><span class="en c">Compliance reporting</span>: تقارير تثبت للجهات التنظيمية أنك ملتزم بالقوانين.</li></ul></div></div>
+  </div>
+  <div class="callout analogy"><strong class="callout-title">🪪 تشبيه: <span class="en">Identity federation</span></strong>
+    مثل بطاقة الهوية الوطنية: لا تحتاج بطاقة منفصلة لكل وزارة، فجهة واحدة تُصدر الهوية والجهات الأخرى «تثق» بها.</div>
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>ما المقصود بالـ <span class="en">identity federation</span>؟ ولماذا يهمّ في السحابة الهجينة؟</summary><div class="answer">ربط أنظمة الهوية بين بيئات مختلفة ليستخدم المستخدم هوية واحدة. وهو مهم في الهجينة لتوحيد الهوية والصلاحيات بين الخاصة والعامة (<span class="en">unified identity</span>).</div></details>
+    <details class="recall"><summary>اذكر ثلاثة انعكاسات أمنية لنموذج النشر.</summary><div class="answer">مركزية السياسات أو توزيعها، و<span class="en">identity federation</span> مع التشفير وإدارة المفاتيح، وقابلية التدقيق وتقارير الامتثال.</div></details>
+  </div>
+</section>
+
+<!-- ================= 19. Integration patterns ================= -->
+<section class="sec" id="integration" data-slides="23">
+  <h2 data-short="أنماط التكامل الهجين">أنماط التكامل في المعماريات الهجينة <span class="en">Integration Patterns for Hybrid Architectures</span></h2>
+  <p class="lead">ستة أنماط في ثلاثة أزواج. احفظها أزواجًا متقابلة:</p>
+
+  <h3>الزوج الأول: كيف نتعامل مع البيانات الموزّعة؟</h3>
+  <div class="vs">
+    <div class="vs-col"><h4>📋 <span class="en">Data Replication</span>: نسخ البيانات</h4>
+      <p><span class="en">Copies data from one system to another, ensuring availability in multiple locations.</span></p>
+      <p><span class="c">ينسخ البيانات</span> من نظام إلى آخر، فتكون <span class="c">متاحة في عدة أماكن</span>.</p>
+      <p>📌 مثال: نسخة احتياطية من قاعدة البيانات في السحابة العامة.</p></div>
+    <div class="vs-mid">VS</div>
+    <div class="vs-col"><h4>🔭 <span class="en">Data Federation</span>: اتحاد البيانات</h4>
+      <p><span class="en">Accesses data from multiple sources without duplicating it, presenting a unified view.</span></p>
+      <p>يصل إلى البيانات من <span class="c">عدة مصادر دون نسخها</span>، ويعرضها <span class="c">كأنها في مكان واحد</span>.</p>
+      <p>📌 مثال: تقرير يجمع بيانات من قاعدة محلية وأخرى سحابية في لحظة الاستعلام.</p></div>
+  </div>
+
+  <h3>الزوج الثاني: كيف تتواصل الأنظمة؟</h3>
+  <div class="vs">
+    <div class="vs-col"><h4>🚪 <span class="en">API Gateway</span>: بوابة الواجهات البرمجية</h4>
+      <p><span class="en">Acts as a centralized entry point for services, managing access, security, and routing.</span></p>
+      <p><span class="c">نقطة دخول مركزية</span> لكل الخدمات، تدير <span class="c">الوصول والأمان والتوجيه</span>.</p>
+      <p>📌 مثل موظف الاستقبال: كل الطلبات تمرّ به، فيتحقق من هويتك ويوجّهك إلى القسم الصحيح.</p></div>
+    <div class="vs-mid">VS</div>
+    <div class="vs-col"><h4>📨 <span class="en">Message Bus</span>: ناقل الرسائل</h4>
+      <p><span class="en">Enables asynchronous communication between systems, ideal for event-driven architectures.</span></p>
+      <p>يتيح <span class="c">تواصلًا غير متزامن</span> بين الأنظمة، وهو مثالي لـ<span class="c">المعماريات المعتمدة على الأحداث</span>.</p>
+      <p>📌 مثل صندوق البريد: المرسل يضع رسالته ويكمل عمله، والمستقبل يقرؤها حين يتفرّغ.</p></div>
+  </div>
+
+  <h3>الزوج الثالث: أين تتم المعالجة؟</h3>
+  <div class="vs">
+    <div class="vs-col"><h4>📡 <span class="en">Edge Processing</span>: المعالجة الطرفية</h4>
+      <p><span class="en">Performs data analysis near the source (e.g., IoT devices) to reduce latency and bandwidth usage.</span></p>
+      <p>تحلّل البيانات <span class="c">قرب مصدرها</span> (مثل أجهزة <span class="en">IoT</span>) لتقليل <span class="c">زمن التأخير واستهلاك عرض النطاق</span>.</p>
+      <p>📌 مثال: كاميرا ذكية تكتشف الحركة بنفسها وترسل التنبيهات فقط بدل إرسال الفيديو كاملًا.</p></div>
+    <div class="vs-mid">VS</div>
+    <div class="vs-col"><h4>🚀 <span class="en">Cloud Burst</span>: الانفجار إلى السحابة</h4>
+      <p><span class="en">Temporarily expands workloads to the cloud when on-premises resources reach capacity.</span></p>
+      <p><span class="c">يوسّع الأحمال مؤقتًا</span> إلى السحابة عندما <span class="c">تمتلئ الموارد الداخلية</span>.</p>
+      <p>📌 مثال: متجر يعمل على خوادمه، وفي موسم التخفيضات ينقل الزيادة إلى السحابة العامة.</p></div>
+  </div>
+  <div class="mnemo"><strong class="callout-title">🔑 للحفظ: ثلاثة أسئلة لكل زوج</strong>
+    <strong>البيانات</strong>: ننسخها (<span class="en plain">Replication</span>) أم نعرضها دون نسخ (<span class="en plain">Federation</span>)؟<br>
+    <strong>التواصل</strong>: مركزي متزامن (<span class="en plain">API Gateway</span>) أم غير متزامن (<span class="en plain">Message Bus</span>)؟<br>
+    <strong>المعالجة</strong>: قرب المصدر (<span class="en plain">Edge</span>) أم نتمدّد إلى السحابة وقت الضغط (<span class="en plain">Burst</span>)؟</div>
+  <div class="callout warn"><strong class="callout-title">⚠️ لا تخلط</strong>
+    الـ <span class="en">Replication</span> <strong>ينسخ</strong> البيانات (<span class="en">duplicating</span>)، والـ <span class="en">Federation</span> <strong>لا ينسخ</strong> (<span class="en">without duplicating</span>). هذه الكلمة هي مفتاح الفرق بينهما.</div>
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>ما الفرق بين <span class="en">Data Replication</span> و<span class="en">Data Federation</span>؟</summary><div class="answer">الـ <span class="en">Replication</span> ينسخ البيانات إلى نظام آخر لضمان توفّرها في عدة أماكن. والـ <span class="en">Federation</span> يصل إلى عدة مصادر دون نسخ ويقدّم عرضًا موحّدًا.</div></details>
+    <details class="recall"><summary>أي نمط يناسب أجهزة <span class="en">IoT</span>؟ ولماذا؟</summary><div class="answer">الـ <span class="en">Edge Processing</span>، لأنه يحلّل البيانات قرب مصدرها فيقلّل زمن التأخير واستهلاك عرض النطاق.</div></details>
+    <details class="recall"><summary>ما الـ <span class="en">Cloud Burst</span>؟</summary><div class="answer">توسيع الأحمال مؤقتًا إلى السحابة العامة عندما تصل الموارد الداخلية إلى حدّها الأقصى.</div></details>
+  </div>
+</section>
+
+<!-- ================= 20. Migration ================= -->
+<section class="sec" id="migration" data-slides="24">
+  <h2 data-short="استراتيجيات الترحيل">استراتيجيات الترحيل <span class="en">Migration Strategies</span></h2>
+  <p class="lead">كيف تنقل تطبيقًا موجودًا إلى السحابة؟ ثلاث استراتيجيات، تتدرّج من الأسرع والأقل تغييرًا إلى الأبطأ والأكثر فائدة.</p>
+  <div class="flow">
+    <div class="step c-blue"><span class="step-en">Rehost</span><span class="step-ar">(<span class="en plain">Lift and Shift</span>) انقل كما هو</span></div>
+    <div class="arrow">←</div>
+    <div class="step c-amber"><span class="step-en">Refactor</span><span class="step-ar">(<span class="en plain">Replatform</span>) تعديلات بسيطة</span></div>
+    <div class="arrow">←</div>
+    <div class="step c-green"><span class="step-en">Rearchitect / Replace</span><span class="step-ar">إعادة تصميم أو استبدال</span></div>
+  </div>
+  <div class="cards cols-3">
+    <div class="card c-blue"><span class="card-num">1</span><span class="card-en">Rehost (Lift and Shift)</span>
+      <div class="card-body">نقل التطبيقات إلى السحابة <span class="c">دون تعديل معماريتها</span>. هو <span class="c">الأسرع والأبسط</span>، ومثالي <span class="c">للأنظمة القديمة</span> (<span class="en">legacy</span>) التي تحتاج ترحيلًا سريعًا.
+      <br>🏠 تشبيه: تنقل أثاث بيتك كما هو إلى بيت جديد.</div></div>
+    <div class="card c-amber"><span class="card-num">2</span><span class="card-en">Refactor (Replatform)</span>
+      <div class="card-body"><span class="c">تعديلات بسيطة</span> لتحسين التطبيق لبيئة السحابة، مثل <span class="c">تغيير قاعدة البيانات</span> أو استخدام <span class="c">خدمات سحابية أصلية</span> (<span class="en">cloud-native</span>)، <span class="c">دون إعادة تصميم النظام كله</span>.
+      <br>🏠 تشبيه: تنقل الأثاث، لكنك تستبدل الثلاجة القديمة بثلاجة تناسب المطبخ الجديد.</div></div>
+    <div class="card c-green"><span class="card-num">3</span><span class="card-en">Rearchitect / Replace</span>
+      <div class="card-body"><span class="c">إعادة تصميم</span> التطبيق ليستفيد بالكامل من قدرات السحابة، أو <span class="c">استبداله</span> بحل سحابي أصلي جديد. يقدّم <span class="c">أكبر فائدة على المدى الطويل</span>، لكنه يحتاج <span class="c">وقتًا وموارد أكثر</span>.
+      <br>🏠 تشبيه: تهدم وتبني بيتًا ذكيًا جديدًا، أو تشتري بيتًا جاهزًا.</div></div>
+  </div>
+  <div class="table-wrap"><table class="cmp">
+    <thead><tr><th>المعيار</th><th><span class="en plain">Rehost</span></th><th><span class="en plain">Refactor / Replatform</span></th><th><span class="en plain">Rearchitect / Replace</span></th></tr></thead>
+    <tbody>
+      <tr><th>السرعة</th><td class="yes">الأسرع</td><td>متوسطة</td><td class="no">الأبطأ</td></tr>
+      <tr><th>حجم التغيير في الكود</th><td class="yes">لا تغيير في المعمارية</td><td>تغييرات بسيطة</td><td class="no">إعادة تصميم كاملة أو استبدال</td></tr>
+      <tr><th>التكلفة والجهد الآن</th><td class="yes">منخفضة</td><td>متوسطة</td><td class="no">مرتفعة (وقت وموارد)</td></tr>
+      <tr><th>الاستفادة من السحابة</th><td class="no">محدودة</td><td>جزئية</td><td class="yes">كاملة على المدى الطويل</td></tr>
+      <tr><th>يناسب</th><td>الأنظمة القديمة التي تحتاج ترحيلًا سريعًا</td><td>التحسين دون إعادة بناء</td><td>الأنظمة الاستراتيجية طويلة العمر</td></tr>
+      <tr><th>نموذج الخدمة المرتبط (المحاضرة 4)</th><td><span class="en plain">IaaS</span></td><td><span class="en plain">PaaS</span></td><td><span class="en plain">cloud-native</span> أو بديل <span class="en plain">SaaS</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="mnemo"><strong class="callout-title">🔑 للحفظ</strong>
+    <span class="big">3R</span>: <span class="en plain">Rehost → Refactor → Rearchitect</span>. كلما تقدّمت: <strong>جهد أكبر الآن، وفائدة أكبر لاحقًا</strong>.</div>
+  <div class="callout exam"><strong class="callout-title">🎯 متوقَّع في الامتحان</strong>
+    «<span class="en">Explain the three migration strategies and when to use each</span>»: لكل استراتيجية عرّفها، واذكر مثالها، وسرعتها، وفائدتها، ثم اختم بجدول المقارنة. وتذكّر أن المحاضرة 4 ربطتها بالنماذج: <span class="en">Option A</span> نقل إلى <span class="en">IaaS</span>، و<span class="en">Option B</span> إلى <span class="en">PaaS</span>، و<span class="en">Option C</span> اعتماد بديل <span class="en">SaaS</span>.</div>
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>أي استراتيجية هي الأسرع؟ ولماذا؟</summary><div class="answer">الـ <span class="en">Rehost (Lift and Shift)</span>، لأنها تنقل التطبيق دون تعديل معماريته.</div></details>
+    <details class="recall"><summary>اذكر مثالًا على تعديل ضمن الـ <span class="en">Refactor (Replatform)</span>.</summary><div class="answer">تغيير قاعدة البيانات إلى قاعدة مُدارة، أو استخدام خدمات سحابية أصلية، دون إعادة تصميم النظام كله.</div></details>
+    <details class="recall"><summary>ما ميزة الـ <span class="en">Rearchitect</span> وما عيبها؟</summary><div class="answer">ميزتها أنها تحقق أكبر فائدة على المدى الطويل، وعيبها أنها تحتاج وقتًا وموارد أكثر.</div></details>
+  </div>
+</section>
+
+<!-- ================= 21. Case study ================= -->
+<section class="sec" id="case" data-slides="25">
+  <h2 data-short="دراسة حالة: متجر ناشئ">دراسة حالة قصيرة: متجر إلكتروني ناشئ <span class="en">Short Case Study: E-commerce Startup</span></h2>
+  <p class="lead">هذه الشريحة تطبّق المعايير على حالة حقيقية. تعامل معها كنموذج لإجابة أي سؤال سيناريو.</p>
+  <div class="cards cols-3">
+    <div class="card c-blue"><span class="card-num">1</span><span class="card-en">Use public cloud for web/app and storage (elasticity)</span>
+      <div class="card-body">استخدم <span class="c">السحابة العامة</span> لموقع الويب والتطبيق والتخزين، والسبب: <span class="c">المرونة</span> (<span class="en">elasticity</span>)، لأن حركة المتجر تقفز في المواسم والعروض.</div></div>
+    <div class="card c-teal"><span class="card-num">2</span><span class="card-en">Use managed DB and CDN for performance</span>
+      <div class="card-body">
+        <ul>
+          <li><span class="en c">Managed DB</span>: قاعدة بيانات <strong>يديرها المزوّد</strong> (نسخ احتياطي وتحديثات وتوسّع)، فيتفرّغ الفريق الصغير للمنتج.</li>
+          <li><span class="en c">CDN</span> (<span class="en plain">Content Delivery Network</span>): شبكة خوادم موزّعة حول العالم تحتفظ بنسخ من الصور والملفات <strong>قرب المستخدم</strong>، فتُحمَّل الصفحة أسرع.</li>
+        </ul>
+        والهدف: <span class="c">الأداء</span>.</div></div>
+    <div class="card c-violet"><span class="card-num">3</span><span class="card-en">Plan data archive and backup strategy for compliance</span>
+      <div class="card-body">خطّط لـ<span class="c">أرشفة البيانات والنسخ الاحتياطي</span> من أجل <span class="c">الامتثال</span>، مثل الاحتفاظ بالفواتير وبيانات الدفع للمدة التي يفرضها القانون.</div></div>
+  </div>
+  <h3>لماذا هذا القرار صحيح؟ نطبّق المعايير الأربعة</h3>
+  <div class="table-wrap"><table class="cmp">
+    <thead><tr><th>المعيار</th><th>حالة المتجر الناشئ</th><th>النتيجة</th></tr></thead>
+    <tbody>
+      <tr><th>حساسية البيانات</th><td>بيانات عملاء عادية (مع امتثال للدفع والأرشفة)</td><td>العامة مقبولة مع خطة أرشفة</td></tr>
+      <tr><th>نمط الحمل</th><td>قفزات في المواسم والعروض</td><td>نحتاج <span class="en plain">elasticity</span>، فالعامة هي الأنسب</td></tr>
+      <tr><th>نموذج التكلفة</th><td>ميزانية محدودة، ولا قدرة على استثمار كبير مقدّم</td><td><span class="en plain">OPEX</span> و<span class="en plain">pay-as-you-go</span></td></tr>
+      <tr><th>القدرات التشغيلية</th><td>فريق صغير</td><td>خدمات مُدارة (<span class="en plain">managed DB</span> و<span class="en plain">CDN</span>)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout exam"><strong class="callout-title">🎯 قالب إجابة أي سيناريو</strong>
+    <strong>1)</strong> حدّد متطلبات الحالة. <strong>2)</strong> طبّق المعايير الأربعة. <strong>3)</strong> اختر نموذج النشر (ونموذج الخدمة إن طُلب). <strong>4)</strong> اذكر خدمات داعمة (<span class="en">CDN</span> و<span class="en">managed DB</span> والنسخ الاحتياطي). <strong>5)</strong> اختم بالامتثال والأمان.</div>
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>ما الـ <span class="en">CDN</span>؟ ولماذا يستخدمه المتجر؟</summary><div class="answer">شبكة توصيل محتوى، أي خوادم موزّعة تحفظ نسخًا من المحتوى قرب المستخدمين، فتسرّع تحميل الصفحات وتحسّن الأداء.</div></details>
+    <details class="recall"><summary>لماذا اختار المتجر السحابة العامة؟</summary><div class="answer">بسبب المرونة (<span class="en">elasticity</span>) لمواجهة قفزات الحركة، وانخفاض التكلفة المقدّمة، وتوفّر الخدمات المُدارة لفريق صغير.</div></details>
+    <details class="recall"><summary>ما النقاط الثلاث في دراسة الحالة؟</summary><div class="answer">سحابة عامة للويب والتطبيق والتخزين (<span class="en">elasticity</span>)، و<span class="en">managed DB</span> مع <span class="en">CDN</span> للأداء، وخطة أرشفة ونسخ احتياطي للامتثال.</div></details>
+  </div>
+</section>
+
+<!-- ================= 22. Summary ================= -->
+<section class="sec" id="summary">
+  <h2 data-short="ملخص في دقيقة">ملخص المحاضرة في دقيقة <span class="en">One-Minute Summary</span></h2>
+  <ul>
+    <li><strong>الخصائص الخمس</strong>: <span class="en">On-demand self-service</span> و<span class="en">Broad network access</span> و<span class="en">Rapid elasticity</span> و<span class="en">Resource pooling</span> و<span class="en">Measured service</span>.</li>
+    <li><strong>المعمارية</strong>: <span class="en">Front End</span> (متصفح أو تطبيق) ثم الإنترنت ثم <span class="en">Back End</span> (<span class="en">Services</span> و<span class="en">Management</span> و<span class="en">Infrastructure</span>)، والإدارة والأمان يغطّيان كل الطبقات.</li>
+    <li><strong>الطبقات الأربع</strong>: <span class="en">User</span> ثم <span class="en">Network</span> (إنترنت أو <span class="en">LAN</span>) ثم <span class="en">Cloud Management</span> (<span class="en">cloud OS</span>: جدولة وتزويد ودمج وحوكمة) ثم <span class="en">Hardware</span>.</li>
+    <li><strong>المكوّنات الخمسة</strong>: <span class="en">Application</span> و<span class="en">Platform</span> و<span class="en">Virtualized Infrastructure</span> و<span class="en">Virtualization</span> و<span class="en">Physical hardware</span>.</li>
+    <li><strong>نموذج النشر</strong>: أين وكيف تُجهَّز الموارد ومن يديرها. يحدّد التحكّم والعزل والمسؤولية التشغيلية.</li>
+    <li><strong>معايير الاختيار</strong>: حساسية البيانات، ونمط الحمل، و<span class="en">CAPEX</span> مقابل <span class="en">OPEX</span>، والقدرات التشغيلية.</li>
+    <li><strong>Public</strong>: مزوّد خارجي، <span class="en">multi-tenant</span>، <span class="en">pay-as-you-go</span>. مرنة ورخيصة، مقابل تحكّم أقل و<span class="en">lock-in</span>.</li>
+    <li><strong>Private</strong>: مؤسسة واحدة (<span class="en">single-tenant</span>). تحكّم وامتثال وأداء، مقابل تكلفة ومهارات ومرونة أقل.</li>
+    <li><strong>Hybrid</strong>: خاصة + عامة مع <span class="en">orchestration</span>. الاعتبارات: <span class="en">data gravity</span> و<span class="en">VPN</span> أو <span class="en">Direct Connect</span> والمراقبة والهوية الموحّدتان.</li>
+    <li><strong>Multi-Cloud</strong>: عدة مزوّدين عامّين. صمود وأفضل خدمة وقوة تفاوض، مقابل تعقيد وتكلفة تكامل ورؤية مجزّأة.</li>
+    <li><strong>Community</strong>: مؤسسات قطاع واحد. تقاسم التكلفة وامتثال مشترك، مقابل توسّع محدود وتنسيق.</li>
+    <li><strong>TCO</strong>: مباشر (<span class="en">compute</span> و<span class="en">storage</span> و<span class="en">network</span>)، وغير مباشر (<span class="en">staff</span> و<span class="en">training</span> و<span class="en">migration</span> و<span class="en">integration</span>)، و<span class="en">egress</span>.</li>
+    <li><strong>Residency</strong>: قيود قانونية على مكان البيانات تؤثّر في اختيار النموذج والنقل عبر الحدود.</li>
+    <li><strong>الأمان والحوكمة</strong>: مركزي أم موزّع، و<span class="en">identity federation</span> مع التشفير وإدارة المفاتيح، والتدقيق وتقارير الامتثال.</li>
+    <li><strong>أنماط التكامل</strong>: <span class="en">Replication</span> مقابل <span class="en">Federation</span>، و<span class="en">API Gateway</span> مقابل <span class="en">Message Bus</span>، و<span class="en">Edge</span> مقابل <span class="en">Cloud Burst</span>.</li>
+    <li><strong>الترحيل</strong>: <span class="en">Rehost</span> (أسرع) ثم <span class="en">Refactor/Replatform</span> ثم <span class="en">Rearchitect/Replace</span> (أكبر فائدة).</li>
+    <li><strong>دراسة الحالة</strong>: متجر ناشئ يختار سحابة عامة، و<span class="en">managed DB</span> مع <span class="en">CDN</span>، وأرشفة ونسخًا احتياطيًا.</li>
+  </ul>
+  <div class="page-nav">
+    <a class="prev" href="lec1-2.html"><small>→ السابق</small>المحاضرة <bdi dir="ltr">1+2</bdi>: الأساسيات</a>
+    <a class="next" href="lec4.html"><small>التالي ←</small>المحاضرة 4: نماذج الخدمة</a>
+  </div>
+</section>
+
+</main>
+</div>
+<footer class="site-foot">المحاضرة 3: <span class="en plain">Cloud Deployment Models</span>. اضغط <code>Q</code> لتفعيل وضع الاختبار.</footer>
+</body>
+</html>

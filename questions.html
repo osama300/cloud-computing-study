@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأسئلة المقالية — مذاكرة Cloud Computing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js"></script>
+<script src="assets/q-l1.js"></script>
+<script src="assets/q-l3.js"></script>
+<script src="assets/q-l4.js"></script>
+<style>
+  body { --lec: var(--exam); --lec-soft: var(--exam-soft); }
+
+  .toolbar {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 1rem 1.2rem; box-shadow: var(--shadow); margin-bottom: 1.2rem;
+    display: grid; gap: .8rem;
+  }
+  .frow { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+  .frow > .flabel { font-size: .85rem; color: var(--ink-3); font-weight: 600; min-width: 4.5rem; }
+  .chip {
+    font: inherit; font-size: .88rem; cursor: pointer; border-radius: 999px; padding: .25rem .85rem;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+  }
+  .chip:hover { border-color: var(--lec); color: var(--lec); }
+  .chip[aria-pressed="true"] { background: var(--lec); border-color: var(--lec); color: #fff; font-weight: 600; }
+
+  .summary { display: grid; gap: .5rem; }
+  .summary-top { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: center; font-size: .9rem; color: var(--ink-2); }
+  .summary-top b { color: var(--ink); }
+  .sbar { display: flex; height: 10px; border-radius: 99px; overflow: hidden; background: var(--surface-2); }
+  .sbar i { display: block; height: 100%; transition: width .3s; }
+  .sbar .m, .dot.m { background: var(--tip); }
+  .sbar .p, .dot.p { background: var(--key); }
+  .sbar .r, .dot.r { background: var(--warn); }
+  .dot { display: inline-block; width: .7em; height: .7em; border-radius: 50%; margin-inline-end: .3em; vertical-align: -.05em; }
+  .dot.n { background: var(--line); }
+  .count { margin-inline-start: auto; font-weight: 600; color: var(--lec); }
+
+  .exam-btn {
+    font: inherit; font-weight: 700; cursor: pointer; border: 0; border-radius: 12px; padding: .55rem 1.1rem;
+    background: linear-gradient(135deg, var(--l4), var(--l1)); color: #fff;
+  }
+  .exam-btn:hover { filter: brightness(1.08); }
+  .exam-setup { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; font-size: .9rem; color: var(--ink-2); }
+  .exam-setup select { font: inherit; font-size: .9rem; padding: .25rem .5rem; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+
+  .exam-bar {
+    position: sticky; top: 64px; z-index: 40; display: none; align-items: center; gap: 1rem; flex-wrap: wrap;
+    background: var(--ink); color: var(--bg); border-radius: 14px; padding: .7rem 1.1rem; margin-bottom: 1rem; box-shadow: var(--shadow);
+  }
+  .exam-bar.on { display: flex; }
+  .exam-bar .timer { font-family: var(--font-en); font-size: 1.4rem; font-weight: 700; direction: ltr; unicode-bidi: isolate; }
+  .exam-bar .timer.low { color: #f87171; }
+  .exam-bar .grow { flex: 1; }
+  .exam-bar button { font: inherit; font-weight: 600; cursor: pointer; border-radius: 10px; padding: .35rem .9rem; border: 1px solid transparent; }
+  .exam-bar .finish { background: var(--tip); color: #fff; }
+  .exam-bar .quit { background: transparent; color: var(--bg); border-color: color-mix(in srgb, var(--bg) 40%, transparent); }
+
+  .qlist { display: grid; gap: 1.1rem; }
+  .qcard {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 1.3rem 1.5rem; border-inline-start: 5px solid var(--qc, var(--line));
+  }
+  .qcard[data-lec="1"] { --qc: var(--l1); --qs: var(--l1-soft); }
+  .qcard[data-lec="3"] { --qc: var(--l3); --qs: var(--l3-soft); }
+  .qcard[data-lec="4"] { --qc: var(--l4); --qs: var(--l4-soft); }
+  .qhead { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; margin-bottom: .7rem; }
+  .qnum { font-family: var(--font-en); font-weight: 700; background: var(--qc); color: #fff; min-width: 2rem; height: 2rem; padding: 0 .4rem; border-radius: 10px; display: inline-grid; place-items: center; font-size: .9rem; }
+  .qstatus { margin-inline-start: auto; font-size: .8rem; color: var(--ink-3); }
+  .qtext {
+    font-family: var(--font-en); direction: ltr; text-align: left; /* rtl-ok: English question */
+    font-size: 1.15rem; font-weight: 600; line-height: 1.6; margin: 0 0 .35rem; color: var(--ink);
+  }
+  .qar { color: var(--ink-2); margin: 0 0 .9rem; font-size: .98rem; }
+
+  .qactions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .7rem 0; }
+  .qbtn {
+    font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; border-radius: 10px; padding: .4rem .95rem;
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+  }
+  .qbtn:hover { border-color: var(--qc); color: var(--qc); }
+  .qbtn.primary { background: var(--qc); color: #fff; border-color: var(--qc); }
+  .qbtn.primary:hover { color: #fff; filter: brightness(1.08); }
+  .qbtn[disabled] { opacity: .45; cursor: not-allowed; }
+
+  .plan { background: var(--key-soft); border-radius: 12px; padding: .8rem 1.1rem; margin: .6rem 0; }
+  .plan h4 { margin: 0 0 .3rem; color: var(--key); font-size: .92rem; }
+  .plan ol { margin: 0; }
+
+  .myans {
+    width: 100%; min-height: 8rem; resize: vertical; font: inherit; font-size: .98rem; line-height: 1.8;
+    border: 1px solid var(--line); border-radius: 12px; padding: .8rem 1rem; background: var(--bg); color: var(--ink);
+  }
+  .myans:focus { outline: 2px solid var(--qc); outline-offset: 1px; border-color: transparent; }
+  .saved { font-size: .78rem; color: var(--ink-3); min-height: 1.2em; }
+
+  .model {
+    margin-top: .8rem; border: 1px solid color-mix(in srgb, var(--qc) 35%, var(--line)); border-radius: 12px; overflow: hidden;
+  }
+  .model-h { background: var(--qs); color: var(--qc); font-weight: 700; padding: .5rem 1rem; font-size: .92rem; }
+  .model-body {
+    direction: ltr; text-align: left; /* rtl-ok: English model answer */
+    font-family: var(--font-en); font-size: 1rem; line-height: 1.75; padding: .9rem 1.2rem; color: var(--ink);
+  }
+  .model-body p { margin: 0 0 .7em; }
+  .model-body ol, .model-body ul { padding-left: 1.4em; padding-right: 0; margin: 0 0 .7em; } /* rtl-ok: LTR block */
+  .model-body li::marker { color: var(--qc); font-weight: 700; }
+  .model-body b { color: var(--qc); }
+  .model-body table { border-collapse: collapse; width: 100%; margin: .4em 0 .9em; font-size: .92rem; display: block; overflow-x: auto; }
+  .model-body th, .model-body td { border: 1px solid var(--line); padding: .45rem .6rem; text-align: left; vertical-align: top; } /* rtl-ok: LTR table */
+  .model-body th { background: var(--qs); }
+  .model .callout { margin: 0; border-radius: 0; border: 0; border-top: 1px solid var(--line); }
+
+  .rate { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; margin-top: .9rem; padding-top: .8rem; border-top: 1px dashed var(--line); }
+  .rate > span { font-size: .85rem; color: var(--ink-3); }
+  .rbtn { font: inherit; font-size: .88rem; cursor: pointer; border-radius: 999px; padding: .25rem .9rem; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); }
+  .rbtn[data-v="m"][aria-pressed="true"] { background: var(--tip); border-color: var(--tip); color: #fff; }
+  .rbtn[data-v="p"][aria-pressed="true"] { background: var(--key); border-color: var(--key); color: #fff; }
+  .rbtn[data-v="r"][aria-pressed="true"] { background: var(--warn); border-color: var(--warn); color: #fff; }
+
+  .empty { text-align: center; color: var(--ink-3); padding: 3rem 1rem; background: var(--surface); border-radius: var(--radius); border: 1px dashed var(--line); }
+  [hidden] { display: none !important; }
+
+  @media (max-width: 640px) {
+    .qcard { padding: 1rem; }
+    .qtext { font-size: 1.05rem; }
+    .exam-bar { top: 104px; }
+  }
+  @media print {
+    .toolbar, .exam-bar, .qactions, .rate, .myans, .saved { display: none !important; }
+    .model, .plan { display: block !important; }
+  }
+</style>
+</head>
+<body data-page="q">
+<header data-nav></header>
+
+<div class="hero">
+  <div class="inner">
+    <div class="hero-num" style="background:var(--exam)">✍</div>
+    <div>
+      <h1 class="hero-title">الأسئلة المقالية <span class="en">Essay Questions — Exam Practice</span></h1>
+      <p class="hero-sub">اكتب إجابتك أولًا، ثم افتح «هيكل الإجابة» إن احتجت مساعدة، ثم قارن بالإجابة النموذجية وقيّم نفسك بصدق. إجاباتك وتقييماتك تُحفظ تلقائيًا في هذا المتصفح.</p>
+      <div class="hero-meta">
+        <span class="pill l1">المحاضرة <bdi dir="ltr">1+2</bdi></span>
+        <span class="pill l3">المحاضرة 3</span>
+        <span class="pill l4">المحاضرة 4</span>
+        <span class="pill">الإجابات النموذجية بالإنجليزية كما تُكتب في الامتحان</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="layout no-toc">
+<main class="content">
+
+  <div class="toolbar" id="toolbar">
+    <div class="frow" role="group" aria-label="المحاضرة">
+      <span class="flabel">المحاضرة</span>
+      <button class="chip" data-f="lec" data-v="all">الكل</button>
+      <button class="chip" data-f="lec" data-v="1"><bdi dir="ltr">1+2</bdi></button>
+      <button class="chip" data-f="lec" data-v="3">3</button>
+      <button class="chip" data-f="lec" data-v="4">4</button>
+    </div>
+    <div class="frow" role="group" aria-label="نوع السؤال">
+      <span class="flabel">النوع</span>
+      <button class="chip" data-f="type" data-v="all">الكل</button>
+      <button class="chip" data-f="type" data-v="define">تعريف</button>
+      <button class="chip" data-f="type" data-v="list">عدّد</button>
+      <button class="chip" data-f="type" data-v="explain">اشرح</button>
+      <button class="chip" data-f="type" data-v="compare">قارن</button>
+      <button class="chip" data-f="type" data-v="scenario">سيناريو</button>
+    </div>
+    <div class="frow" role="group" aria-label="الحالة">
+      <span class="flabel">الحالة</span>
+      <button class="chip" data-f="status" data-v="all">الكل</button>
+      <button class="chip" data-f="status" data-v="n">لم أجب</button>
+      <button class="chip" data-f="status" data-v="m">أتقنتها</button>
+      <button class="chip" data-f="status" data-v="p">جزئيًا</button>
+      <button class="chip" data-f="status" data-v="r">راجعها</button>
+    </div>
+
+    <div class="summary">
+      <div class="summary-top" id="sumTop"></div>
+      <div class="sbar" aria-hidden="true"><i class="m" id="barM"></i><i class="p" id="barP"></i><i class="r" id="barR"></i></div>
+    </div>
+
+    <div class="exam-setup">
+      <button class="exam-btn" id="examStart">⏱ وضع الامتحان</button>
+      <label>عدد الأسئلة
+        <select id="examN"><option>3</option><option selected>5</option><option>8</option><option>10</option></select>
+      </label>
+      <label>دقائق لكل سؤال
+        <select id="examMin"><option value="0">بلا مؤقت</option><option value="5">5</option><option value="8">8</option><option value="10" selected>10</option><option value="15">15</option></select>
+      </label>
+      <span style="color:var(--ink-3);font-size:.85rem">يختار أسئلة عشوائية من الفلتر الحالي ويخفي الإجابات النموذجية حتى تنتهي.</span>
+    </div>
+  </div>
+
+  <div class="exam-bar" id="examBar" role="status" aria-live="polite">
+    <strong>🎓 وضع الامتحان</strong>
+    <span class="timer" id="timer"></span>
+    <span class="grow" id="examInfo"></span>
+    <button class="finish" id="examFinish">انتهيت، أظهر الإجابات</button>
+    <button class="quit" id="examQuit">خروج</button>
+  </div>
+
+  <div class="qlist" id="qlist"></div>
+
+</main>
+</div>
+<footer class="site-foot">الإجابات النموذجية مبنية على كلمات الشرائح نفسها. استخدم المصطلحات الإنجليزية كما هي في إجابتك.</footer>
+
+<script>
+(function () {
+  const QS = (window.QUESTIONS || []).slice().sort((a, b) => {
+    const la = Number(a.lec), lb = Number(b.lec);
+    return la !== lb ? la - lb : a.id.localeCompare(b.id, "en", { numeric: true });
+  });
+  const store = window.ccStore || { get: (k, d) => d, set() {} };
+  const TYPE_AR = { define: "تعريف", list: "عدّد", explain: "اشرح", compare: "قارن", scenario: "سيناريو" };
+  const LEC_AR = { "1": "المحاضرة \u20661+2\u2069", "3": "المحاضرة 3", "4": "المحاضرة 4" };
+  const RATE_AR = { m: "أتقنتها ✓", p: "جزئيًا", r: "راجعها ✗" };
+
+  const state = Object.assign({ lec: "all", type: "all", status: "all" }, store.get("qfilter", {}));
+  let exam = null; // { ids, ended, endAt }
+  let tick = null;
+
+  const $ = id => document.getElementById(id);
+  const list = $("qlist");
+  const rateOf = id => store.get("rate:" + id, null) || "n";
+
+  function el(tag, attrs, text) {
+    const e = document.createElement(tag);
+    if (attrs) for (const k in attrs) {
+      if (k === "class") e.className = attrs[k];
+      else if (k in e && typeof attrs[k] !== "string") e[k] = attrs[k];
+      else e.setAttribute(k, attrs[k]);
+    }
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function filtered() {
+    return QS.filter(q =>
+      (state.lec === "all" || q.lec === state.lec) &&
+      (state.type === "all" || q.type === state.type) &&
+      (state.status === "all" || rateOf(q.id) === state.status));
+  }
+
+  function paintChips() {
+    document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", state[c.dataset.f] === c.dataset.v));
+  }
+
+  function paintSummary(shownCount) {
+    const scope = QS.filter(q => state.lec === "all" || q.lec === state.lec);
+    const c = { m: 0, p: 0, r: 0, n: 0 };
+    scope.forEach(q => c[rateOf(q.id)]++);
+    const t = Math.max(1, scope.length);
+    $("barM").style.width = (c.m / t * 100) + "%";
+    $("barP").style.width = (c.p / t * 100) + "%";
+    $("barR").style.width = (c.r / t * 100) + "%";
+    const top = $("sumTop");
+    top.textContent = "";
+    const label = state.lec === "all" ? "كل المحاضرات" : LEC_AR[state.lec];
+    top.append(el("span", null, "الإتقان في " + label + ":"));
+    [["m", "أتقنتها"], ["p", "جزئيًا"], ["r", "راجعها"], ["n", "لم أجب"]].forEach(([k, l]) => {
+      const s = el("span"); s.append(el("i", { class: "dot " + k }), l + " "); s.append(el("b", null, String(c[k]))); top.append(s);
+    });
+    top.append(el("span", { class: "count" }, exam ? `امتحان: ${shownCount} أسئلة` : `يُعرض ${shownCount} من ${QS.length} سؤالًا`));
+  }
+
+  function card(q, idx) {
+    const inExam = exam && !exam.ended;
+    const c = el("article", { class: "qcard", "data-lec": q.lec, id: "q-" + q.id });
+
+    const head = el("div", { class: "qhead" });
+    head.append(el("span", { class: "qnum" }, String(idx + 1)));
+    head.append(el("span", { class: "pill l" + q.lec }, LEC_AR[q.lec] || q.lec));
+    head.append(el("span", { class: "pill" }, TYPE_AR[q.type] || q.type));
+    const st = el("span", { class: "qstatus" });
+    head.append(st);
+    c.append(head);
+
+    c.append(el("p", { class: "qtext", dir: "ltr", lang: "en" }, q.q));
+    if (q.qa) c.append(el("p", { class: "qar" }, q.qa));
+
+    // plan
+    const plan = el("div", { class: "plan", hidden: true });
+    plan.append(el("h4", null, "💡 هيكل الإجابة المقترح"));
+    const ol = el("ol");
+    (q.plan || []).forEach(p => ol.append(el("li", null, p)));
+    plan.append(ol);
+
+    // answer box
+    const ta = el("textarea", { class: "myans", dir: "auto", placeholder: "اكتب إجابتك هنا… (يفضَّل بالإنجليزية كما في الامتحان)", "aria-label": "إجابتك عن السؤال " + (idx + 1) });
+    ta.value = store.get("ans:" + q.id, "");
+    const saved = el("div", { class: "saved", "aria-live": "polite" });
+    let t;
+    ta.addEventListener("input", () => {
+      clearTimeout(t);
+      t = setTimeout(() => { store.set("ans:" + q.id, ta.value); saved.textContent = "✓ حُفظت إجابتك"; }, 400);
+    });
+
+    // model answer
+    const model = el("div", { class: "model", hidden: true });
+    model.append(el("div", { class: "model-h" }, "✅ الإجابة النموذجية"));
+    const body = el("div", { class: "model-body", dir: "ltr", lang: "en" });
+    body.innerHTML = q.answer; // static, author-written content
+    model.append(body);
+    if (q.note) {
+      const n = el("div", { class: "callout exam" });
+      n.append(el("strong", { class: "callout-title" }, "🎯 ملاحظة للامتحان"));
+      n.append(el("div", null, q.note));
+      model.append(n);
+    }
+
+    const actions = el("div", { class: "qactions" });
+    const bPlan = el("button", { class: "qbtn", type: "button", "aria-expanded": "false" }, "💡 هيكل الإجابة");
+    const bAns = el("button", { class: "qbtn primary", type: "button", "aria-expanded": "false" }, "اكشف الإجابة النموذجية");
+    if (inExam) { bPlan.disabled = true; bAns.disabled = true; bAns.textContent = "🔒 تُكشف بعد انتهاء الامتحان"; }
+    bPlan.addEventListener("click", () => {
+      plan.hidden = !plan.hidden; bPlan.setAttribute("aria-expanded", !plan.hidden);
+    });
+    bAns.addEventListener("click", () => {
+      model.hidden = !model.hidden; bAns.setAttribute("aria-expanded", !model.hidden);
+      bAns.textContent = model.hidden ? "اكشف الإجابة النموذجية" : "أخفِ الإجابة النموذجية";
+    });
+    actions.append(bPlan, bAns);
+    if (exam && exam.ended) { model.hidden = false; bAns.textContent = "أخفِ الإجابة النموذجية"; bAns.setAttribute("aria-expanded", "true"); }
+
+    // rating
+    const rate = el("div", { class: "rate", role: "group", "aria-label": "قيّم إجابتك" });
+    rate.append(el("span", null, "قيّم نفسك:"));
+    const paintRate = () => {
+      const v = rateOf(q.id);
+      rate.querySelectorAll(".rbtn").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v));
+      st.textContent = v === "n" ? "" : "آخر تقييم: " + RATE_AR[v];
+    };
+    ["m", "p", "r"].forEach(v => {
+      const b = el("button", { class: "rbtn", type: "button", "data-v": v }, RATE_AR[v]);
+      b.addEventListener("click", () => {
+        store.set("rate:" + q.id, rateOf(q.id) === v ? null : v);
+        paintRate(); paintSummary(list.children.length);
+      });
+      rate.append(b);
+    });
+    if (inExam) rate.hidden = true;
+    paintRate();
+
+    c.append(actions, plan, ta, saved, model, rate);
+    return c;
+  }
+
+  function render() {
+    paintChips();
+    store.set("qfilter", { lec: state.lec, type: state.type, status: state.status });
+    const qs = exam ? exam.ids.map(id => QS.find(q => q.id === id)).filter(Boolean) : filtered();
+    list.textContent = "";
+    if (!qs.length) {
+      list.append(el("div", { class: "empty" }, QS.length ? "لا توجد أسئلة تطابق هذا الفلتر." : "لم تُحمَّل ملفات الأسئلة بعد."));
+    } else {
+      const frag = document.createDocumentFragment();
+      qs.forEach((q, i) => frag.append(card(q, i)));
+      list.append(frag);
+    }
+    paintSummary(qs.length);
+  }
+
+  // filters
+  document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+    if (exam) return;
+    state[c.dataset.f] = c.dataset.v; render();
+  }));
+
+  // exam mode
+  const fmt = s => { s = Math.max(0, s); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
+  function startExam() {
+    const pool = filtered();
+    if (!pool.length) { $("examInfo").textContent = ""; alertEmpty(); return; }
+    const n = Math.min(Number($("examN").value), pool.length);
+    const shuffled = pool.slice();
+    for (let i = shuffled.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]; }
+    const mins = Number($("examMin").value);
+    exam = { ids: shuffled.slice(0, n).map(q => q.id), ended: false, endAt: mins ? Date.now() + mins * n * 60000 : 0 };
+    $("examBar").classList.add("on");
+    $("examFinish").hidden = false;
+    $("examInfo").textContent = `${n} أسئلة. اكتب إجاباتك ثم اضغط «انتهيت».`;
+    document.querySelectorAll(".chip, #examStart").forEach(b => b.disabled = true);
+    clearInterval(tick);
+    const timer = $("timer");
+    if (exam.endAt) {
+      const upd = () => {
+        const left = Math.round((exam.endAt - Date.now()) / 1000);
+        timer.textContent = fmt(left);
+        timer.classList.toggle("low", left <= 60);
+        if (left <= 0) finishExam(true);
+      };
+      upd(); tick = setInterval(upd, 1000);
+    } else timer.textContent = "";
+    render();
+    window.scrollTo({ top: $("examBar").offsetTop - 80, behavior: "smooth" });
+  }
+  function alertEmpty() {
+    list.textContent = "";
+    list.append(el("div", { class: "empty" }, "لا توجد أسئلة في الفلتر الحالي لبدء الامتحان."));
+  }
+  function finishExam(timeUp) {
+    if (!exam || exam.ended) return;
+    clearInterval(tick);
+    exam.ended = true;
+    $("examFinish").hidden = true;
+    $("examInfo").textContent = (timeUp ? "⏰ انتهى الوقت. " : "") + "قارن إجاباتك بالنماذج وقيّم نفسك.";
+    render();
+  }
+  function quitExam() {
+    clearInterval(tick); exam = null;
+    $("examBar").classList.remove("on");
+    document.querySelectorAll(".chip, #examStart").forEach(b => b.disabled = false);
+    render();
+  }
+  $("examStart").addEventListener("click", startExam);
+  $("examFinish").addEventListener("click", () => finishExam(false));
+  $("examQuit").addEventListener("click", quitExam);
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render);
+  else render();
+})();
+</script>
+</body>
+</html>

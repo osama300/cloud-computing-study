@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المحاضرة <bdi dir="ltr">1+2</bdi> — مقدمة وأساسيات الحوسبة السحابية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js"></script>
+<style>
+  .matrix { display: grid; grid-template-columns: auto 1fr 1fr; grid-template-rows: auto 1fr 1fr; gap: .5rem; margin: 1.2rem 0; }
+  .matrix .ax { font-size: .82rem; color: var(--ink-3); display: grid; place-items: center; text-align: center; font-weight: 600; }
+  .matrix .ax.side { writing-mode: vertical-rl; }
+  .matrix .q { border-radius: 12px; padding: .8rem 1rem; border: 1px solid var(--line); background: var(--surface); border-top: 4px solid var(--card-c); }
+  .matrix .q b { display: block; color: var(--card-c); }
+  .matrix .q .en { color: var(--card-c); }
+  .matrix .q.best { box-shadow: 0 0 0 2px var(--tip) inset; }
+  .acr { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: .5rem; margin: 1rem 0; }
+  .acr div { background: var(--surface-2); border-radius: 10px; padding: .5rem .8rem; font-size: .93rem; border: 1px solid var(--line); }
+  .acr .en { display: inline-block; min-width: 4.5em; }
+</style>
+</head>
+<body data-page="l1" data-lec="1">
+<header data-nav></header>
+
+<div class="hero">
+  <div class="inner">
+    <div class="hero-num"><bdi dir="ltr">1+2</bdi></div>
+    <div>
+      <h1 class="hero-title">مقدمة وأساسيات الحوسبة السحابية <span class="en">Lecture 1 + 2 — Cloud Computing Fundamentals &amp; Security Foundations</span></h1>
+      <p class="hero-sub">أوسع محاضرة في المادة (24 شريحة). تبدأ بتعريف السحابة وخصائصها ونماذجها، ثم تنتقل إلى الأساسات التقنية والأمنية: المحاكاة الافتراضية والحاويات، الشبكات الافتراضية، <span class="en plain">IAM</span>، الأسرار والمفاتيح، <span class="en plain">IaC</span>، التخزين، المراقبة، أخطاء الإعداد، الامتثال، وأمان <span class="en plain">CI/CD</span>.</p>
+      <div class="hero-meta">
+        <span class="pill l1">24 شريحة</span>
+        <span class="pill">20 قسمًا</span>
+        <span class="pill">زاوية أمنية في كل موضوع</span>
+      </div>
+      <div class="hero-progress"><div class="track"><div class="fill"></div></div><span class="txt"></span></div>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+<aside class="toc"></aside>
+<main class="content">
+
+<!-- ================= 1. Intro ================= -->
+<section class="sec" id="intro" data-slides="1-2">
+  <h2 data-short="ما هي الحوسبة السحابية؟">ما هي الحوسبة السحابية؟ <span class="en">Cloud Computing Explained</span></h2>
+  <p class="lead">الشريحة الثانية حوار قصير من ثلاثة أسئلة وثلاث إجابات. هذا الحوار هو «البطاقة التعريفية» للمادة كلها، فاحفظه.</p>
+
+  <div class="cards cols-3">
+    <div class="card c-blue">
+      <span class="card-num">1</span>
+      <div class="card-title">ما هي؟</div>
+      <span class="card-en">What is cloud computing?</span>
+      <div class="card-body">الوصول إلى <span class="c">البيانات والتطبيقات عبر الإنترنت</span> بدلًا من <span class="c">الخوادم المحلية</span> (<span class="en">local servers</span>)، مع توفير: <span class="c en">flexibility</span> (مرونة)، <span class="c en">scalability</span> (قابلية التوسع)، <span class="c en">efficiency</span> (كفاءة).</div>
+    </div>
+    <div class="card c-teal">
+      <span class="card-num">2</span>
+      <div class="card-title">فوائدها للشركات</div>
+      <span class="card-en">Benefits for businesses</span>
+      <div class="card-body"><span class="c en">Reduced costs</span> (تقليل التكاليف)، <span class="c en">enhanced collaboration</span> (تعاون أفضل)، <span class="c en">innovation</span> (ابتكار).</div>
+    </div>
+    <div class="card c-violet">
+      <span class="card-num">3</span>
+      <div class="card-title">مستقبلها</div>
+      <span class="card-en">Future of cloud computing</span>
+      <div class="card-body">لديها القدرة على <span class="c">تغيير طريقة عملنا وتفاعلنا مع التقنية</span> (<span class="en">transform how we work and interact with technology</span>).</div>
+    </div>
+  </div>
+
+  <div class="def">
+    <span class="def-term">Cloud Computing</span><span class="def-ar">الحوسبة السحابية</span>
+    <div class="def-body">
+      <p>بدل أن تشتري خادمًا وتضعه في غرفة في شركتك وتديره بنفسك، تستأجر قدرة الحوسبة من مزوّد (مثل <span class="en">AWS</span> أو <span class="en">Microsoft Azure</span> أو <span class="en">Google Cloud</span>) وتصل إليها عبر الإنترنت.</p>
+      <span class="quote">It's accessing data and applications over the internet instead of local servers, offering flexibility, scalability, and efficiency.</span>
+    </div>
+  </div>
+
+  <div class="callout analogy"><strong class="callout-title">🏠 تشبيه</strong>
+    الخوادم المحلية تشبه أن <strong>تشتري سيارة</strong>: تدفع ثمنها كاملًا مقدّمًا، وتتحمّل صيانتها وتأمينها حتى لو لم تستخدمها. السحابة تشبه <strong>تطبيق توصيل أو تأجير سيارة</strong>: تطلبها وقت الحاجة، وتدفع على قدر الاستخدام، وغيرك يتولّى الصيانة.</div>
+
+  <div class="mnemo"><strong class="callout-title">🧩 للحفظ: ثلاثيات الشريحة</strong>
+    المزايا التقنية: <span class="big">F · S · E</span> (Flexibility، Scalability، Efficiency)<br>
+    فوائد الأعمال: <span class="big">C · C · I</span> (Costs، Collaboration، Innovation)
+  </div>
+
+  <div class="recall-box"><h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>عرّف الحوسبة السحابية في جملة واحدة.</summary><div class="answer">الوصول إلى البيانات والتطبيقات عبر الإنترنت بدلًا من الخوادم المحلية، بما يوفّر المرونة وقابلية التوسع والكفاءة.</div></details>
+    <details class="recall"><summary>ما الفوائد الثلاث للشركات بحسب الشريحة؟</summary><div class="answer">تقليل التكاليف، وتحسين التعاون، والابتكار.</div></details>
+  </div>
+</section>
+
+<!-- ================= 2. Definition ================= -->
+<section class="sec" id="definition" data-slides="3">
+  <h2 data-short="التعريف ونموذج المرافق">التعريف العملي ونموذج المرافق <span class="en">Defining Cloud Computing</span></h2>
+
+  <div class="def">
+    <span class="def-term">Practical definition</span><span class="def-ar">التعريف العملي</span>
+    <div class="def-body">
+      <p>وصول <span class="c">عند الطلب</span> (<span class="en">on-demand</span>) عبر <span class="c">الشبكة</span> إلى مجموعة <span class="c">مشتركة</span> (<span class="en">shared</span>) من موارد الحوسبة <span class="c">القابلة للتهيئة</span> (<span class="en">configurable</span>)، مثل الخوادم والتخزين والتطبيقات، يمكن <span class="c">تجهيزها وتحريرها بسرعة</span> (<span class="en">provisioned and released rapidly</span>).</p>
+      <span class="quote">On-demand network access to shared configurable computing resources (servers, storage, apps) that can be provisioned and released rapidly.</span>
+    </div>
+  </div>
+
+  <h3>تفكيك التعريف كلمة كلمة</h3>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>الكلمة</th><th>المعنى</th><th>لماذا هي مهمة؟</th></tr></thead>
+      <tbody>
+        <tr><th><span class="en plain">On-demand</span></th><td>تحصل على المورد لحظة طلبه</td><td>لا تنتظر أسابيع لشراء خادم وتركيبه</td></tr>
+        <tr><th><span class="en plain">Network access</span></th><td>الوصول يتم عبر الشبكة أو الإنترنت</td><td>تعمل من أي مكان ومن أي جهاز</td></tr>
+        <tr><th><span class="en plain">Shared</span></th><td>الموارد مشتركة بين عملاء كثيرين</td><td>المشاركة تخفّض التكلفة على الجميع</td></tr>
+        <tr><th><span class="en plain">Configurable</span></th><td>تختار المواصفات بنفسك (CPU، RAM، حجم التخزين)</td><td>كل عميل يأخذ ما يناسبه</td></tr>
+        <tr><th><span class="en plain">Servers, storage, apps</span></th><td>أنواع الموارد</td><td>تغطّي الطبقات الثلاث: بنية تحتية وتخزين وتطبيقات</td></tr>
+        <tr><th><span class="en plain">Provisioned &amp; released rapidly</span></th><td>تُجهَّز بسرعة وتُحرَّر (تُعاد) بسرعة</td><td>لا تدفع ثمن ما لم تعد تحتاجه</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="def">
+    <span class="def-term">Utility / Energy model (pay-for-use)</span><span class="def-ar">نموذج المرافق: الدفع مقابل الاستخدام</span>
+    <div class="def-body">
+      <p>فكّر في السحابة مثل <span class="c">الكهرباء أو الماء</span>: لا تبني محطة كهرباء في بيتك، بل تتصل بالشبكة وتدفع فاتورة حسب <span class="c">العدّاد</span>. السحابة كذلك: تدفع حسب ما تستهلكه من ساعات تشغيل أو جيجابايتات.</p>
+      <span class="quote">Think: utility/energy model (pay-for-use).</span>
+    </div>
+  </div>
+
+  <div class="callout exam"><strong class="callout-title">🎯 كيف قد يأتي في الامتحان</strong>
+    «<span class="en plain">Define cloud computing and explain the utility model analogy.</span>» اكتب التعريف بكلماته الإنجليزية، ثم فكّك كلماته المفتاحية، ثم اربطه بفاتورة الكهرباء (<span class="en plain">pay-for-use</span>)، وأشر إلى أن ذلك يحوّل التكلفة من <span class="en plain">CAPEX</span> إلى <span class="en plain">OPEX</span>.</div>
+
+  <div class="recall-box"><h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>ما الأمثلة الثلاثة للموارد في التعريف؟</summary><div class="answer"><span class="en">servers, storage, apps</span>: الخوادم والتخزين والتطبيقات.</div></details>
+    <details class="recall"><summary>ما التشبيه اليومي الذي استخدمته المحاضِرة؟</summary><div class="answer">نموذج المرافق أو الطاقة (<span class="en">utility/energy model</span>): تدفع حسب الاستخدام مثل فاتورة الكهرباء.</div></details>
+    <details class="recall"><summary>ماذا تعني «provisioned and released rapidly»؟</summary><div class="answer">أن الموارد تُجهَّز بسرعة عند الحاجة وتُعاد بسرعة عند الاستغناء عنها، فلا تدفع ثمن موارد معطّلة.</div></details>
+  </div>
+</section>
+
+<!-- ================= 3. Matrix ================= -->
+<section class="sec" id="matrix" data-slides="4">
+  <h2 data-short="مصفوفة المرونة والتكلفة">خصائص السحابة: مصفوفة المرونة والتكلفة <span class="en">Cloud Computing Characteristics</span></h2>
+  <p class="lead">رسم الشريحة 4 دائرة مقسومة إلى أربعة أرباع. في حقيقته مصفوفة ببعدين: <strong>المرونة</strong> (<span class="en">flexibility</span>) و<strong>الفاعلية من حيث التكلفة</strong> (<span class="en">cost-effectiveness</span>). كل ربع يمثّل خيارًا:</p>
+
+  <div class="matrix">
+    <div></div>
+    <div class="ax">مرونة عالية</div>
+    <div class="ax">مرونة منخفضة</div>
+    <div class="ax side">تكلفة فعّالة</div>
+    <div class="q best c-green"><b>Scalable <span class="en plain">(قابل للتوسع)</span></b>الموارد القابلة للتوسع <span class="c">تعزّز الفاعلية من حيث التكلفة عبر المرونة</span>. هذا هو الربع الأفضل.<br><span class="en">Scalable resources enhance cost-effectiveness through flexibility.</span></div>
+    <div class="q c-blue"><b>Measured Service <span class="en plain">(خدمة مقاسة)</span></b>الخدمة المقاسة <span class="c">تضمن فاعلية التكلفة لكن بمرونة محدودة</span>.<br><span class="en">Measured service ensures cost-effectiveness with limited flexibility.</span></div>
+    <div class="ax side">تكلفة غير فعّالة</div>
+    <div class="q c-orange"><b>On-Demand Resources <span class="en plain">(موارد عند الطلب)</span></b>الموارد عند الطلب <span class="c">توفّر مرونة لكن قد لا تكون فعّالة من حيث التكلفة</span>.<br><span class="en">On-demand resources offer flexibility but may not be cost-effective.</span></div>
+    <div class="q c-red"><b>Traditional Infrastructure <span class="en plain">(البنية التقليدية)</span></b>البنية التقليدية <span class="c">تفتقر إلى المرونة وإلى فاعلية التكلفة</span>. هذا أسوأ ربع.<br><span class="en">Traditional infrastructure lacks flexibility and cost-effectiveness.</span></div>
+  </div>
+
+  <div class="callout key"><strong class="callout-title">⭐ الرسالة الأساسية</strong>
+    البنية التقليدية (خوادم تشتريها) خاسرة في البعدين معًا. السحابة تتيح الخصائص الثلاث الأخرى، وأفضلها <span class="c">Scalable</span> لأنه يجمع المرونة مع توفير المال.</div>
+
+  <div class="callout warn"><strong class="callout-title">⚠️ فخ شائع</strong>
+    لماذا قد تكون <span class="en plain">On-Demand</span> غير فعّالة من حيث التكلفة؟ لأن سعر الساعة عند الطلب أعلى من الحجز طويل المدى، ولأن الموارد التي تُطلب ثم تُنسى تستمر في الاستهلاك (<span class="en plain">idle costs</span>). المرونة وحدها لا تعني التوفير.</div>
+
+  <div class="recall-box"><h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>ما الأرباع الأربعة في الرسم؟</summary><div class="answer">Measured Service، وScalable، وOn-Demand Resources، وTraditional Infrastructure.</div></details>
+    <details class="recall"><summary>أي ربع يجمع المرونة وفاعلية التكلفة؟ وأيها يفتقد الاثنين؟</summary><div class="answer">يجمعهما <span class="en">Scalable</span>، ويفتقدهما <span class="en">Traditional Infrastructure</span>.</div></details>
+  </div>
+</section>
+
+<!-- ================= 4. Five characteristics ================= -->
+<section class="sec" id="five" data-slides="5">
+  <h2 data-short="الخصائص الخمس الأساسية">الخصائص الخمس الأساسية <span class="en">Five Essential Characteristics</span></h2>
+  <p class="lead">العنوان الفرعي للشريحة «<span class="en">Self-service to measured usage</span>»، أي من الخدمة الذاتية إلى الاستخدام المقاس. هذه الخصائص الخمس هي التي تحدد إن كان نظام ما «سحابة» حقيقية (من تعريف <span class="en">NIST</span>). <strong>مرشّحة جدًا للامتحان</strong> لأنها تتكرر في المحاضرة 3 أيضًا.</p>
+
+  <div class="cards cols-5">
+    <div class="card c-yellow"><span class="card-num">1</span><span class="card-icon">🛠️</span><div class="card-title">الخدمة الذاتية عند الطلب</div><span class="card-en">On-demand Self-Service</span><div class="card-body"><span class="c">المستخدمون يجهّزون الموارد بأنفسهم</span> (<span class="en">Users provision resources independently</span>) دون الحاجة إلى تواصل بشري مع المزوّد.<br><b>مثال:</b> تنشئ خادم <span class="en">EC2</span> بضغطة زر من لوحة التحكم.</div></div>
+    <div class="card c-orange"><span class="card-num">2</span><span class="card-icon">🌐</span><div class="card-title">الوصول الواسع عبر الشبكة</div><span class="card-en">Broad Network Access</span><div class="card-body"><span class="c">الموارد متاحة عبر الشبكة</span> (<span class="en">Resources available over the network</span>) من أجهزة مختلفة: حاسوب وهاتف ومتصفح.<br><b>مثال:</b> تفتح <span class="en">Gmail</span> من أي جهاز.</div></div>
+    <div class="card c-red"><span class="card-num">3</span><span class="card-icon">♻️</span><div class="card-title">تجميع الموارد</div><span class="card-en">Resource Pooling</span><div class="card-body"><span class="c">الموارد مشتركة بين عدة مستخدمين</span> (<span class="en">Resources shared among multiple users</span>)، وهذا هو نموذج <span class="c en">multi-tenant</span>، مع عزل منطقي بين العملاء.<br><b>مثال:</b> خادم فعلي واحد يشغّل أجهزة افتراضية لعدة شركات.</div></div>
+    <div class="card c-pink"><span class="card-num">4</span><span class="card-icon">↕️</span><div class="card-title">المرونة السريعة</div><span class="card-en">Rapid Elasticity</span><div class="card-body"><span class="c">الموارد تتوسع أو تنكمش بسرعة</span> (<span class="en">Resources scale up or down quickly</span>) حسب الحمل، وأحيانًا تلقائيًا.<br><b>مثال:</b> متجر إلكتروني يضاعف خوادمه في «الجمعة البيضاء» ثم يعيدها.</div></div>
+    <div class="card c-violet"><span class="card-num">5</span><span class="card-icon">📊</span><div class="card-title">الخدمة المقاسة</div><span class="card-en">Measured Service</span><div class="card-body"><span class="c">استخدام الموارد يُتتبَّع ويُفوتَر</span> (<span class="en">Resource usage is tracked and billed</span>) عبر القياس والفوترة (<span class="en">metering/billing</span>).<br><b>مثال:</b> فاتورة شهرية حسب الساعات والجيجابايتات.</div></div>
+  </div>
+
+  <div class="mnemo"><strong class="callout-title">🧩 للحفظ</strong>
+    <span class="big">O · B · R · R · M</span> وجملتها: «<strong>O</strong>rder، <strong>B</strong>rowse، <strong>R</strong>ecycle، <strong>R</strong>esize، <strong>M</strong>eter»<br>
+    أو بالعربي: «<strong>أطلب</strong> بنفسي، <strong>أصل</strong> من أي مكان، <strong>أشارك</strong> غيري، <strong>أكبُر وأصغُر</strong>، <strong>أدفع بالعدّاد</strong>».
+  </div>
+
+  <div class="callout warn"><strong class="callout-title">⚠️ لا تخلط</strong>
+    <strong>Elasticity</strong> تعني التوسع والانكماش <strong>بسرعة وتلقائيًا</strong> حسب الحمل (للأعلى وللأسفل). <strong>Scalability</strong> قدرة النظام على النمو عمومًا. المرونة السريعة أدق: تتضمّن <span class="c">الانكماش</span> أيضًا حتى لا تدفع ثمن موارد زائدة.</div>
+
+  <div class="callout exam"><strong class="callout-title">🎯 سؤال متوقّع</strong>
+    «<span class="en plain">List and explain the five essential characteristics of cloud computing with an example for each.</span>» اكتب خمسة عناوين مرقّمة، وتحت كل عنوان: التعريف بلغة الشريحة، ثم سطر شرح، ثم مثال.</div>
+
+  <div class="recall-box"><h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>عدّد الخصائص الخمس بالإنجليزية.</summary><div class="answer">On-demand self-service، Broad network access، Resource pooling، Rapid elasticity، Measured service.</div></details>
+    <details class="recall"><summary>أي خاصية مسؤولة عن الفوترة؟</summary><div class="answer"><span class="en">Measured service</span>: يُتتبَّع الاستخدام ويُفوتَر (<span class="en">metering/billing</span>).</div></details>
+    <details class="recall"><summary>أي خاصية تعني «multi-tenant»؟</summary><div class="answer"><span class="en">Resource pooling</span>: الموارد مشتركة بين عدة مستخدمين.</div></details>
+  </div>
+</section>
+
+<!-- ================= 5. Deployment models ================= -->
+<section class="sec" id="deploy" data-slides="6-7">
+  <h2 data-short="نماذج النشر">نماذج النشر: نظرة عامة <span class="en">Deployment Models Overview</span></h2>
+  <p class="lead">نموذج النشر يجيب عن سؤال: <strong>أين توجد السحابة؟ ولمن هي؟</strong> هذه نظرة سريعة، والتفصيل الكامل في المحاضرة 3.</p>
+
+  <div class="cards cols-4">
+    <div class="card c-yellow"><span class="card-icon">🔓</span><div class="card-title">السحابة العامة</div><span class="card-en">Public Cloud</span><div class="card-body"><span class="c">بنية مشتركة يملكها المزوّد</span> (<span class="en">provider-owned shared infra</span>).<ul><li>➕ <span class="c">فعّالة التكلفة وقابلة للتوسع</span></li><li>➖ <span class="c">مخاوف أمنية</span></li></ul>مثال: <span class="en">AWS</span>، <span class="en">Azure</span>، <span class="en">GCP</span></div></div>
+    <div class="card c-orange"><span class="card-icon">🔒</span><div class="card-title">السحابة الخاصة</div><span class="card-en">Private Cloud</span><div class="card-body"><span class="c">بنية مخصّصة</span> (<span class="en">dedicated infra</span>) لمؤسسة واحدة.<ul><li>➕ <span class="c">أمان وتحكم أعلى</span></li><li>➖ <span class="c">أغلى تكلفة</span></li></ul>مثال: بنك يشغّل <span class="en">OpenStack</span> في مركز بياناته.</div></div>
+    <div class="card c-red"><span class="card-icon">🔀</span><div class="card-title">السحابة الهجينة</div><span class="card-en">Hybrid Cloud</span><div class="card-body"><span class="c">مزيج منسَّق</span> (<span class="en">orchestrated mix</span>) من العامة والخاصة.<ul><li>➕ <span class="c">توازن بين التكلفة والأمان مع مرونة</span></li><li>➖ <span class="c">معقّدة الإدارة</span></li></ul></div></div>
+    <div class="card c-pink"><span class="card-icon">👥</span><div class="card-title">سحابة المجتمع</div><span class="card-en">Community Cloud</span><div class="card-body"><span class="c">مشتركة بين مؤسسات متشابهة</span> (<span class="en">shared by similar orgs</span>).<ul><li>➕ <span class="c">تشارك الموارد بين جهات لها احتياجات متشابهة</span></li><li>➖ <span class="c">توفّرها محدود</span> (<span class="en">limited availability</span>)</li></ul>مثال: مستشفيات تتشارك سحابة واحدة.</div></div>
+  </div>
+
+  <h3>كيف تختار؟ أربعة معايير</h3>
+  <div class="def">
+    <span class="def-term">Choose by control, compliance, latency, cost</span><span class="def-ar">معايير الاختيار</span>
+    <div class="def-body">
+      <ul>
+        <li><span class="c en">Control</span>: كم تحتاج من التحكم في البنية؟ (الخاصة تعطيك الأكثر)</li>
+        <li><span class="c en">Compliance</span>: هل توجد قوانين تفرض مكان البيانات أو حمايتها؟ (بنوك، صحة)</li>
+        <li><span class="c en">Latency</span>: زمن الاستجابة؛ هل تحتاج البيانات قريبة منك؟</li>
+        <li><span class="c en">Cost</span>: الميزانية والنموذج المالي.</li>
+      </ul>
+      <span class="quote">Public: provider-owned shared infra. Private: dedicated infra. Hybrid: orchestrated mix. Community: shared by similar orgs. Choose by control, compliance, latency, cost.</span>
+    </div>
+  </div>
+
+  <div class="mnemo"><strong class="callout-title">🧩 للحفظ: معايير الاختيار</strong>
+    <span class="big">3C + L</span>: <strong>C</strong>ontrol، <strong>C</strong>ompliance، <strong>C</strong>ost، و<strong>L</strong>atency</div>
+
+  <div class="callout analogy"><strong class="callout-title">🏠 تشبيه السكن</strong>
+    <strong>Public</strong> = فندق (تشارك المبنى وتدفع لليلة). <strong>Private</strong> = بيت تملكه (تحكم كامل وتكلفة عالية). <strong>Hybrid</strong> = بيتك مع حجز فندق عند قدوم الضيوف. <strong>Community</strong> = سكن جامعي مشترك بين طلاب لهم نفس الاحتياجات.</div>
+
+  <div class="recall-box"><h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>ما عيب كل من Public وPrivate وHybrid وCommunity بحسب الشريحة 7؟</summary><div class="answer">Public: مخاوف أمنية. Private: أغلى. Hybrid: معقّدة الإدارة. Community: توفّر محدود.</div></details>
+    <details class="recall"><summary>ما المعايير الأربعة لاختيار نموذج النشر؟</summary><div class="answer">Control، وCompliance، وLatency، وCost.</div></details>
+  </div>
+</section>
+
+<!-- ================= 6. Service models ================= -->
+<section class="sec" id="service" data-slides="8">
+  <h2 data-short="IaaS وPaaS وSaaS">نماذج الخدمة <span class="en">IaaS, PaaS, SaaS Explained</span></h2>
+  <p class="lead">العنوان الفرعي: «<span class="en">What each model provides; who secures what</span>»، أي ماذا يقدّم كل نموذج ومن يؤمّن ماذا. التفصيل في المحاضرة 4.</p>
+
+  <div class="stack-row">
+    <div class="stack">
+      <div class="stack-title">الهرم <span class="en">Service Pyramid</span></div>
+      <div class="layer provider span"><span class="en">SaaS</span> — Software as a Service<small>تطبيقات جاهزة للاستخدام (Ready-to-use software applications)</small></div>
+      <div class="layer shared span"><span class="en">PaaS</span> — Platform as a Service<small>أدوات لتطوير التطبيقات (Tools for application development)</small></div>
+      <div class="layer you span"><span class="en">IaaS</span> — Infrastructure as a Service<small>موارد حوسبة أساسية (Basic computing resources provided)</small></div>
+    </div>
+  </div>
+
+  <div class="cards cols-3">
+    <div class="card c-blue"><div class="card-title">البنية كخدمة</div><span class="card-en">IaaS</span><div class="card-body">يقدّم <span class="c en">VMs, storage, network</span>: أجهزة افتراضية وتخزين وشبكة.<br>مثال: <span class="en">AWS EC2</span>.</div></div>
+    <div class="card c-teal"><div class="card-title">المنصة كخدمة</div><span class="card-en">PaaS</span><div class="card-body">يقدّم <span class="c en">managed runtime/stack</span>: بيئة تشغيل جاهزة ومُدارة، وأنت تضع الكود فقط.<br>مثال: <span class="en">Heroku</span>.</div></div>
+    <div class="card c-violet"><div class="card-title">البرمجيات كخدمة</div><span class="card-en">SaaS</span><div class="card-body">يقدّم <span class="c en">full application service</span>: تطبيقًا كاملًا جاهزًا.<br>مثال: <span class="en">Gmail</span>.</div></div>
+  </div>
+
+  <div class="callout key"><strong class="callout-title">⭐ أهم جملة في الشريحة</strong>
+    <span class="en">Responsibility shifts from customer to provider as you move up.</span><br>
+    كلما <span class="c">صعدت في الهرم</span> (من IaaS إلى SaaS) <span class="c">انتقلت المسؤولية من العميل إلى المزوّد</span>: في IaaS تدير الكثير، وفي SaaS تكاد تستخدم فقط.</div>
+
+  <div class="callout analogy"><strong class="callout-title">🍕 تشبيه البيتزا</strong>
+    <strong>IaaS</strong> = تستأجر مطبخًا مجهّزًا وتطبخ بنفسك. <strong>PaaS</strong> = تطلب العجينة جاهزة مع الفرن وتضيف أنت المكوّنات. <strong>SaaS</strong> = تطلب بيتزا جاهزة إلى البيت.</div>
+
+  <div class="recall-box"><h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>ماذا يقدّم كل نموذج بحسب الشريحة؟</summary><div class="answer">IaaS: VMs وstorage وnetwork. PaaS: managed runtime/stack. SaaS: full application service.</div></details>
+    <details class="recall"><summary>في أي اتجاه تنتقل المسؤولية؟</summary><div class="answer">من العميل إلى المزوّد كلما صعدنا من IaaS إلى SaaS.</div></details>
+  </div>
+</section>
+
+<!-- ================= 7. Shared responsibility ================= -->
+<section class="sec" id="security-lives" data-slides="9">
+  <h2 data-short="أين يقع الأمان؟">أين يقع الأمان؟ <span class="en">Where Security Lives</span></h2>
+  <p class="lead">هذا هو <strong>نموذج المسؤولية المشتركة</strong> (<span class="en">Shared Responsibility Model</span>): الأمان في السحابة ليس على المزوّد وحده ولا على العميل وحده.</p>
+
+  <div class="vs">
+    <div class="vs-col">
+      <h4>🏢 المزوّد <span class="en">Provider</span></h4>
+      <ul>
+        <li><span class="c">المنشآت الفعلية</span> (<span class="en">physical facilities</span>): مراكز البيانات، الحراسة، الكهرباء، التبريد</li>
+        <li><span class="c en">hypervisor</span>: الطبقة التي تشغّل الأجهزة الافتراضية</li>
+        <li><span class="c">البنية العالمية</span> (<span class="en">global infra</span>): الشبكات بين المناطق والعتاد</li>
+      </ul>
+      <p>باختصار: «أمان <strong>السحابة نفسها</strong>» (<span class="en">security OF the cloud</span>).</p>
+    </div>
+    <div class="vs-mid">VS</div>
+    <div class="vs-col">
+      <h4>👤 العميل <span class="en">Customer</span></h4>
+      <ul>
+        <li><span class="c en">OS</span>: نظام التشغيل وتحديثاته</li>
+        <li><span class="c en">apps</span>: التطبيقات</li>
+        <li><span class="c en">data</span>: البيانات</li>
+        <li><span class="c en">config</span>: الإعدادات</li>
+        <li><span class="c en">IAM</span>: من يدخل وبأي صلاحية</li>
+      </ul>
+      <p>باختصار: «الأمان <strong>داخل السحابة</strong>» (<span class="en">security IN the cloud</span>). <strong>يختلف حسب نموذج الخدمة</strong> (<span class="en">varies by service model</span>).</p>
+    </div>
+  </div>
+
+  <div class="callout key"><strong class="callout-title">⭐ احفظ</strong>
+    <span class="en">Misconfigurations are usually customer-side.</span> <span class="c">أخطاء الإعداد غالبًا من جهة العميل</span>، مثل ترك حاوية تخزين مفتوحة للعامة. أغلب الاختراقات السحابية سببها إعدادات خاطئة من العميل لا ثغرة عند المزوّد.</div>
+
+  <div class="callout tip"><strong class="callout-title">💡 لماذا «يختلف حسب نموذج الخدمة»؟</strong>
+    في <span class="en plain">IaaS</span> أنت مسؤول عن نظام التشغيل. في <span class="en plain">PaaS</span> المزوّد مسؤول عن نظام التشغيل وأنت عن الكود. في <span class="en plain">SaaS</span> تبقى مسؤولًا عن البيانات والمستخدمين والصلاحيات فقط. لكن <strong>البيانات و<span class="en plain">IAM</span> تبقى عليك دائمًا</strong>.</div>
+
+  <div class="callout exam"><strong class="callout-title">🎯 سؤال متوقّع</strong>
+    «<span class="en plain">Explain the shared responsibility model. Who is responsible for what?</span>» قسّم الإجابة إلى عمودين (مزوّد وعميل)، واذكر أن الحدود تتحرك حسب IaaS وPaaS وSaaS، واختم بأن أخطاء الإعداد غالبًا من العميل.</div>
+
+  <div class="recall-box"><h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>ما الأشياء الثلاثة التي يؤمّنها المزوّد؟</summary><div class="answer">Physical facilities، وhypervisor، وglobal infra.</div></details>
+    <details class="recall"><summary>ما الأشياء الخمسة التي يؤمّنها العميل؟</summary><div class="answer">OS وapps وdata وconfig وIAM، ويختلف ذلك حسب نموذج الخدمة.</div></details>
+    <details class="recall"><summary>من يتسبب غالبًا في أخطاء الإعداد؟</summary><div class="answer">العميل (<span class="en">customer-side</span>).</div></details>
+  </div>
+</section>
+
+<!-- ================= 8. Why adopt ================= -->
+<section class="sec" id="why" data-slides="10">
+  <h2 data-short="لماذا تتبنى المؤسسات السحابة؟">لماذا تتبنى المؤسسات السحابة؟ <span class="en">Why Organizations Adopt Cloud</span></h2>
+  <p class="lead">الأسباب الأربعة الكبرى: <span class="c en">Agility</span>، <span class="c en">cost model</span>، <span class="c en">resilience</span>، <span class="c en">speed</span>.</p>
+
+  <div class="cards cols-4">
+    <div class="card c-blue"><span class="card-icon">⚡</span><div class="card-title">التجهيز السريع</div><span class="card-en">Rapid provisioning</span><div class="card-body">خادم جديد في دقائق بدل أسابيع، وهذا يعطي <strong>الرشاقة والسرعة</strong> (<span class="en">agility, speed</span>).</div></div>
+    <div class="card c-green"><span class="card-icon">💸</span><div class="card-title">نموذج المصروف التشغيلي</div><span class="card-en">OPEX model</span><div class="card-body">تدفع اشتراكًا أو استهلاكًا شهريًا بدل شراء مكلف مقدّمًا (<span class="en">CAPEX</span>)، وهذا هو <strong>نموذج التكلفة</strong>.</div></div>
+    <div class="card c-teal"><span class="card-icon">🌍</span><div class="card-title">نطاق عالمي</div><span class="card-en">Global scale</span><div class="card-body">تنشر تطبيقك في مناطق متعددة حول العالم، فتتحسن <strong>المرونة أمام الأعطال</strong> (<span class="en">resilience</span>) وقربك من المستخدمين.</div></div>
+    <div class="card c-violet"><span class="card-icon">🧰</span><div class="card-title">خدمات مُدارة</div><span class="card-en">Managed services</span><div class="card-body">قواعد بيانات ونسخ احتياطي ومراقبة يديرها المزوّد، فيتفرّغ فريقك لعمله الأساسي.</div></div>
+  </div>
+
+  <div class="callout warn"><strong class="callout-title">⚠️ انتبه للتكاليف المخفية</strong>
+    <span class="en">Watch for hidden costs: egress, long-lived test resources.</span>
+    <ul>
+      <li><span class="c en">Egress</span>: رسوم <strong>خروج البيانات</strong> من السحابة إلى الإنترنت أو إلى سحابة أخرى. إدخال البيانات غالبًا مجاني، لكن إخراجها مدفوع.</li>
+      <li><span class="c">موارد الاختبار طويلة العمر</span> (<span class="en">long-lived test resources</span>): خوادم أنشأها المطوّرون للتجربة ثم نسوها، فتبقى تعمل وتُحسب على الفاتورة.</li>
+    </ul>
+  </div>
+
+  <div class="recall-box"><h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>ما الفوائد الأربع المذكورة في الشريحة؟</summary><div class="answer">Rapid provisioning، وOPEX model، وglobal scale، وmanaged services.</div></details>
+    <details class="recall"><summary>ما التكلفتان المخفيتان؟</summary><div class="answer">Egress (رسوم خروج البيانات)، وlong-lived test resources (موارد اختبار منسية).</div></details>
+  </div>
+</section>
+
+<!-- ================= 9. Risks ================= -->
+<section class="sec" id="risks" data-slides="11">
+  <h2 data-short="المخاطر وطرق تخفيفها">مخاطر يجب إدارتها مبكرًا <span class="en">Risks to Manage Early</span></h2>
+  <p class="lead">أربع فئات: <span class="c en">Cost</span>، <span class="c en">security</span>، <span class="c en">lock-in</span>، <span class="c en">skills</span>.</p>
+
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>الخطر</th><th>الشرح</th><th>طريقة التخفيف</th></tr></thead>
+      <tbody>
+        <tr><th>مفاجآت التكلفة<br><span class="en plain">Cost surprises (egress/idle)</span></th><td>فاتورة أعلى من المتوقع بسبب رسوم خروج البيانات أو موارد خاملة (<span class="en">idle</span>) تعمل دون استخدام</td><td><span class="en">Tagging</span> لمعرفة صاحب كل مورد، و<span class="en">Governance</span> بميزانيات وتنبيهات</td></tr>
+        <tr><th>أخطاء الإعداد<br><span class="en plain">Misconfigs</span></th><td>إعداد خاطئ يكشف بيانات أو منافذ (الخطر الأمني)</td><td><span class="en">IaC</span> لأن الإعدادات تصبح كودًا قابلًا للمراجعة والفحص</td></tr>
+        <tr><th>الارتهان للمزوّد<br><span class="en plain">Vendor lock-in</span></th><td>تعتمد على خدمات خاصة بمزوّد واحد فيصعب ومكلّف الانتقال إلى غيره</td><td><span class="en">Governance</span> (استراتيجية خروج، معايير مفتوحة)</td></tr>
+        <tr><th>نقص المهارات<br><span class="en plain">Lack of cloud skills</span></th><td>الفريق لا يعرف التعامل مع السحابة بأمان وكفاءة</td><td><span class="en">Training</span> (تدريب)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>شرح مصطلحات التخفيف</h3>
+  <div class="cards cols-4">
+    <div class="card c-blue"><div class="card-title">الحوكمة</div><span class="card-en">Governance</span><div class="card-body">قواعد وسياسات تنظّم استخدام السحابة: من يُنشئ ماذا، والميزانيات، والمعايير الأمنية.</div></div>
+    <div class="card c-amber"><div class="card-title">الوسوم</div><span class="card-en">Tagging</span><div class="card-body">ملصقات على كل مورد (مثل <code>owner=ali</code> و<code>env=test</code>) لمعرفة المالك والتكلفة لكل مشروع واكتشاف المنسي.</div></div>
+    <div class="card c-green"><div class="card-title">البنية ككود</div><span class="card-en">IaC</span><div class="card-body"><span class="en">Infrastructure as Code</span>: تُكتب البنية في ملفات كود (مثل <span class="en">Terraform</span>) بدل النقر اليدوي، فتكون قابلة للتكرار والمراجعة.</div></div>
+    <div class="card c-violet"><div class="card-title">التدريب</div><span class="card-en">Training</span><div class="card-body">رفع مهارات الفريق لسدّ فجوة المهارات السحابية.</div></div>
+  </div>
+
+  <div class="mnemo"><strong class="callout-title">🧩 للحفظ: الخطر يقابله علاجه</strong>
+    <span class="big">CSLS → GTIT</span><br>
+    <strong>C</strong>ost ← <strong>G</strong>overnance + <strong>T</strong>agging · <strong>S</strong>ecurity ← <strong>I</strong>aC · <strong>L</strong>ock-in ← Governance · <strong>S</strong>kills ← <strong>T</strong>raining</div>
+
+  <div class="recall-box"><h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>اذكر المخاطر الأربعة الشائعة.</summary><div class="answer">Cost surprises (egress/idle)، وmisconfigs، وvendor lock-in، وlack of cloud skills.</div></details>
+    <details class="recall"><summary>اذكر أدوات التخفيف الأربع.</summary><div class="answer">Governance، وtagging، وIaC، وtraining.</div></details>
+    <details class="recall"><summary>ما معنى vendor lock-in؟</summary><div class="answer">الارتهان لمزوّد واحد بحيث يصبح الانتقال إلى مزوّد آخر صعبًا ومكلفًا.</div></details>
+  </div>
+</section>
+
+<!-- ================= 10. Benefits & costs ================= -->
+<section class="sec" id="costs" data-slides="12">
+  <h2 data-short="الفوائد والتكاليف">الفوائد والتكاليف <span class="en">Benefits and Costs of Cloud Computing</span></h2>
+
+  <div class="pc">
+    <div class="pros"><h4>✅ الفوائد <span class="en plain">Benefits</span></h4><ul><li><span class="c en">Scalability</span>: قابلية التوسع</li><li><span class="c en">Flexibility</span>: المرونة</li><li><span class="c en">Cost efficiency</span>: كفاءة التكلفة</li><li><span class="c en">Innovation</span>: الابتكار</li></ul></div>
+    <div class="cons"><h4>💰 التكاليف <span class="en plain">Costs</span></h4><ul><li>تشمل <span class="c en">CAPEX</span> و<span class="c en">OPEX</span></li><li>مع التنبيه بشكل خاص إلى تكاليف <span class="c en">egress</span> و<span class="c en">idle</span></li></ul></div>
+  </div>
+
+  <h3>المصطلحات المالية الأساسية</h3>
+  <div class="vs">
+    <div class="vs-col">
+      <h4><span class="en">CAPEX</span> — Capital Expenditure</h4>
+      <p><strong>النفقات الرأسمالية</strong>: مبلغ كبير يُدفع <span class="c">مقدّمًا مرة واحدة</span> لشراء أصول تملكها (خوادم، مركز بيانات). تتحمّل الخطر لو لم تستخدمها.</p>
+      <p>مثال: شراء 10 خوادم بمبلغ 50,000 دولار.</p>
+    </div>
+    <div class="vs-mid">VS</div>
+    <div class="vs-col">
+      <h4><span class="en">OPEX</span> — Operational Expenditure</h4>
+      <p><strong>النفقات التشغيلية</strong>: <span class="c">مدفوعات دورية حسب الاستخدام</span> (شهرية). السحابة تحوّل الإنفاق إلى OPEX.</p>
+      <p>مثال: فاتورة <span class="en">AWS</span> شهرية بقيمة 800 دولار.</p>
+    </div>
+  </div>
+
+  <div class="cards cols-2">
+    <div class="card c-red"><div class="card-title">رسوم الخروج</div><span class="card-en">Egress costs</span><div class="card-body">رسوم <span class="c">نقل البيانات خارج</span> سحابة المزوّد. إدخال البيانات (<span class="en">ingress</span>) مجاني غالبًا، والإخراج مدفوع. وهذا أيضًا سبب من أسباب الـ <span class="en">lock-in</span>.</div></div>
+    <div class="card c-amber"><div class="card-title">تكاليف الخمول</div><span class="card-en">Idle costs</span><div class="card-body">تكلفة <span class="c">موارد تعمل دون أن تُستخدم</span>، مثل خادم اختبار منسي أو قرص غير مرتبط بأي جهاز.</div></div>
+  </div>
+
+  <div class="callout exam"><strong class="callout-title">🎯 سؤال متوقّع</strong>
+    «<span class="en plain">Compare CAPEX and OPEX in the context of cloud adoption, and explain hidden costs.</span>» عرّف الاثنين، وبيّن أن السحابة تنقلك من CAPEX إلى OPEX، ثم اذكر <span class="en plain">egress</span> و<span class="en plain">idle/long-lived test resources</span> كتكاليف مخفية، وأن علاجها <span class="en plain">tagging</span> و<span class="en plain">governance</span>.</div>
+
+  <div class="recall-box"><h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>ما الفرق بين CAPEX وOPEX؟</summary><div class="answer">CAPEX إنفاق رأسمالي مقدّم لشراء أصول تملكها. OPEX إنفاق تشغيلي دوري حسب الاستخدام، وهو نموذج السحابة.</div></details>
+    <details class="recall"><summary>ما egress؟</summary><div class="answer">رسوم خروج البيانات من سحابة المزوّد.</div></details>
+  </div>
+</section>
+
+<!-- ================= 11. VMs vs containers ================= -->
+<section class="sec" id="virt" data-slides="13-14">
+  <h2 data-short="الأجهزة الافتراضية والحاويات">المحاكاة الافتراضية والحاويات <span class="en">Virtualization vs Containers</span></h2>
+  <p class="lead">العنوان الفرعي: <span class="en">Hypervisors, VMs, containers, and orchestration</span>. هذه التقنيات هي التي تجعل «تجميع الموارد» ممكنًا.</p>
+
+  <div class="acr">
+    <div><span class="en">Hypervisor</span> برنامج يقسّم خادمًا فعليًا إلى عدة أجهزة افتراضية ويعزلها عن بعضها.</div>
+    <div><span class="en">VM</span> Virtual Machine: جهاز افتراضي كامل له نظام تشغيل خاص (<span class="en">Guest OS</span>).</div>
+    <div><span class="en">Container</span> حاوية: تطبيق مع مكتباته فقط، تشارك <span class="en">kernel</span> نظام التشغيل المضيف.</div>
+    <div><span class="en">Kernel</span> نواة نظام التشغيل، وهي الجزء الذي يتحكم في العتاد.</div>
+  </div>
+
+  <div class="stack-row">
+    <div class="stack">
+      <div class="stack-title">الأجهزة الافتراضية <span class="en">Virtual Machines</span></div>
+      <div class="layer you">App 1 · App 2 · App 3</div>
+      <div class="layer you">Bins/Lib · Bins/Lib · Bins/Lib</div>
+      <div class="layer shared"><strong>Guest OS · Guest OS · Guest OS</strong><small>نظام تشغيل كامل لكل جهاز، وهذا سبب الثقل</small></div>
+      <div class="layer provider span">Hypervisor</div>
+      <div class="layer span">Infrastructure</div>
+    </div>
+    <div class="stack">
+      <div class="stack-title">الحاويات <span class="en">Containers</span></div>
+      <div class="layer you">App 1 · App 2 · App 3</div>
+      <div class="layer you">Bins/Lib · Bins/Lib · Bins/Lib</div>
+      <div class="layer provider span">Container Engine<small>مثل Docker</small></div>
+      <div class="layer shared span">Operating System<small>نظام تشغيل واحد مشترك (kernel مشترك)</small></div>
+      <div class="layer span">Infrastructure</div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>وجه المقارنة</th><th><span class="en plain">VMs</span></th><th><span class="en plain">Containers</span></th></tr></thead>
+      <tbody>
+        <tr><th>نظام التشغيل</th><td><span class="c">نظام تشغيل كامل لكل نسخة</span> (<span class="en">full OS per instance</span>)</td><td><span class="c">تشارك الـ kernel</span> (<span class="en">share kernel</span>)</td></tr>
+        <tr><th>سرعة الإقلاع</th><td>أبطأ (دقائق)</td><td><span class="c">أسرع</span> (<span class="en">faster start</span>): ثوانٍ</td></tr>
+        <tr><th>الكثافة</th><td>عدد أقل على نفس الخادم</td><td><span class="c">كثافة أعلى</span> (<span class="en">higher density</span>)</td></tr>
+        <tr><th>طبقة الإدارة</th><td><span class="en">Hypervisor</span></td><td><span class="en">Container Engine</span></td></tr>
+        <tr><th>العزل الأمني</th><td><span class="c">عزل أقوى</span> (<span class="en">stronger isolation</span>)</td><td>أضعف بسبب مشاركة الـ kernel</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="def">
+    <span class="def-term">Kubernetes</span><span class="def-ar">منسّق الحاويات</span>
+    <div class="def-body"><p>نظام <span class="c">ينسّق الحاويات على نطاق واسع</span> (<span class="en">orchestrates containers at scale</span>): يشغّلها ويوزّعها على الخوادم، ويعيد تشغيل ما يتعطّل، ويزيد عددها مع الحمل. هذا هو معنى <span class="en">orchestration</span>.</p>
+    <span class="quote">VMs: full OS per instance. Containers: share kernel, faster start, higher density. Kubernetes orchestrates containers at scale. Security tradeoffs: kernel sharing vs stronger isolation.</span></div>
+  </div>
+
+  <div class="callout key"><strong class="callout-title">⭐ المقايضة الأمنية</strong>
+    <span class="en">Security tradeoffs: kernel sharing vs stronger isolation.</span> الحاويات تشارك الـ kernel، فلو اختُرق الـ kernel قد تتأثر كل الحاويات. الأجهزة الافتراضية معزولة بقوة لأن لكل جهاز نظام تشغيل خاصًا. <strong>الحاويات أسرع وأخف، والأجهزة الافتراضية أكثر عزلًا.</strong></div>
+
+  <div class="callout analogy"><strong class="callout-title">🏢 تشبيه</strong>
+    الـ <strong>VM</strong> = <strong>بيوت مستقلة</strong> على أرض واحدة، لكل بيت أساساته وجدرانه ومطبخه: معزولة لكنها مكلفة. الـ <strong>Containers</strong> = <strong>شقق في عمارة واحدة</strong> تتشارك الأساسات والسباكة (الـ kernel): أرخص وأسرع بناءً، لكن مشكلة في الأساسات تؤثر على الجميع.</div>
+
+  <div class="recall-box"><h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>ما الطبقات في رسم VMs من الأسفل إلى الأعلى؟</summary><div class="answer">Infrastructure، ثم Hypervisor، ثم Guest OS، ثم Bins/Lib، ثم App.</div></details>
+    <details class="recall"><summary>وما الطبقات في رسم Containers؟</summary><div class="answer">Infrastructure، ثم Operating System، ثم Container Engine، ثم Bins/Lib، ثم App.</div></details>
+    <details class="recall"><summary>ما دور Kubernetes؟</summary><div class="answer">ينسّق الحاويات على نطاق واسع (<span class="en">orchestration</span>).</div></details>
+  </div>
+</section>
+
+<!-- ================= 12. Networks ================= -->
+<section class="sec" id="network" data-slides="15">
+  <h2 data-short="الشبكات الافتراضية والتجزئة">الشبكات الافتراضية والتجزئة <span class="en">Virtual Networks and Segmentation</span></h2>
+  <p class="lead">العنوان الفرعي: <span class="en">VPCs, subnets, routing, Security Groups, NAT</span>. أنت تبني شبكتك الخاصة داخل سحابة المزوّد.</p>
+
+  <div class="cards cols-3">
+    <div class="card c-blue"><div class="card-title">السحابة الخاصة الافتراضية</div><span class="card-en">VPC — Virtual Private Cloud</span><div class="card-body">شبكة افتراضية <span class="c">معزولة خاصة بك</span> داخل السحابة العامة. كأنها سور حول مواردك.</div></div>
+    <div class="card c-teal"><div class="card-title">الشبكات الفرعية</div><span class="card-en">Subnets (public / private)</span><div class="card-body">تقسيم الـ VPC إلى أجزاء. <strong>Public subnet</strong>: متصلة بالإنترنت (مثل خادم الويب). <strong>Private subnet</strong>: <span class="c">غير مكشوفة للإنترنت</span> (مثل قاعدة البيانات).</div></div>
+    <div class="card c-violet"><div class="card-title">جداول التوجيه</div><span class="card-en">Routing tables</span><div class="card-body">قواعد تحدّد <span class="c">إلى أين تذهب حزم البيانات</span> من كل شبكة فرعية.</div></div>
+    <div class="card c-green"><div class="card-title">بوابة الإنترنت</div><span class="card-en">IGW — Internet Gateway</span><div class="card-body">الباب الذي يربط الـ VPC <span class="c">بالإنترنت في الاتجاهين</span>.</div></div>
+    <div class="card c-amber"><div class="card-title">ترجمة عناوين الشبكة</div><span class="card-en">NAT — Network Address Translation</span><div class="card-body">يسمح لأجهزة الشبكة الخاصة <span class="c">بالخروج إلى الإنترنت</span> (لتحميل التحديثات مثلًا) <span class="c">دون أن يصل إليها أحد من الخارج</span>.</div></div>
+    <div class="card c-red"><div class="card-title">مجموعات الأمان والـ NACLs</div><span class="card-en">Security Groups vs NACLs</span><div class="card-body"><strong>SG</strong>: جدار ناري على مستوى <span class="c">الجهاز</span>، <span class="c en">stateful</span>.<br><strong>NACL</strong> (<span class="en">Network Access Control List</span>): على مستوى <span class="c">الشبكة الفرعية</span>، <span class="c en">stateless</span>.</div></div>
+  </div>
+
+  <div class="vs">
+    <div class="vs-col"><h4><span class="en">Stateful</span> (Security Groups)</h4><p><span class="c">يتذكّر الاتصال</span>: إذا سمحت بطلب داخل، يُسمح للرد بالخروج تلقائيًا دون قاعدة منفصلة.</p></div>
+    <div class="vs-mid">VS</div>
+    <div class="vs-col"><h4><span class="en">Stateless</span> (NACLs)</h4><p><span class="c">لا يتذكّر شيئًا</span>: كل حزمة تُفحص وحدها، فيجب أن تكتب قاعدة للدخول <strong>وقاعدة</strong> للخروج.</p></div>
+  </div>
+
+  <div class="def">
+    <span class="def-term">Segmentation &amp; Blast Radius</span><span class="def-ar">التجزئة ونصف قطر الانفجار</span>
+    <div class="def-body"><p><span class="en">Use segmentation to limit blast radius.</span> تقسيم الشبكة إلى أجزاء معزولة يجعل الاختراق إن حدث <span class="c">محصورًا في جزء واحد</span> ولا ينتشر إلى كل النظام. الـ <span class="c en">blast radius</span> هو حجم الضرر الذي يسببه اختراق واحد.</p>
+    <span class="quote">Build virtual networks: subnets (public/private), routing tables, IGW/NAT, security groups (stateful) and NACLs (stateless). Use segmentation to limit blast radius.</span></div>
+  </div>
+
+  <div class="callout analogy"><strong class="callout-title">🚢 تشبيه</strong>
+    السفينة مقسّمة إلى حجرات مانعة للماء. إذا ثُقبت حجرة غرقت وحدها ولم تغرق السفينة. التجزئة تفعل الشيء نفسه بالشبكة.</div>
+
+  <div class="callout warn"><strong class="callout-title">⚠️ فخ شائع</strong>
+    لا تعكس الكلمتين: <strong>S</strong>ecurity <strong>G</strong>roups = <strong>S</strong>tateful (حرف S مع S). <strong>N</strong>ACL = stateless (<strong>N</strong>o memory).</div>
+
+  <div class="recall-box"><h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>ما الفرق بين Security Group وNACL؟</summary><div class="answer">SG على مستوى الجهاز وstateful. NACL على مستوى الشبكة الفرعية وstateless.</div></details>
+    <details class="recall"><summary>ما الهدف من segmentation؟</summary><div class="answer">الحدّ من blast radius، أي حصر ضرر أي اختراق في جزء صغير.</div></details>
+    <details class="recall"><summary>ما الفرق بين IGW وNAT؟</summary><div class="answer">IGW يربط الـ VPC بالإنترنت في الاتجاهين. NAT يتيح للموارد الخاصة الخروج إلى الإنترنت دون السماح باتصالات واردة إليها.</div></details>
+  </div>
+</section>
+
+<!-- ================= 13. IAM ================= -->
+<section class="sec" id="iam" data-slides="16">
+  <h2 data-short="أساسيات IAM">أساسيات إدارة الهوية والوصول <span class="en">IAM Fundamentals</span></h2>
+  <p class="lead"><span class="en">IAM</span> = <span class="en">Identity and Access Management</span>: نظام يحدد <strong>من أنت</strong> (الهوية) و<strong>ماذا يُسمح لك أن تفعل</strong> (الصلاحيات).</p>
+
+  <h3>عناصر IAM</h3>
+  <div class="cards cols-5">
+    <div class="card c-blue"><div class="card-title">الكيان</div><span class="card-en">Principal</span><div class="card-body">أي جهة تطلب الوصول: <strong>مستخدم</strong> أو <strong>Service Principal</strong> (تطبيق أو خدمة).</div></div>
+    <div class="card c-teal"><div class="card-title">المستخدمون</div><span class="card-en">Users</span><div class="card-body">هويات لأشخاص حقيقيين.</div></div>
+    <div class="card c-green"><div class="card-title">المجموعات</div><span class="card-en">Groups</span><div class="card-body">تجميع مستخدمين لإعطائهم صلاحيات مرة واحدة (مثل مجموعة <code>Developers</code>).</div></div>
+    <div class="card c-violet"><div class="card-title">الأدوار</div><span class="card-en">Roles</span><div class="card-body">هوية <span class="c">يتقمّصها</span> (<span class="en">assume</span>) المستخدم أو الخدمة مؤقتًا، وتأتي ببيانات اعتماد قصيرة العمر.</div></div>
+    <div class="card c-amber"><div class="card-title">السياسات</div><span class="card-en">Policies</span><div class="card-body">مستند يحدّد <span class="c">ما المسموح وما الممنوع</span> على أي مورد.</div></div>
+  </div>
+
+  <h3>مسار الوصول (من رسم الشريحة)</h3>
+  <div class="flow">
+    <div class="step c-blue"><span class="step-en">User / Service Principal</span><span class="step-ar">يطلب الوصول</span></div>
+    <span class="arrow">←</span>
+    <div class="step c-green"><span class="step-en">MFA (enforced)</span><span class="step-ar">تحقق إضافي من الهوية للوصول الحساس</span></div>
+    <span class="arrow">←</span>
+    <div class="step c-violet"><span class="step-en">Role (assumes)</span><span class="step-ar">يتقمّص دورًا</span></div>
+    <span class="arrow">←</span>
+    <div class="step c-amber"><span class="step-en">Policy (is attached to)</span><span class="step-ar">السياسة مرتبطة بالدور</span></div>
+    <span class="arrow">←</span>
+    <div class="step c-teal"><span class="step-en">Resource (grants access to)</span><span class="step-ar">تمنح الوصول للمورد</span></div>
+  </div>
+  <div class="cards cols-2">
+    <div class="card c-yellow"><div class="card-title">📒 سجلات التدقيق</div><span class="card-en">Audit Logs — actions logged</span><div class="card-body">كل الأفعال تُسجَّل. السجلات <span class="c">تتتبّع كل أحداث الوصول للامتثال والمراجعة</span> (<span class="en">Tracks all access events for compliance and review</span>).</div></div>
+    <div class="card c-green"><div class="card-title">🔐 MFA</div><span class="card-en">Multi-Factor Authentication</span><div class="card-body">المصادقة متعددة العوامل: كلمة مرور + رمز على الهاتف. <span class="c">تضيف تحققًا إضافيًا من الهوية للوصول الحساس</span>.</div></div>
+  </div>
+
+  <div class="callout key"><strong class="callout-title">⭐ المبادئ الثلاثة</strong>
+    <ol>
+      <li><span class="c en">Principle of least privilege</span> (مبدأ أقل صلاحية): أعطِ كل جهة <strong>أقل قدر من الصلاحيات</strong> يكفي لأداء عملها فقط.</li>
+      <li><span class="c">فضّل الأدوار وبيانات الاعتماد قصيرة العمر</span> (<span class="en">prefer roles &amp; short-lived credentials</span>): مفاتيح تنتهي صلاحيتها تلقائيًا بعد وقت قصير، فإن سُرقت لا تفيد المهاجم طويلًا.</li>
+      <li><span class="c">فعّل MFA للحسابات ذات الصلاحيات العالية</span> (<span class="en">enable MFA for privileged accounts</span>).</li>
+    </ol></div>
+
+  <div class="callout analogy"><strong class="callout-title">🏨 تشبيه الفندق</strong>
+    بطاقة غرفة الفندق تفتح <strong>غرفتك فقط</strong> (least privilege)، وتنتهي <strong>يوم المغادرة</strong> (short-lived)، وموظف الاستقبال يطلب <strong>الهوية + الحجز</strong> (MFA)، والنظام يسجّل كل مرة فُتح فيها الباب (audit logs).</div>
+
+  <div class="recall-box"><h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>ما عناصر IAM الأربعة؟</summary><div class="answer">users وgroups وroles وpolicies، إضافة إلى principals كمفهوم عام.</div></details>
+    <details class="recall"><summary>ارسم مسار الوصول.</summary><div class="answer">User/Service Principal يتقمّص Role، والـ Role مرتبط به Policy، والـ Policy تمنح الوصول إلى Resource. يُفرض MFA، وتُسجَّل الأفعال في Audit Logs.</div></details>
+    <details class="recall"><summary>ما مبدأ least privilege؟</summary><div class="answer">إعطاء أقل صلاحيات تكفي لأداء المهمة فقط.</div></details>
+  </div>
+</section>
+
+<!-- ================= 14. Secrets ================= -->
+<section class="sec" id="secrets" data-slides="17">
+  <h2 data-short="الأسرار وتخزين المفاتيح">الأسرار وتخزين المفاتيح <span class="en">Secrets and Key Storage</span></h2>
+  <p class="lead">العنوان الفرعي: <span class="en">Vaults, KMS, parameter stores, rotation</span>. <strong>الأسرار</strong> هي كلمات المرور ومفاتيح الـ API ومفاتيح التشفير.</p>
+
+  <div class="acr">
+    <div><span class="en">Vault</span> خزنة رقمية آمنة لحفظ الأسرار (مثل <span class="en">HashiCorp Vault</span>).</div>
+    <div><span class="en">KMS</span> Key Management Service: خدمة إدارة مفاتيح التشفير (مثل <span class="en">AWS KMS</span>).</div>
+    <div><span class="en">HSM</span> Hardware Security Module: جهاز عتادي مخصّص يحفظ المفاتيح ولا يسمح بإخراجها.</div>
+    <div><span class="en">Parameter store</span> مخزن للإعدادات والقيم السرية.</div>
+    <div><span class="en">Secrets manager</span> خدمة لإدارة الأسرار وتدويرها تلقائيًا.</div>
+    <div><span class="en">Rotation</span> التدوير: تغيير المفاتيح دوريًا.</div>
+  </div>
+
+  <h3>دورة حياة المفتاح (من رسم الشريحة)</h3>
+  <div class="flow">
+    <div class="step c-green"><span class="step-en">Create</span><span class="step-ar">توليد مفاتيح جديدة بأمان</span></div>
+    <span class="arrow">←</span>
+    <div class="step c-yellow"><span class="step-en">Store</span><span class="step-ar">تخزين المفاتيح في خزنة (vault)</span></div>
+    <span class="arrow">←</span>
+    <div class="step c-amber"><span class="step-en">Retrieve</span><span class="step-ar">الوصول للمفاتيح عند الحاجة</span></div>
+    <span class="arrow">←</span>
+    <div class="step c-orange"><span class="step-en">Rotate</span><span class="step-ar">تغيير المفاتيح بانتظام</span></div>
+    <span class="arrow">←</span>
+    <div class="step c-red"><span class="step-en">Audit</span><span class="step-ar">مراجعة استخدام المفاتيح وأمانها</span></div>
+  </div>
+  <p class="cycle-note">↻ بعد <span class="en plain">Audit</span> تعود الدورة إلى <span class="en plain">Create</span></p>
+
+  <div class="callout warn"><strong class="callout-title">🚫 القاعدة الأولى</strong>
+    <span class="en">Don't store secrets in code or repos.</span> <span class="c">لا تخزّن الأسرار في الكود أو في المستودعات</span> (مثل <span class="en">GitHub</span>). كلمة مرور مكتوبة في الكود قد تُرفع إلى مستودع عام فتصبح مكشوفة للعالم.</div>
+
+  <div class="callout key"><strong class="callout-title">⭐ الممارسات الصحيحة</strong>
+    <ul>
+      <li>استخدم <span class="c en">secrets manager / KMS / HSM</span>.</li>
+      <li><span class="c">أتمت التدوير</span> (<span class="en">automate rotation</span>) و<span class="c">تدقيق الوصول</span> (<span class="en">access auditing</span>).</li>
+      <li>استخدم <span class="c">بيانات اعتماد قصيرة العمر</span> (<span class="en">short-lived credentials</span>) حيثما أمكن.</li>
+    </ul></div>
+
+  <div class="mnemo"><strong class="callout-title">🧩 للحفظ: دورة المفتاح</strong>
+    <span class="big">C · S · R · R · A</span>: «<strong>C</strong>reate، <strong>S</strong>tore، <strong>R</strong>etrieve، <strong>R</strong>otate، <strong>A</strong>udit»<br>
+    بالعربي: «<strong>أصنع</strong> المفتاح، <strong>أخبّئه</strong>، <strong>أستعمله</strong>، <strong>أغيّره</strong>، <strong>أراجعه</strong>».</div>
+
+  <div class="recall-box"><h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>ما مراحل دورة حياة المفتاح الخمس؟</summary><div class="answer">Create، Store، Retrieve، Rotate، Audit.</div></details>
+    <details class="recall"><summary>ما الفرق بين KMS وHSM؟</summary><div class="answer">KMS خدمة برمجية مُدارة لإدارة مفاتيح التشفير. HSM جهاز عتادي مخصّص يحفظ المفاتيح بأمان عالٍ.</div></details>
+  </div>
+</section>
+
+<!-- ================= 15. IaC ================= -->
+<section class="sec" id="iac" data-slides="18">
+  <h2 data-short="البنية ككود وأمانها">أساسيات البنية ككود وأمانها <span class="en">Infrastructure as Code (IaC) Fundamentals and Security</span></h2>
+
+  <div class="def">
+    <span class="def-term">IaC — Infrastructure as Code</span><span class="def-ar">البنية التحتية ككود</span>
+    <div class="def-body"><p>تعريف الخوادم والشبكات والتخزين في <span class="c">ملفات كود</span> بدل إنشائها يدويًا من لوحة التحكم. أمثلة: <span class="en">Terraform</span>، <span class="en">AWS CloudFormation</span>. الفائدة: البنية <span class="c">قابلة للتكرار والمراجعة والفحص الآلي</span> مثل أي كود.</p></div>
+  </div>
+
+  <h3>الجسر من البنية الضعيفة إلى البنية الآمنة (رسم الشريحة)</h3>
+  <div class="flow">
+    <div class="step c-slate"><span class="step-en">Vulnerable Infrastructure</span><span class="step-ar">إعدادات غير آمنة وخطرة (Unsecured, risky configurations)</span></div>
+    <span class="arrow">←</span>
+    <div class="step c-orange"><span class="step-en">Code Analysis</span><span class="step-ar">اكتشاف الأنماط الخاطئة في الكود (Identify anti-patterns in code)</span></div>
+    <span class="arrow">←</span>
+    <div class="step c-yellow"><span class="step-en">Policy Enforcement</span><span class="step-ar">تطبيق بوابات سياسات في CI (Implement policy gates in CI)</span></div>
+    <span class="arrow">←</span>
+    <div class="step c-green"><span class="step-en">Secure Infrastructure</span><span class="step-ar">إعدادات محمية ومتوافقة (Protected, compliant configurations)</span></div>
+  </div>
+
+  <div class="cards cols-2">
+    <div class="card c-orange"><div class="card-title">الأنماط الخاطئة</div><span class="card-en">Anti-patterns</span><div class="card-body">أخطاء شائعة في كود البنية، مثل فتح المنفذ 22 لكل العالم (<code>0.0.0.0/0</code>) أو تخزين بلا تشفير. أدوات الفحص تكتشفها <strong>قبل</strong> النشر.</div></div>
+    <div class="card c-yellow"><div class="card-title">بوابات السياسات</div><span class="card-en">Policy gates in CI</span><div class="card-body">نقطة تفتيش في خط <span class="en">CI</span> <span class="c">ترفض الكود المخالف للسياسات</span> تلقائيًا فلا يصل إلى الإنتاج.</div></div>
+  </div>
+
+  <div class="callout tip"><strong class="callout-title">💡 لماذا IaC مفيدة أمنيًا؟</strong>
+    الأخطاء في الإعداد اليدوي لا يراها أحد. مع IaC تصبح الإعدادات كودًا يُراجَع ويُفحص قبل النشر، ولهذا ذُكرت IaC في شريحة المخاطر كعلاج لأخطاء الإعداد.</div>
+
+  <div class="recall-box"><h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>ما المراحل الأربع في رسم IaC؟</summary><div class="answer">Vulnerable Infrastructure، ثم Code Analysis، ثم Policy Enforcement، ثم Secure Infrastructure.</div></details>
+    <details class="recall"><summary>أين تُطبَّق policy gates؟</summary><div class="answer">في خط CI (التكامل المستمر).</div></details>
+  </div>
+</section>
+
+<!-- ================= 16. Storage ================= -->
+<section class="sec" id="storage" data-slides="19-20">
+  <h2 data-short="أنواع التخزين">أنواع التخزين <span class="en">Object, Block, File, DB, Cache</span></h2>
+  <p class="lead">العنوان الفرعي: <span class="en">When to use what and how to protect it</span>، أي متى تستخدم كل نوع وكيف تحميه.</p>
+
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>النوع</th><th>الخدمة (AWS)</th><th>يُستخدم لـ</th><th>حالات الاستخدام (الرسم)</th><th>تشبيه</th></tr></thead>
+      <tbody>
+        <tr><th><span class="c">Object</span><br>تخزين الكائنات</th><td><span class="en">Amazon S3</span><br>(Simple Storage Service)</td><td><span class="c en">blobs</span>: ملفات كاملة كصور وفيديو ونسخ احتياطية. <span class="en">Blob</span> = Binary Large Object</td><td>Backups، Logs. يدعم <span class="c en">Versioning</span> (حفظ تاريخ الكائن) و<span class="c en">Immutability</span> (منع الحذف أو الكتابة فوقه)</td><td>مستودع ضخم: كل صندوق له رقم</td></tr>
+        <tr><th><span class="c">Block</span><br>تخزين الكتل</th><td><span class="en">Amazon EBS</span><br>(Elastic Block Store)</td><td><span class="c">الأقراص</span> (<span class="en">disks</span>) المرتبطة بالأجهزة الافتراضية</td><td>Boot Volumes (أقراص الإقلاع)، Databases</td><td>القرص الصلب داخل حاسوبك</td></tr>
+        <tr><th><span class="c">File</span><br>تخزين الملفات</th><td><span class="en">Amazon EFS</span> (Elastic File System) / <span class="en">NFS</span> (Network File System)</td><td><span class="c">مجلدات مشتركة</span> (<span class="en">shared mounts</span>) يصل إليها عدة أجهزة معًا</td><td>Shared File Access</td><td>المجلد المشترك على شبكة الشركة</td></tr>
+        <tr><th><span class="c">Archive</span><br>الأرشفة</th><td><span class="en">Amazon Glacier</span></td><td>بيانات نادرة الاستخدام ورخيصة التخزين</td><td>Long-term Retention (احتفاظ طويل المدى)</td><td>مخزن الأرشيف في القبو</td></tr>
+        <tr><th><span class="c">DB</span><br>قواعد البيانات المُدارة</th><td><span class="en">Managed DBs</span> (مثل Amazon RDS)</td><td><span class="c">البيانات المهيكلة</span> (<span class="en">structured data</span>)</td><td>جداول وعلاقات واستعلامات</td><td>دفتر حسابات منظم</td></tr>
+        <tr><th><span class="c">Cache</span><br>التخزين المؤقت</th><td>مثل ElastiCache / Redis</td><td>تسريع الوصول للبيانات المتكررة في الذاكرة</td><td>نتائج الاستعلامات المتكررة</td><td>ورقة الملاحظات على مكتبك</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout key"><strong class="callout-title">⭐ الحماية: التشفير وإدارة المفاتيح</strong>
+    <ul>
+      <li><span class="c">التشفير أثناء النقل</span> (<span class="en">encryption in transit</span>): أثناء انتقال البيانات عبر الشبكة، مثل TLS/HTTPS.</li>
+      <li><span class="c">التشفير أثناء التخزين</span> (<span class="en">encryption at rest</span>): البيانات مشفّرة على القرص.</li>
+      <li><span class="c">إدارة المفاتيح بشكل صحيح</span> (<span class="en">manage keys properly</span>).</li>
+    </ul>
+    في رسم الشريحة 20: <strong>KMS / HSM</strong> يقوم بـ <span class="en">Centralized key management</span> و: <span class="en">Encrypts objects</span> ← S3 · <span class="en">Encrypts volumes</span> ← EBS · <span class="en">Secures file system</span> ← EFS · <span class="en">Manages archive keys</span> ← Glacier.</div>
+
+  <div class="callout warn"><strong class="callout-title">⚠️ لا تخلط</strong>
+    <strong>Block</strong> = قرص لجهاز واحد (مثل C: عندك). <strong>File</strong> = مجلد مشترك بين أجهزة عديدة. <strong>Object</strong> = ملفات كاملة تصل إليها عبر رابط أو API، ولا تُعدَّل جزئيًا.</div>
+
+  <div class="recall-box"><h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>طابق: S3 وEBS وEFS وGlacier مع نوع التخزين.</summary><div class="answer">S3 = Object. EBS = Block. EFS = File. Glacier = Archival.</div></details>
+    <details class="recall"><summary>ما الفرق بين versioning وimmutability؟</summary><div class="answer">Versioning يحفظ تاريخ نسخ الكائن. Immutability يمنع الحذف أو الكتابة فوق الكائن، وهو مفيد ضد برامج الفدية.</div></details>
+    <details class="recall"><summary>ما نوعا التشفير المطلوبان؟</summary><div class="answer">In transit (أثناء النقل)، وat rest (أثناء التخزين).</div></details>
+  </div>
+</section>
+
+<!-- ================= 17. Observability ================= -->
+<section class="sec" id="observability" data-slides="21">
+  <h2 data-short="المراقبة وSIEM">السجلات والمقاييس والتتبعات وSIEM <span class="en">Logs, Metrics, Traces, SIEM</span></h2>
+  <p class="lead">العنوان الفرعي: <span class="en">Why observability matters for security</span>. <strong>قابلية المراقبة</strong> (<span class="en">observability</span>) هي قدرتك على معرفة ما يحدث داخل نظامك.</p>
+
+  <div class="cards cols-3">
+    <div class="card c-blue"><span class="card-icon">📝</span><div class="card-title">السجلات</div><span class="card-en">Structured Logs</span><div class="card-body">سجل <span class="c">لكل حدث</span>: من دخل، متى، وماذا فعل. «مهيكلة» أي بصيغة منظّمة (مثل JSON) يسهل البحث فيها.</div></div>
+    <div class="card c-teal"><span class="card-icon">📈</span><div class="card-title">المقاييس</div><span class="card-en">Metrics</span><div class="card-body"><span class="c">أرقام عبر الزمن</span>: استخدام CPU، عدد الطلبات، معدل الأخطاء.</div></div>
+    <div class="card c-violet"><span class="card-icon">🧵</span><div class="card-title">التتبعات الموزعة</div><span class="card-en">Distributed Traces</span><div class="card-body"><span class="c">مسار الطلب الواحد</span> عبر عدة خدمات، لمعرفة أين حصل البطء أو الخطأ.</div></div>
+  </div>
+
+  <div class="def">
+    <span class="def-term">SIEM — Security Information and Event Management</span><span class="def-ar">نظام إدارة المعلومات والأحداث الأمنية</span>
+    <div class="def-body"><p>نظام يجمع السجلات الأمنية من كل المصادر في مكان واحد، ويحلّلها ليكتشف الهجمات. أرسل السجلات الأمنية إلى الـ SIEM لغرضين:</p>
+    <ul><li><span class="c">الاكتشاف</span> (<span class="en">detection</span>): اكتشاف الهجوم أثناء حدوثه.</li><li><span class="c">الجاهزية الجنائية</span> (<span class="en">forensic readiness</span>): وجود أدلة كافية للتحقيق بعد الحادث.</li></ul>
+    <p>و<span class="c">حدّد مدة الاحتفاظ بالسجلات وضوابط الوصول إليها</span> (<span class="en">define retention and access controls</span>)، لأن السجلات نفسها حساسة وقد يحاول المهاجم مسحها.</p>
+    <span class="quote">Collect structured logs, metrics, and distributed traces. Forward security logs to SIEM for detection and forensic readiness. Define retention and access controls.</span></div>
+  </div>
+
+  <div class="callout analogy"><strong class="callout-title">🎥 تشبيه</strong>
+    السجلات = تسجيلات كاميرات المراقبة. المقاييس = عدّاد الزوار. التتبعات = تتبّع مسار زائر واحد في المبنى. الـ SIEM = غرفة التحكم الأمنية التي ترى كل الشاشات وتطلق الإنذار.</div>
+
+  <div class="recall-box"><h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>ما الأنواع الثلاثة لبيانات المراقبة؟</summary><div class="answer">Structured logs، وmetrics، وdistributed traces.</div></details>
+    <details class="recall"><summary>لماذا نرسل السجلات إلى SIEM؟</summary><div class="answer">للاكتشاف (detection) والجاهزية الجنائية (forensic readiness).</div></details>
+  </div>
+</section>
+
+<!-- ================= 18. Misconfigs ================= -->
+<section class="sec" id="misconfig" data-slides="22">
+  <h2 data-short="أخطاء الإعداد وأثرها">أبرز أخطاء الإعداد وأثرها <span class="en">Top Misconfig Issues and Impact</span></h2>
+  <p class="lead">العنوان الفرعي: <span class="en">Open storage, permissive IAM, exposed endpoints</span>.</p>
+
+  <div class="cards cols-5">
+    <div class="card c-red"><span class="card-num">1</span><div class="card-title">حاويات تخزين عامة</div><span class="card-en">Public storage buckets</span><div class="card-body">حاوية S3 مفتوحة لأي شخص على الإنترنت، فتتسرّب البيانات.</div></div>
+    <div class="card c-orange"><span class="card-num">2</span><div class="card-title">سياسات IAM واسعة جدًا</div><span class="card-en">Overly broad IAM policies</span><div class="card-body">صلاحيات مثل <code>*:*</code> (كل شيء على كل شيء)، وهي ضد مبدأ least privilege.</div></div>
+    <div class="card c-amber"><span class="card-num">3</span><div class="card-title">منافذ إدارة مكشوفة</div><span class="card-en">Exposed management ports</span><div class="card-body">مثل SSH (22) أو RDP (3389) مفتوحة لكل العالم.</div></div>
+    <div class="card c-violet"><span class="card-num">4</span><div class="card-title">غياب التشفير</div><span class="card-en">Missing encryption</span><div class="card-body">بيانات غير مشفّرة أثناء التخزين أو النقل.</div></div>
+    <div class="card c-blue"><span class="card-num">5</span><div class="card-title">ACLs شبكية موجّهة خطأ</div><span class="card-en">Misrouted network ACLs</span><div class="card-body">قواعد شبكة تسمح بمرور ما لا يجب أن يمر.</div></div>
+  </div>
+
+  <h3>الأثر: كل خطأ منها قد يؤدي إلى</h3>
+  <div class="vs">
+    <div class="vs-col"><h4>تسريب البيانات <span class="en">Data Exfiltration</span></h4><p><span class="c">إخراج البيانات أو سرقتها</span> من النظام إلى المهاجم.</p></div>
+    <div class="vs-mid">أو</div>
+    <div class="vs-col"><h4>الحركة الجانبية <span class="en">Lateral Movement</span></h4><p>المهاجم يدخل من نقطة ضعيفة ثم <span class="c">يتنقّل داخل الشبكة إلى أنظمة أخرى</span> أكثر أهمية. (وهنا تفيد الـ segmentation)</p></div>
+  </div>
+
+  <div class="callout tip"><strong class="callout-title">💡 اربط بين المواضيع</strong>
+    كل خطأ له علاج في المحاضرة نفسها: <strong>buckets عامة</strong> ← تشفير وسياسات · <strong>IAM واسع</strong> ← least privilege · <strong>منافذ مكشوفة</strong> ← Security Groups وprivate subnets · <strong>غياب التشفير</strong> ← KMS · <strong>ACLs خاطئة</strong> ← IaC + policy gates. ربط المواضيع ببعضها في الإجابة المقالية يرفع درجتك.</div>
+
+  <div class="recall-box"><h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>عدّد أخطاء الإعداد الخمسة.</summary><div class="answer">Public storage buckets، وoverly broad IAM policies، وexposed management ports، وmissing encryption، وmisrouted network ACLs.</div></details>
+    <details class="recall"><summary>ما الأثران المذكوران؟</summary><div class="answer">Data exfiltration (تسريب البيانات)، وlateral movement (الحركة الجانبية).</div></details>
+  </div>
+</section>
+
+<!-- ================= 19. Compliance ================= -->
+<section class="sec" id="compliance" data-slides="23">
+  <h2 data-short="ربط التشريعات بالمعمارية">ربط التشريعات بالمعمارية <span class="en">Mapping Regulations to Architecture</span></h2>
+  <p class="lead">العنوان الفرعي: <span class="en">Data residency, auditability, contractual SLAs</span>.</p>
+
+  <div class="acr">
+    <div><span class="en">Data residency</span> إقامة البيانات: الموقع الجغرافي الذي يجب أن تبقى فيه البيانات بحكم القانون.</div>
+    <div><span class="en">Auditability</span> قابلية التدقيق: القدرة على إثبات من فعل ماذا ومتى.</div>
+    <div><span class="en">SLA</span> Service Level Agreement: اتفاقية مستوى الخدمة بين العميل والمزوّد (مثل ضمان توفر 99.9%).</div>
+    <div><span class="en">Retention</span> الاحتفاظ: المدة المطلوبة قانونيًا لحفظ البيانات.</div>
+  </div>
+
+  <div class="callout key"><strong class="callout-title">⭐ الخطوات</strong>
+    <ol>
+      <li><span class="c">حدّد القيود التنظيمية</span> (<span class="en">identify regulatory constraints</span>): إقامة البيانات، ومدة الاحتفاظ، وضوابط الوصول.</li>
+      <li><span class="c">احتفظ بمسارات التدقيق والأدلة</span> (<span class="en">maintain audit trails and evidence</span>) لإثبات الامتثال.</li>
+      <li><span class="c">أشرك الفريق القانوني مبكرًا</span> (<span class="en">involve legal early</span>) في المشاريع <strong>الطبية والمالية</strong>.</li>
+    </ol></div>
+
+  <h3>بطاقة قائمة الامتثال (رسم الشريحة)</h3>
+  <div class="cards cols-4">
+    <div class="card c-yellow"><span class="card-num">1</span><div class="card-title">الإقامة</div><span class="card-en">Residency</span><div class="card-body">التحقق من متطلبات إقامة البيانات (<span class="en">Verifying data residency requirements</span>).</div></div>
+    <div class="card c-orange"><span class="card-num">2</span><div class="card-title">السجلات</div><span class="card-en">Logs</span><div class="card-body">ضمان التسجيل والتدقيق السليم (<span class="en">Ensuring proper logging and auditing</span>).</div></div>
+    <div class="card c-red"><span class="card-num">3</span><div class="card-title">التشفير</div><span class="card-en">Encryption</span><div class="card-body">تطبيق إجراءات تشفير البيانات (<span class="en">Implementing data encryption measures</span>).</div></div>
+    <div class="card c-pink"><span class="card-num">4</span><div class="card-title">الموافقة</div><span class="card-en">Consent</span><div class="card-body">الحصول على موافقة المستخدم على استخدام بياناته (<span class="en">Obtaining user consent for data usage</span>).</div></div>
+  </div>
+
+  <div class="mnemo"><strong class="callout-title">🧩 للحفظ</strong>
+    <span class="big">R · L · E · C</span>: «<strong>R</strong>eal <strong>L</strong>awyers <strong>E</strong>nforce <strong>C</strong>ompliance» (Residency، Logs، Encryption، Consent)</div>
+
+  <div class="recall-box"><h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>ما البنود الأربعة في بطاقة الامتثال؟</summary><div class="answer">Residency، وLogs، وEncryption، وConsent.</div></details>
+    <details class="recall"><summary>في أي مشاريع يجب إشراك القانونيين مبكرًا؟</summary><div class="answer">المشاريع الطبية والمالية.</div></details>
+  </div>
+</section>
+
+<!-- ================= 20. CI/CD ================= -->
+<section class="sec" id="cicd" data-slides="24">
+  <h2 data-short="أمان خط CI/CD">تسلسل أمان خط CI/CD <span class="en">CI/CD Pipeline Security Sequence</span></h2>
+
+  <div class="def">
+    <span class="def-term">CI/CD</span><span class="def-ar">التكامل المستمر / التسليم المستمر</span>
+    <div class="def-body"><p><span class="en">Continuous Integration / Continuous Delivery (Deployment)</span>: خط آلي يأخذ الكود من المطوّر ويبنيه ويختبره ثم ينشره، دون تدخل يدوي. أمانه يعني أن يُفحص الكود في كل مرحلة.</p></div>
+  </div>
+
+  <div class="flow">
+    <div class="step c-blue"><span class="step-en">Build</span><span class="step-ar">المرحلة الأولى من تطوير البرمجيات (Initial phase of software development)</span></div>
+    <span class="arrow">←</span>
+    <div class="step c-green"><span class="step-en">Scan</span><span class="step-ar">فحص أمني بحثًا عن الثغرات (Security check for vulnerabilities)</span></div>
+    <span class="arrow">←</span>
+    <div class="step c-yellow"><span class="step-en">Sign</span><span class="step-ar">توقيع رقمي لإثبات الأصالة (Digital signature for authenticity)</span></div>
+    <span class="arrow">←</span>
+    <div class="step c-teal"><span class="step-en">Push</span><span class="step-ar">النشر إلى المستودع (Deployment to repository)</span></div>
+    <span class="arrow">←</span>
+    <div class="step c-amber"><span class="step-en">Runtime Enforcement</span><span class="step-ar">إجراءات أمنية أثناء التشغيل (Security measures during execution)</span></div>
+  </div>
+
+  <div class="callout tip"><strong class="callout-title">💡 لماذا هذا الترتيب؟</strong>
+    <ul>
+      <li><strong>Scan</strong> قبل <strong>Sign</strong>: لا نوقّع إلا على ما فحصناه وثبت أنه سليم.</li>
+      <li><strong>Sign</strong> قبل <strong>Push</strong>: التوقيع يثبت أن الصورة (<span class="en">image</span>) لم يُعبث بها بعد البناء.</li>
+      <li><strong>Runtime Enforcement</strong> في النهاية: حتى بعد النشر نراقب ونمنع أي سلوك مخالف أثناء التشغيل، مثل تشغيل صورة غير موقّعة.</li>
+    </ul></div>
+
+  <div class="mnemo"><strong class="callout-title">🧩 للحفظ</strong>
+    <span class="big">B · S · S · P · R</span>: «<strong>B</strong>uild، <strong>S</strong>can، <strong>S</strong>ign، <strong>P</strong>ush، <strong>R</strong>un-safely»<br>
+    بالعربي: «<strong>ابنِ</strong>، <strong>افحص</strong>، <strong>وقّع</strong>، <strong>ادفع</strong>، <strong>راقب</strong>».</div>
+
+  <div class="recall-box"><h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>رتّب مراحل أمان CI/CD الخمس.</summary><div class="answer">Build، ثم Scan، ثم Sign، ثم Push، ثم Runtime Enforcement.</div></details>
+    <details class="recall"><summary>ما هدف مرحلة Sign؟</summary><div class="answer">توقيع رقمي يثبت الأصالة وأن الكود لم يُعدَّل.</div></details>
+  </div>
+</section>
+
+<!-- ================= Summary ================= -->
+<section class="sec" id="summary">
+  <h2 data-short="ملخص المحاضرة في دقيقة">ملخص المحاضرة في دقيقة <span class="en">One-Minute Summary</span></h2>
+  <ul>
+    <li><strong>التعريف:</strong> <span class="c">on-demand network access</span> إلى موارد مشتركة قابلة للتهيئة تُجهَّز وتُحرَّر بسرعة. نموذج <span class="c">utility / pay-for-use</span>.</li>
+    <li><strong>المصفوفة:</strong> Scalable (مرونة + تكلفة) · Measured (تكلفة بمرونة محدودة) · On-demand (مرونة بتكلفة أعلى) · Traditional (لا هذه ولا تلك).</li>
+    <li><strong>5 خصائص:</strong> <span class="c">Self-service، Network access، Resource pooling، Rapid elasticity، Measured service</span>.</li>
+    <li><strong>نماذج النشر:</strong> Public (رخيصة، مخاوف أمنية) · Private (آمنة، غالية) · Hybrid (توازن، معقّدة) · Community (مشتركة، توفّر محدود). الاختيار حسب <span class="c">control، compliance، latency، cost</span>.</li>
+    <li><strong>نماذج الخدمة:</strong> IaaS (VMs، storage، network) · PaaS (managed runtime) · SaaS (full app). <span class="c">المسؤولية تنتقل للمزوّد كلما صعدنا</span>.</li>
+    <li><strong>المسؤولية المشتركة:</strong> المزوّد: facilities وhypervisor وglobal infra. العميل: OS وapps وdata وconfig وIAM. <span class="c">أخطاء الإعداد غالبًا من العميل</span>.</li>
+    <li><strong>لماذا السحابة:</strong> rapid provisioning، OPEX، global scale، managed services. <strong>تكاليف مخفية:</strong> egress وموارد اختبار منسية.</li>
+    <li><strong>المخاطر:</strong> cost، misconfig، lock-in، skills ← <strong>العلاج:</strong> governance، tagging، IaC، training.</li>
+    <li><strong>VMs مقابل Containers:</strong> full OS مقابل shared kernel. الحاويات أسرع وأكثف، والأجهزة الافتراضية أكثر عزلًا. <span class="c">Kubernetes</span> ينسّق الحاويات.</li>
+    <li><strong>الشبكات:</strong> VPC، subnets (public/private)، routing، IGW/NAT، <span class="c">SG stateful</span>، <span class="c">NACL stateless</span>، والتجزئة تحدّ من blast radius.</li>
+    <li><strong>IAM:</strong> users، groups، roles، policies. <span class="c">Least privilege</span>، وshort-lived credentials، وMFA. المسار: User ← Role ← Policy ← Resource، مع Audit Logs.</li>
+    <li><strong>الأسرار:</strong> ليست في الكود. Vault وKMS وHSM. الدورة: <span class="c">Create، Store، Retrieve، Rotate، Audit</span>.</li>
+    <li><strong>IaC:</strong> Vulnerable ← Code Analysis ← Policy gates in CI ← Secure.</li>
+    <li><strong>التخزين:</strong> S3 Object · EBS Block · EFS File · Glacier Archive · managed DB. التشفير <span class="c">in transit و at rest</span> عبر KMS/HSM.</li>
+    <li><strong>المراقبة:</strong> logs وmetrics وtraces ترسل إلى <span class="c">SIEM</span> للاكتشاف والجاهزية الجنائية، مع retention وaccess controls.</li>
+    <li><strong>أخطاء الإعداد:</strong> public buckets، IAM واسع، منافذ مكشوفة، غياب التشفير، ACLs خاطئة. الأثر: <span class="c">exfiltration</span> و<span class="c">lateral movement</span>.</li>
+    <li><strong>الامتثال:</strong> residency وretention وaccess controls وaudit trails وإشراك القانونيين. البطاقة: <span class="c">Residency، Logs، Encryption، Consent</span>.</li>
+    <li><strong>CI/CD:</strong> <span class="c">Build، Scan، Sign، Push، Runtime Enforcement</span>.</li>
+  </ul>
+</section>
+
+<div class="page-nav">
+  <a class="prev" href="index.html"><small>السابق</small>الصفحة الرئيسية</a>
+  <a class="next" href="lec3.html"><small>التالي</small>المحاضرة 3: نماذج النشر</a>
+</div>
+
+</main>
+</div>
+<footer class="site-foot">المحاضرة <bdi dir="ltr">1+2</bdi>: <span class="en plain">Cloud Computing</span>، المحاضِرة <span class="en plain">Roa'a Mousa Al-Bana'a, M.Sc.</span></footer>
+</body>
+</html>

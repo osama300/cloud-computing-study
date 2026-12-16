@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بطاقات الحفظ — مذاكرة Cloud Computing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js"></script>
+<style>
+  .fc-wrap { max-width: 880px; margin: 0 auto; padding: 1.4rem 1.2rem 4rem; }
+  .fc-controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: 1rem; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); }
+  .seg button { font: inherit; font-size: .88rem; border: 0; background: transparent; color: var(--ink-2); padding: .35rem .85rem; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--lec); color: #fff; font-weight: 600; }
+  .chk { display: inline-flex; gap: .35rem; align-items: center; font-size: .88rem; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .3rem .8rem; cursor: pointer; }
+  .chk input { accent-color: var(--lec); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin-bottom: 1rem; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .5rem .7rem; text-align: center; }
+  .stat b { display: block; font-family: var(--font-en); font-size: 1.35rem; line-height: 1.3; }
+  .stat span { font-size: .8rem; color: var(--ink-3); }
+  .stat.b1 b { color: var(--warn); } .stat.b2 b { color: var(--key); } .stat.b3 b { color: var(--tip); }
+
+  .scene { perspective: 1400px; margin: .5rem 0 1rem; }
+  .flip { position: relative; min-height: 360px; transition: transform .55s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; cursor: pointer; }
+  .flip.flipped { transform: rotateY(180deg); }
+  .face {
+    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow);
+    padding: 2.2rem 2rem 1.6rem; display: flex; flex-direction: column; overflow: auto;
+    border-top: 6px solid var(--cardc, var(--brand));
+  }
+  .face.back { transform: rotateY(180deg); }
+  .face .tag { position: absolute; top: .7rem; inset-inline-start: 1rem; font-size: .75rem; color: var(--ink-3); display: flex; gap: .4rem; align-items: center; }
+  .face .side { position: absolute; top: .7rem; inset-inline-end: 1rem; font-size: .75rem; color: var(--ink-3); }
+  .face.front .q { margin: auto 0; text-align: center; font-size: clamp(1.2rem, 3vw, 1.6rem); font-weight: 700; line-height: 1.7; }
+  .face.back .a { margin: auto 0; font-size: 1.02rem; line-height: 1.9; }
+  .face.back .a ul, .face.back .a ol { margin: .3rem 0; }
+  .face.back .a.center { text-align: center; font-size: 1.2rem; font-weight: 700; }
+  .hint { text-align: center; color: var(--ink-3); font-size: .82rem; margin-top: auto; padding-top: 1rem; }
+  .box-badge { font-family: var(--font-en); font-weight: 700; border-radius: 6px; padding: 0 .45rem; color: #fff; }
+  .box-badge.x1 { background: var(--warn); } .box-badge.x2 { background: var(--key); } .box-badge.x3 { background: var(--tip); }
+
+  .fc-actions { display: grid; grid-template-columns: auto 1fr 1fr auto; gap: .6rem; align-items: stretch; }
+  .big-btn { font: inherit; font-weight: 700; border-radius: 14px; padding: .8rem 1rem; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+  .big-btn:hover { border-color: var(--lec); }
+  .big-btn.ok { background: var(--tip-soft); color: var(--tip); border-color: color-mix(in srgb, var(--tip) 40%, transparent); }
+  .big-btn.bad { background: var(--warn-soft); color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, transparent); }
+  .counter { text-align: center; color: var(--ink-3); font-size: .9rem; margin: .8rem 0; font-family: var(--font-en); }
+  .kbd-help { text-align: center; color: var(--ink-3); font-size: .8rem; }
+  .kbd-help kbd { font-family: var(--font-en); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0 .35rem; background: var(--surface); }
+  .empty { text-align: center; padding: 3rem 1rem; color: var(--ink-2); }
+  @media (max-width: 640px) {
+    .fc-actions { grid-template-columns: 1fr 1fr; }
+    .fc-actions .nav-btn { order: 2; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .face { padding: 2rem 1.1rem 1.2rem; }
+    .flip { min-height: 420px; }
+  }
+</style>
+</head>
+<body data-page="f">
+<header data-nav></header>
+
+<div class="hero">
+  <div class="inner">
+    <div class="hero-num" style="background:linear-gradient(135deg,var(--key),var(--warn))">🃏</div>
+    <div>
+      <h1 class="hero-title">بطاقات الحفظ <span class="en">Flashcards: Spaced Repetition</span></h1>
+      <p class="hero-sub">اقرأ السؤال وحاول أن تتذكّر الإجابة بصوت عالٍ <strong>قبل</strong> أن تقلب البطاقة. البطاقة التي تحفظها تنتقل إلى صندوق أعلى وتظهر أقل، والتي لا تحفظها تعود إلى الصندوق الأول وتتكرر حتى تثبت.</p>
+      <div class="hero-meta">
+        <span class="pill l1">المحاضرة <bdi dir="ltr">1+2</bdi></span><span class="pill l3">المحاضرة 3</span><span class="pill l4">المحاضرة 4</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="fc-wrap">
+  <div class="fc-controls">
+    <div class="seg" id="lecSeg" role="group" aria-label="المحاضرة">
+      <button data-lec="all" aria-pressed="true">الكل</button>
+      <button data-lec="1" aria-pressed="false">1+2</button>
+      <button data-lec="3" aria-pressed="false">3</button>
+      <button data-lec="4" aria-pressed="false">4</button>
+    </div>
+    <label class="chk"><input type="checkbox" id="hardOnly"> البطاقات الصعبة فقط</label>
+    <label class="chk"><input type="checkbox" id="reverse"> اعرض الإجابة أولًا</label>
+    <button class="icon-btn" id="shuffleBtn" title="خلط">🔀 خلط</button>
+    <button class="icon-btn" id="resetBtn" title="إعادة كل البطاقات للصندوق 1">↺ تصفير</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b id="sTotal">0</b><span>في هذه المجموعة</span></div>
+    <div class="stat b1"><b id="sB1">0</b><span>صندوق 1: لم تُحفظ</span></div>
+    <div class="stat b2"><b id="sB2">0</b><span>صندوق 2: قيد التثبيت</span></div>
+    <div class="stat b3"><b id="sB3">0</b><span>صندوق 3: محفوظة</span></div>
+  </div>
+
+  <div id="stage"></div>
+
+  <div class="fc-actions" id="actions">
+    <button class="big-btn nav-btn" id="prevBtn" title="السابق (→)">→ السابق</button>
+    <button class="big-btn bad" id="badBtn">✗ لم أحفظها</button>
+    <button class="big-btn ok" id="okBtn">✓ حفظتها</button>
+    <button class="big-btn nav-btn" id="nextBtn" title="التالي (←)">التالي ←</button>
+  </div>
+  <div class="counter" id="counter"></div>
+  <p class="kbd-help"><kbd>Space</kbd> اقلب · <kbd>←</kbd> التالي · <kbd>→</kbd> السابق · <kbd>1</kbd> لم أحفظها · <kbd>2</kbd> حفظتها</p>
+</div>
+
+<script>
+const CARDS = [
+/* ================= المحاضرة ⁦1+2⁩ ================= */
+{id:"f1-01",lec:"1",front:"ما التعريف العملي للحوسبة السحابية؟",back:"<span class='en'>On-demand network access to shared configurable computing resources</span> (servers، storage، apps) يمكن تجهيزها وتحريرها بسرعة (<span class='en'>provisioned and released rapidly</span>).<br>بمعنى آخر: الوصول إلى البيانات والتطبيقات عبر الإنترنت بدل الخوادم المحلية."},
+{id:"f1-02",lec:"1",front:"ما التشبيه اليومي الذي يصف السحابة؟",back:"نموذج المرافق والطاقة <span class='en'>utility/energy model</span>: تدفع على قدر استخدامك (<span class='en'>pay-for-use</span>) مثل فاتورة الكهرباء."},
+{id:"f1-03",lec:"1",front:"ما الذي تقدّمه السحابة (شريحة Cloud Computing Explained)؟ وما فوائدها للأعمال؟",back:"تقدّم: <span class='en'>flexibility، scalability، efficiency</span>.<br>فوائد الأعمال: <span class='en'>reduced costs، enhanced collaboration، innovation</span>.<br>المستقبل: قد تغيّر طريقة عملنا وتفاعلنا مع التقنية."},
+{id:"f1-04",lec:"1",front:"اذكر الخصائص الخمس الأساسية (5 Essential Characteristics)",back:"<ol><li><span class='en'>On-demand self-service</span></li><li><span class='en'>Broad network access</span></li><li><span class='en'>Resource pooling</span></li><li><span class='en'>Rapid elasticity</span></li><li><span class='en'>Measured service</span> (metering/billing)</li></ol>للحفظ: «من الخدمة الذاتية إلى القياس» <span class='en'>Self-service → measured usage</span>"},
+{id:"f1-05",lec:"1",front:"On-demand self-service",back:"المستخدم يجهّز الموارد بنفسه دون التواصل مع المزوّد (<span class='en'>Users provision resources independently</span>)."},
+{id:"f1-06",lec:"1",front:"Broad network access",back:"الموارد متاحة عبر الشبكة من أجهزة متنوعة وبشبكات قياسية (<span class='en'>Resources available over the network</span>)."},
+{id:"f1-07",lec:"1",front:"Resource pooling",back:"الموارد مشتركة بين عدة مستخدمين أو تطبيقات (<span class='en'>shared among multiple users</span>)، وهذا أساس <span class='en'>multi-tenancy</span>."},
+{id:"f1-08",lec:"1",front:"Rapid elasticity",back:"الموارد تكبر وتصغر بسرعة حسب الطلب (<span class='en'>scale up or down quickly</span>)."},
+{id:"f1-09",lec:"1",front:"Measured service",back:"الاستخدام يُقاس ويُفوتر (<span class='en'>usage is tracked and billed</span>)، أي <span class='en'>metering/billing</span>."},
+{id:"f1-10",lec:"1",front:"مخطط Cloud Computing Characteristics: ما الأربعة وما حكم كل منها؟ (المرونة مقابل الجدوى الاقتصادية)",back:"<ul><li><span class='en'>Scalable</span>: مرونة وجدوى اقتصادية معًا ✓✓</li><li><span class='en'>Measured service</span>: جدوى اقتصادية مع مرونة محدودة</li><li><span class='en'>On-demand resources</span>: مرونة لكن قد لا تكون اقتصادية</li><li><span class='en'>Traditional infrastructure</span>: تفتقد المرونة والجدوى معًا ✗✗</li></ul>"},
+{id:"f1-11",lec:"1",front:"نماذج النشر الأربعة في المحاضرة 1 (سطر لكل نموذج)",back:"<ul><li><span class='en'>Public</span>: بنية مشتركة يملكها المزوّد</li><li><span class='en'>Private</span>: بنية مخصّصة لجهة واحدة</li><li><span class='en'>Hybrid</span>: مزيج منسّق (<span class='en'>orchestrated mix</span>)</li><li><span class='en'>Community</span>: مشتركة بين جهات متشابهة</li></ul>"},
+{id:"f1-12",lec:"1",front:"على أي أساس نختار نموذج النشر؟ (المحاضرة 1)",back:"<span class='en'>Control، Compliance، Latency، Cost</span><br>أي التحكم، والامتثال للقوانين، وزمن الاستجابة، والتكلفة."},
+{id:"f1-13",lec:"1",front:"Public vs Private vs Hybrid vs Community: الميزة والعيب (مخطط Which model should be adopted)",back:"<ul><li><span class='en'>Public</span>: اقتصادية وقابلة للتوسع، لكن فيها مخاوف أمنية</li><li><span class='en'>Private</span>: أمان وتحكم أعلى، لكنها أغلى</li><li><span class='en'>Hybrid</span>: توازن بين التكلفة والأمان مع مرونة، لكنها معقّدة الإدارة</li><li><span class='en'>Community</span>: موارد مشتركة لجهات ذات احتياجات متشابهة، لكن توفّرها محدود</li></ul>"},
+{id:"f1-14",lec:"1",front:"ماذا يقدّم كل من IaaS وPaaS وSaaS؟ (سطر واحد)",back:"<ul><li><span class='en'>IaaS</span>: VMs، storage، network. موارد حوسبة أساسية</li><li><span class='en'>PaaS</span>: <span class='en'>managed runtime/stack</span>. أدوات لتطوير التطبيقات</li><li><span class='en'>SaaS</span>: خدمة تطبيق كاملة جاهزة للاستخدام</li></ul>"},
+{id:"f1-15",lec:"1",front:"ماذا يحدث للمسؤولية كلما صعدنا من IaaS إلى SaaS؟",back:"المسؤولية تنتقل من العميل إلى المزوّد (<span class='en'>Responsibility shifts from customer to provider as you move up</span>)."},
+{id:"f1-16",lec:"1",front:"Where security lives: ما مسؤولية المزوّد؟",back:"<span class='en'>Physical facilities، hypervisor، global infra</span><br>أي المباني ومراكز البيانات، وطبقة المحاكاة، والبنية العالمية."},
+{id:"f1-17",lec:"1",front:"Where security lives: ما مسؤولية العميل؟",back:"<span class='en'>OS، apps، data، config، IAM</span>، ويختلف ذلك حسب نموذج الخدمة (<span class='en'>varies by service model</span>)."},
+{id:"f1-18",lec:"1",front:"في أي جهة تقع أغلب أخطاء الإعداد (misconfigurations)؟",back:"غالبًا عند <strong>العميل</strong> (<span class='en'>Misconfigurations are usually customer-side</span>)."},
+{id:"f1-19",lec:"1",front:"لماذا تتبنّى المؤسسات السحابة؟ (4 دوافع + 4 فوائد)",back:"الدوافع: <span class='en'>Agility، cost model، resilience، speed</span><br>الفوائد: <span class='en'>rapid provisioning، OPEX model، global scale، managed services</span>"},
+{id:"f1-20",lec:"1",front:"ما التكاليف الخفية (hidden costs) التي يجب الانتباه لها؟",back:"<ul><li><span class='en'>Egress</span>: رسوم نقل البيانات خارج السحابة</li><li><span class='en'>Long-lived test resources</span>: موارد اختبار تُركت تعمل (<span class='en'>idle</span>)</li></ul>"},
+{id:"f1-21",lec:"1",front:"ما معنى Egress؟",back:"البيانات الخارجة من السحابة إلى الإنترنت أو إلى مزوّد آخر. المزوّد يحاسب عليها، ولذلك تسبب مفاجآت في الفاتورة."},
+{id:"f1-22",lec:"1",front:"ما المخاطر التي يجب إدارتها مبكرًا؟ (4)",back:"<span class='en'>Cost، security، lock-in، skills</span>:<ul><li><span class='en'>Cost surprises (egress/idle)</span></li><li><span class='en'>Misconfigs</span></li><li><span class='en'>Vendor lock-in</span></li><li><span class='en'>Lack of cloud skills</span></li></ul>"},
+{id:"f1-23",lec:"1",front:"كيف نخفّف المخاطر المبكرة؟ (4)",back:"<span class='en'>Governance، Tagging، IaC، Training</span><br>أي الحوكمة، ووسم الموارد لتتبع التكلفة، والبنية ككود، وتدريب الفريق."},
+{id:"f1-24",lec:"1",front:"CAPEX vs OPEX",back:"<ul><li><span class='en'>CAPEX (Capital Expenditure)</span>: إنفاق رأسمالي مقدّم، كشراء خوادم ومركز بيانات</li><li><span class='en'>OPEX (Operational Expenditure)</span>: إنفاق تشغيلي مستمر تدفعه حسب الاستخدام، وهو نموذج السحابة</li></ul>"},
+{id:"f1-25",lec:"1",front:"ما الفوائد والتكاليف في مخطط Benefits and Costs؟",back:"الفوائد: <span class='en'>scalability، flexibility، cost efficiency، innovation</span><br>التكاليف: <span class='en'>CAPEX</span> و<span class='en'>OPEX</span>، مع التركيز على تكاليف <span class='en'>egress</span> و<span class='en'>idle</span>."},
+{id:"f1-26",lec:"1",front:"VMs vs Containers: الفرق الجوهري",back:"<ul><li><span class='en'>VM</span>: نظام تشغيل كامل لكل نسخة (<span class='en'>full OS per instance</span>)</li><li><span class='en'>Container</span>: تتشارك الـ <span class='en'>kernel</span>، أسرع إقلاعًا، وكثافة أعلى (<span class='en'>higher density</span>)</li></ul>"},
+{id:"f1-27",lec:"1",front:"طبقات الـ VM من الأسفل إلى الأعلى",back:"<span class='en'>Infrastructure → Hypervisor → Guest OS → Bins/Lib → App</span>"},
+{id:"f1-28",lec:"1",front:"طبقات الـ Containers من الأسفل إلى الأعلى",back:"<span class='en'>Infrastructure → Operating System → Container Engine → Bins/Lib → App</span>"},
+{id:"f1-29",lec:"1",front:"ما دور Kubernetes؟",back:"ينسّق ويدير الحاويات على نطاق واسع (<span class='en'>orchestrates containers at scale</span>)."},
+{id:"f1-30",lec:"1",front:"ما المقايضة الأمنية بين الحاويات والـ VMs؟",back:"<span class='en'>Kernel sharing vs stronger isolation</span>: الحاويات تتشارك النواة فعزلها أضعف، أما الـ <span class='en'>VMs</span> فعزلها أقوى لأن لكل منها نظام تشغيل مستقل."},
+{id:"f1-31",lec:"1",front:"ما مكوّنات بناء الشبكة الافتراضية (VPC)؟",back:"<span class='en'>Subnets (public/private)، routing tables، IGW/NAT، security groups، NACLs</span>"},
+{id:"f1-32",lec:"1",front:"Security Groups vs NACLs",back:"<ul><li><span class='en'>Security Groups</span>: <strong>stateful</strong>، أي تتذكّر الاتصال فيُسمح بالرد تلقائيًا</li><li><span class='en'>NACLs</span>: <strong>stateless</strong>، أي يجب السماح بالاتجاهين صراحةً</li></ul>"},
+{id:"f1-33",lec:"1",front:"IGW vs NAT",back:"<ul><li><span class='en'>IGW (Internet Gateway)</span>: يربط الـ <span class='en'>public subnet</span> بالإنترنت في الاتجاهين</li><li><span class='en'>NAT</span>: يسمح للـ <span class='en'>private subnet</span> بالخروج إلى الإنترنت دون أن يُوصَل إليها من الخارج</li></ul>"},
+{id:"f1-34",lec:"1",front:"لماذا نستخدم الـ Segmentation؟",back:"لتقليل «نصف قطر الانفجار» <span class='en'>limit blast radius</span>: إذا اختُرق جزء من الشبكة لا ينتشر الضرر إلى الباقي."},
+{id:"f1-35",lec:"1",front:"ما عناصر IAM؟",back:"<span class='en'>Users، Groups، Roles، Policies</span><br>(والمفاهيم: <span class='en'>Principals، roles، policies، least privilege</span>)"},
+{id:"f1-36",lec:"1",front:"ما أفضل ممارسات IAM؟ (3)",back:"<ol><li><span class='en'>Principle of least privilege</span>: أقل صلاحية تكفي لأداء العمل</li><li>تفضيل <span class='en'>roles</span> و<span class='en'>short-lived credentials</span></li><li>تفعيل <span class='en'>MFA</span> للحسابات ذات الصلاحيات العالية</li></ol>"},
+{id:"f1-37",lec:"1",front:"مسار الوصول في مخطط IAM (Access Flow)",back:"<span class='en'>User / Service Principal → assumes Role → attached to Policy → grants access to Resource</span><br>يُفرض <span class='en'>MFA</span> على المستخدم، وتُسجَّل كل الأفعال في <span class='en'>Audit Logs</span> للامتثال والمراجعة."},
+{id:"f1-38",lec:"1",front:"ما القاعدة الأولى في إدارة الأسرار (Secrets)؟",back:"لا تخزّن الأسرار في الكود أو المستودعات (<span class='en'>Don't store secrets in code or repos</span>).<br>استخدم <span class='en'>secrets manager/KMS/HSM</span>، وأتمت <span class='en'>rotation</span> و<span class='en'>access auditing</span>، واستخدم <span class='en'>short-lived credentials</span>."},
+{id:"f1-39",lec:"1",front:"ما أدوات تخزين الأسرار والمفاتيح؟",back:"<span class='en'>Vaults، KMS، parameter stores، rotation</span> (و<span class='en'>HSM</span>)"},
+{id:"f1-40",lec:"1",front:"دورة حياة المفاتيح (5 مراحل)",back:"<span class='en'>Create → Store → Retrieve → Rotate → Audit</span> ثم تعود إلى البداية<ul><li>Create: توليد آمن</li><li>Store: في <span class='en'>vault</span></li><li>Retrieve: عند الحاجة</li><li>Rotate: تغيير دوري</li><li>Audit: مراجعة الاستخدام</li></ul>"},
+{id:"f1-41",lec:"1",front:"KMS vs HSM",back:"<ul><li><span class='en'>KMS (Key Management Service)</span>: خدمة مركزية لإدارة مفاتيح التشفير</li><li><span class='en'>HSM (Hardware Security Module)</span>: جهاز مادي آمن يحفظ المفاتيح</li></ul>كلاهما يحقق <span class='en'>centralized key management</span>."},
+{id:"f1-42",lec:"1",front:"IaC: مراحل الانتقال من بنية ضعيفة إلى آمنة (4)",back:"<span class='en'>Vulnerable Infrastructure → Code Analysis → Policy Enforcement → Secure Infrastructure</span><ul><li>Code Analysis: اكتشاف الأنماط الخاطئة (<span class='en'>anti-patterns</span>)</li><li>Policy Enforcement: بوابات سياسات في الـ <span class='en'>CI</span> (<span class='en'>policy gates</span>)</li></ul>"},
+{id:"f1-43",lec:"1",front:"أنواع التخزين: متى نستخدم كل نوع؟",back:"<ul><li><span class='en'>Object (S3)</span>: للـ <span class='en'>blobs</span></li><li><span class='en'>Block (EBS)</span>: للأقراص</li><li><span class='en'>File (NFS/EFS)</span>: للمجلدات المشتركة (<span class='en'>shared mounts</span>)</li><li><span class='en'>Managed DBs</span>: للبيانات المهيكلة</li><li>و<span class='en'>Cache</span></li></ul>"},
+{id:"f1-44",lec:"1",front:"مصفوفة التخزين: S3 / EBS / EFS / Glacier",back:"<ul><li><span class='en'>S3</span>: Object، للنسخ الاحتياطية والسجلات (<span class='en'>Backups، Logs</span>)، ويدعم <span class='en'>Versioning</span> و<span class='en'>Immutability</span></li><li><span class='en'>EBS</span>: Block، لأقراص الإقلاع وقواعد البيانات</li><li><span class='en'>EFS</span>: File، للوصول المشترك إلى الملفات</li><li><span class='en'>Glacier</span>: Archival، للاحتفاظ طويل المدى</li></ul>"},
+{id:"f1-45",lec:"1",front:"Versioning vs Immutability",back:"<ul><li><span class='en'>Versioning</span>: الاحتفاظ بتاريخ نسخ الكائن</li><li><span class='en'>Immutability</span>: منع الحذف أو الكتابة فوق البيانات</li></ul>"},
+{id:"f1-46",lec:"1",front:"كيف نحمي البيانات المخزّنة؟",back:"التشفير أثناء النقل وأثناء التخزين (<span class='en'>encryption in transit and at rest</span>) مع إدارة صحيحة للمفاتيح عبر <span class='en'>KMS/HSM</span>."},
+{id:"f1-47",lec:"1",front:"ما الذي نجمعه للمراقبة (Observability)؟",back:"<span class='en'>Structured logs، metrics، distributed traces</span>"},
+{id:"f1-48",lec:"1",front:"ما دور SIEM؟",back:"تُرسل إليه سجلات الأمان لاكتشاف التهديدات (<span class='en'>detection</span>) والجاهزية للتحقيق الجنائي (<span class='en'>forensic readiness</span>). ويجب تحديد مدة الاحتفاظ (<span class='en'>retention</span>) وضوابط الوصول."},
+{id:"f1-49",lec:"1",front:"أشهر 5 أخطاء إعداد (Top misconfigs)",back:"<ol><li><span class='en'>Public storage buckets</span></li><li><span class='en'>Overly broad IAM policies</span></li><li><span class='en'>Exposed management ports</span></li><li><span class='en'>Missing encryption</span></li><li><span class='en'>Misrouted network ACLs</span></li></ol>"},
+{id:"f1-50",lec:"1",front:"ما أثر أخطاء الإعداد؟",back:"<span class='en'>Data exfiltration</span> أي تسريب البيانات، و<span class='en'>lateral movement</span> أي تنقّل المهاجم داخل الشبكة."},
+{id:"f1-51",lec:"1",front:"Mapping regulations to architecture: ما المحاور الثلاثة وما الخطوات؟",back:"المحاور: <span class='en'>Data residency، auditability، contractual SLAs</span><ul><li>حدّد القيود التنظيمية: <span class='en'>residency، retention، access controls</span></li><li>احتفظ بـ <span class='en'>audit trails</span> وأدلة الامتثال</li><li>أشرك القسم القانوني مبكرًا في المشاريع الطبية والمالية</li></ul>"},
+{id:"f1-52",lec:"1",front:"Compliance checklist card (4)",back:"<ol><li><span class='en'>Residency</span>: التحقق من متطلبات موقع البيانات</li><li><span class='en'>Logs</span>: تسجيل وتدقيق سليم</li><li><span class='en'>Encryption</span>: تطبيق التشفير</li><li><span class='en'>Consent</span>: موافقة المستخدم على استخدام بياناته</li></ol>"},
+{id:"f1-53",lec:"1",front:"تسلسل أمان CI/CD Pipeline (5 مراحل)",back:"<span class='en'>Build → Scan → Sign → Push → Runtime Enforcement</span><ul><li>Scan: فحص الثغرات</li><li>Sign: توقيع رقمي للأصالة</li><li>Push: النشر إلى المستودع</li><li>Runtime Enforcement: إجراءات أمان أثناء التشغيل</li></ul>"},
+
+/* ================= المحاضرة 3 ================= */
+{id:"f3-01",lec:"3",front:"أهداف المحاضرة 3 (6)",back:"<ol><li>خصائص السحابة</li><li>مزايا ومخاطر السحابة</li><li>المعمارية والوظائف</li><li>تعريف نماذج النشر الرئيسية</li><li>حالات الاستخدام لكل نموذج</li><li>الترحيل وأنماط التكامل الهجين</li></ol>"},
+{id:"f3-02",lec:"3",front:"Front End في معمارية السحابة",back:"واجهات العميل التي تتيح الوصول إلى السحابة (<span class='en'>client interfaces</span>)، مثل المتصفح أو تطبيق صنعته الشركة نفسها. في المخطط تُسمّى <span class='en'>Client Infrastructure</span> وتتصل عبر الـ <span class='en'>Internet</span>."},
+{id:"f3-03",lec:"3",front:"Back End في معمارية السحابة",back:"<span class='en'>Services، Management، Infrastructure</span><br>في المخطط: <span class='en'>Application ← Service + Cloud Runtime ← Storage ← Infrastructure</span>، وعلى الجانبين <span class='en'>Management</span> و<span class='en'>Security</span>."},
+{id:"f3-04",lec:"3",front:"طبقات معمارية السحابة الأربع",back:"<ol><li><span class='en'>User/Client Layer</span>: يبدأ المستخدم الاتصال</li><li><span class='en'>Network Layer</span>: يربط المستخدم بالسحابة</li><li><span class='en'>Cloud Management Layer</span>: الواجهة بين الموارد والمستخدم (<span class='en'>cloud OS</span>)</li><li><span class='en'>Hardware Resource Layer</span>: الخوادم والتخزين ومكوّنات الشبكة الفعلية</li></ol>"},
+{id:"f3-05",lec:"3",front:"Network Layer: ما الشبكة في السحابة العامة والخاصة؟",back:"<span class='en'>Internet</span> في السحابة العامة، و<span class='en'>LAN</span> في السحابة الخاصة."},
+{id:"f3-06",lec:"3",front:"ما وظائف Cloud Management Layer؟",back:"برمجية تعمل واجهةً بين الموارد والمستخدم (<span class='en'>cloud OS</span>)، وتتيح:<ul><li><span class='en'>Resource management</span>: <span class='en'>scheduling، provisioning</span></li><li><span class='en'>Optimization</span>: <span class='en'>server consolidation، storage workload consolidation</span></li><li><span class='en'>Internal cloud governance</span></li></ul>"},
+{id:"f3-07",lec:"3",front:"المكوّنات الخمسة لمعمارية السحابة (من الأعلى)",back:"<ol><li><span class='en'>Application</span></li><li><span class='en'>Platform</span></li><li><span class='en'>Virtualized Infrastructure</span></li><li><span class='en'>Virtualization</span></li><li><span class='en'>Physical hardware</span> (Server/storage/datacenters)</li></ol>"},
+{id:"f3-08",lec:"3",front:"Application component وPlatform component",back:"<ul><li><span class='en'>Application</span>: الطبقة العليا التي تُنفَّذ فيها التطبيقات</li><li><span class='en'>Platform</span>: منصات مسؤولة عن تنفيذ التطبيق، وتقع بين البنية التحتية والتطبيق</li></ul>"},
+{id:"f3-09",lec:"3",front:"Virtualized Infrastructure vs Virtualization vs Physical hardware",back:"<ul><li><span class='en'>Virtualized Infrastructure</span>: الموارد التي تعمل فوقها بقية المكوّنات، وتوفّر القدرة الحاسوبية للمستخدم</li><li><span class='en'>Virtualization</span>: عملية إنشاء مكوّنات منطقية فوق الموارد الفيزيائية، معزولة ومستقلة، وتشكّل البنية التحتية</li><li><span class='en'>Physical hardware</span>: وحدات الخوادم والتخزين</li></ul>"},
+{id:"f3-10",lec:"3",front:"ما هو نموذج النشر (Deployment Model)؟",back:"أين وكيف تُجهَّز موارد السحابة، ومن يديرها (<span class='en'>where and how cloud resources are provisioned and who manages them</span>).<br>يحدد: <span class='en'>control، isolation، operational responsibility</span>."},
+{id:"f3-11",lec:"3",front:"نماذج النشر الخمسة في المحاضرة 3",back:"<span class='en'>Public، Private، Community، Multi-Cloud</span>، و<span class='en'>Hybrid</span> (= Public + Private)"},
+{id:"f3-12",lec:"3",front:"المعايير الأساسية لاختيار نموذج النشر (4)",back:"<ol><li><span class='en'>Data sensitivity and compliance needs</span></li><li><span class='en'>Expected load pattern and scalability needs</span></li><li><span class='en'>Cost model preference (CAPEX vs OPEX)</span></li><li><span class='en'>Operational capabilities and vendor strategy</span></li></ol>"},
+{id:"f3-13",lec:"3",front:"Public Cloud: نظرة عامة",back:"موارد يملكها ويشغّلها طرف ثالث (<span class='en'>third-party providers</span>)، وهي <span class='en'>On-demand، multi-tenant، pay-as-you-go</span>.<br>مثل AWS وAzure."},
+{id:"f3-14",lec:"3",front:"Public Cloud: المزايا والعيوب",back:"✓ <span class='en'>elasticity، low CAPEX، global footprint، managed services</span><br>✗ <span class='en'>less control، data residency concerns، potential vendor lock-in</span>"},
+{id:"f3-15",lec:"3",front:"Private Cloud: نظرة عامة",back:"موارد مخصّصة لمؤسسة واحدة (<span class='en'>dedicated</span>)، يمكن أن تكون <span class='en'>on-premises</span> أو مستضافة لدى مزوّد (<span class='en'>single-tenant</span>)."},
+{id:"f3-16",lec:"3",front:"Private Cloud: المزايا والعيوب",back:"✓ <span class='en'>control، compliance، predictable performance</span><br>✗ <span class='en'>higher OPEX/CAPEX، requires in-house skills، less elastic than public</span>"},
+{id:"f3-17",lec:"3",front:"Hybrid Cloud: نظرة عامة",back:"مزيج من سحابة خاصة وعامة مع تنسيق بينهما (<span class='en'>orchestration</span>).<br>الفكرة: أبقِ البيانات الحساسة <span class='en'>on-prem</span>، وتمدّد إلى العامة عند الحاجة للتوسع (<span class='en'>burst to public for scale</span>)."},
+{id:"f3-18",lec:"3",front:"Hybrid Cloud: الاعتبارات الأساسية (3)",back:"<ol><li><span class='en'>Data gravity and replication strategy</span></li><li><span class='en'>Connectivity</span>: <span class='en'>VPN، Direct Connect، bandwidth and latency</span></li><li><span class='en'>Unified monitoring and identity</span></li></ol>"},
+{id:"f3-19",lec:"3",front:"ما معنى Data gravity؟",back:"البيانات الضخمة «تجذب» التطبيقات والخدمات إليها لأن نقلها مكلف وبطيء، ولذلك نحتاج استراتيجية نسخ (<span class='en'>replication</span>) مدروسة في البيئة الهجينة."},
+{id:"f3-20",lec:"3",front:"Multi-Cloud: نظرة عامة",back:"استخدام خدمات من عدة مزوّدين عامّين في الوقت نفسه.<br>الهدف: تجنّب <span class='en'>vendor lock-in</span> والاستفادة من أفضل خدمة لدى كل مزوّد (<span class='en'>best-of-breed</span>)."},
+{id:"f3-21",lec:"3",front:"Multi-Cloud: المزايا والعيوب",back:"✓ <span class='en'>resilience، best service selection، negotiation leverage</span><br>✗ <span class='en'>operational complexity، higher integration cost، fragmented visibility</span>"},
+{id:"f3-22",lec:"3",front:"ما الفرق بين Hybrid وMulti-Cloud؟",back:"<ul><li><span class='en'>Hybrid</span>: خاصة + عامة مع تنسيق بينهما</li><li><span class='en'>Multi-Cloud</span>: عدة مزوّدين <strong>عامّين</strong> (مثل AWS + Azure + GCP)</li></ul>"},
+{id:"f3-23",lec:"3",front:"Community Cloud: الملكية والمزايا والعيوب",back:"تتشاركها جهات من نفس القطاع أو المجتمع، وتُدار بشكل مشترك أو عبر طرف ثالث.<br>✓ تقاسم التكلفة، وبنية تعاونية، وامتثال مصمّم لقطاع له متطلبات مشتركة<br>✗ توسّع محدود، وتحتاج تنسيقًا وحوكمة مشتركة قوية"},
+{id:"f3-24",lec:"3",front:"Best fit use cases لكل نموذج نشر",back:"<ul><li><span class='en'>Public</span>: الشركات الناشئة، وتطبيقات الويب، والأحمال المتغيرة</li><li><span class='en'>Private</span>: البنوك والجهات الحكومية والبيانات الحساسة أو المنظَّمة</li><li><span class='en'>Hybrid</span>: مؤسسات لديها بيانات حساسة وأحمال تحتاج توسعًا</li><li><span class='en'>Multi</span>: شركات عالمية تحتاج توزيعًا جغرافيًا أو وظيفيًا</li><li><span class='en'>Community</span>: شبكات صحية، وتحالفات حكومية، ومؤسسات تعليمية</li></ul>"},
+{id:"f3-25",lec:"3",front:"جدول المقارنة: الأمان (Security) لكل نموذج",back:"<ul><li>Public: طبقات أمان قوية من المزوّد (تشفير، IAM) مع تحكم داخلي محدود</li><li>Private: أعلى مستوى أمان مع تحكم كامل</li><li>Hybrid: أمان مخصّص لكل بيئة، ويحتاج تنسيقًا لتجنّب الثغرات</li><li>Multi: خيارات متنوعة، لكن توحيد السياسات صعب</li><li>Community: أمان خاص بالقطاع بسياسات مشتركة، ويحتاج توافقًا بين المشاركين</li></ul>"},
+{id:"f3-26",lec:"3",front:"جدول المقارنة: الأداء (Performance) لكل نموذج",back:"<ul><li>Public: جيد عمومًا، وقد يتفاوت بسبب الـ <span class='en'>tenants</span> الآخرين</li><li>Private: متوقّع وقابل للضبط (مخصّص)</li><li>Hybrid: جيد إذا وُزّعت الأحمال بحكمة، والتكامل قد يضيف <span class='en'>latency</span></li><li>Multi: يمكن تحسينه باختيار أفضل خدمة، لكن التوزيع غير المتوازن يسبب مشاكل</li><li>Community: جيد إذا صُمّم تعاونيًا، ويتفاوت حسب مشاركة الموارد</li></ul>"},
+{id:"f3-27",lec:"3",front:"جدول المقارنة: سهولة الإدارة (Ease of Management)",back:"<ul><li>Public: سهلة لأن المزوّد يتولى معظم المهام، لكنها تحتاج فهم أدوات المزوّد</li><li>Private: أكثر تعقيدًا، وتحتاج فريقًا داخليًا وخبرة</li><li>Hybrid: تعقيد متوسط، وتحتاج أدوات مراقبة وتكامل</li><li>Multi: معقّدة بسبب اختلاف الأدوات والسياسات</li><li>Community: إدارة مشتركة تحتاج تنسيقًا، وقد تكون أسهل من الخاصة إذا كانت الأدوار واضحة</li></ul>"},
+{id:"f3-28",lec:"3",front:"جدول المقارنة: التكلفة (Cost)",back:"<ul><li>Public: تكلفة أولية منخفضة، والدفع حسب الاستخدام يناسب الميزانيات المحدودة</li><li>Private: مرتفعة (بنية مخصّصة + صيانة)</li><li>Hybrid: متوسطة، وميزانية مرنة</li><li>Multi: قد تكون مرتفعة (خدمات مكرّرة)، لكنها تمنح قوة تفاوض</li><li>Community: متوسطة ومشتركة، وتحتاج اتفاقيات تمويل واضحة</li></ul>"},
+{id:"f3-29",lec:"3",front:"جدول المقارنة: قابلية التوسع (Scalability)",back:"<ul><li>Public: عالية جدًا وفورية</li><li>Private: محدودة، فالتوسع يتطلب شراء أجهزة</li><li>Hybrid: جيدة، تتمدد إلى العامة مع إبقاء الحساس داخليًا</li><li>Multi: ممتازة، لكنها تحتاج تخطيطًا</li><li>Community: محدودة بقدرة المجتمع على الاستثمار</li></ul>"},
+{id:"f3-30",lec:"3",front:"TCO (Total Cost of Ownership): مكوّناته",back:"<ul><li><span class='en'>Direct costs</span>: <span class='en'>compute، storage، network</span></li><li><span class='en'>Indirect costs</span>: <span class='en'>staff، training، migration، integration</span></li><li><span class='en'>Data transfer and egress charges</span></li></ul>"},
+{id:"f3-31",lec:"3",front:"Data Residency & Sovereignty",back:"قيود قانونية وتنظيمية على <strong>مكان</strong> وجود البيانات، وتؤثر على اختيار نموذج النشر وعلى تدفّق البيانات عبر الحدود (<span class='en'>cross-border flows</span>)."},
+{id:"f3-32",lec:"3",front:"Security & Governance Implications (3)",back:"<ol><li><span class='en'>Centralized policy enforcement vs distributed controls</span></li><li><span class='en'>Identity federation، encryption، key management</span></li><li><span class='en'>Auditability and compliance reporting</span></li></ol>"},
+{id:"f3-33",lec:"3",front:"Data Replication vs Data Federation",back:"<ul><li><span class='en'>Replication</span>: ينسخ البيانات من نظام لآخر، فتكون متاحة في عدة مواقع</li><li><span class='en'>Federation</span>: يصل إلى البيانات من عدة مصادر <strong>دون نسخها</strong>، ويعرضها في واجهة موحّدة</li></ul>"},
+{id:"f3-34",lec:"3",front:"API Gateway vs Message Bus",back:"<ul><li><span class='en'>API Gateway</span>: نقطة دخول مركزية للخدمات تدير الوصول والأمان والتوجيه</li><li><span class='en'>Message Bus</span>: اتصال غير متزامن (<span class='en'>asynchronous</span>) بين الأنظمة، ومثالي للمعمارية المعتمدة على الأحداث (<span class='en'>event-driven</span>)</li></ul>"},
+{id:"f3-35",lec:"3",front:"Edge Processing vs Cloud Burst",back:"<ul><li><span class='en'>Edge</span>: تحليل البيانات قرب مصدرها (مثل IoT) لتقليل <span class='en'>latency</span> واستهلاك <span class='en'>bandwidth</span></li><li><span class='en'>Cloud Burst</span>: تمديد الأحمال مؤقتًا إلى السحابة عندما تمتلئ الموارد الداخلية</li></ul>"},
+{id:"f3-36",lec:"3",front:"Rehost (Lift and Shift)",back:"نقل التطبيق إلى السحابة <strong>دون تعديل معماريته</strong>. الأسرع والأبسط، ومثالي للأنظمة القديمة (<span class='en'>legacy</span>) التي تحتاج ترحيلًا سريعًا."},
+{id:"f3-37",lec:"3",front:"Refactor (Replatform)",back:"تعديلات بسيطة لتحسين التطبيق للسحابة، مثل تغيير قاعدة البيانات أو استخدام خدمات <span class='en'>cloud-native</span> دون إعادة تصميم النظام كله."},
+{id:"f3-38",lec:"3",front:"Rearchitect / Replace",back:"إعادة تصميم التطبيق للاستفادة الكاملة من السحابة، أو استبداله بحل <span class='en'>cloud-native</span> جديد. أكبر فائدة على المدى الطويل، لكنه يتطلب وقتًا وموارد أكثر."},
+{id:"f3-39",lec:"3",front:"دراسة حالة: E-commerce Startup",back:"<ul><li><span class='en'>Public cloud</span> للويب والتطبيق والتخزين (<span class='en'>elasticity</span>)</li><li><span class='en'>Managed DB</span> و<span class='en'>CDN</span> للأداء</li><li>خطة أرشفة ونسخ احتياطي للامتثال (<span class='en'>archive and backup strategy</span>)</li></ul>"},
+
+/* ================= المحاضرة 4 ================= */
+{id:"f4-01",lec:"4",front:"أهداف المحاضرة 4 (4)",back:"<ol><li>تعريف IaaS وPaaS وSaaS بدقة</li><li>مقارنة نماذج المسؤولية والتحكم</li><li>ربط خدمات حقيقية بكل نموذج</li><li>إرشادات اختيار النموذج حسب السيناريو</li></ol>"},
+{id:"f4-02",lec:"4",front:"ما هو IaaS؟",back:"<span class='en'>Infrastructure as a Service</span>: حوسبة وتخزين وشبكة افتراضية (<span class='en'>virtualized compute، storage، network</span>).<br>يجهّز موارد خامًا، والعميل يدير <span class='en'>OS، middleware، apps</span>.<br>أمثلة: <span class='en'>EC2، Azure VMs، Google Compute Engine</span>"},
+{id:"f4-03",lec:"4",front:"IaaS: القدرات النموذجية (4)",back:"<ul><li><span class='en'>Virtual machines and templates</span></li><li><span class='en'>Block and object storage</span></li><li><span class='en'>Virtual networking، subnets، security groups</span></li><li><span class='en'>Snapshots، images، auto scaling groups</span></li></ul>"},
+{id:"f4-04",lec:"4",front:"IaaS: من المسؤول؟",back:"المزوّد: <span class='en'>physical hardware، hypervisor، basic platform services</span><br>العميل: <span class='en'>OS maintenance، middleware، app deployment، security patching</span>"},
+{id:"f4-05",lec:"4",front:"IaaS: حالات الاستخدام (3)",back:"<ul><li><span class='en'>Lift-and-shift migrations (legacy apps)</span></li><li><span class='en'>Custom OS or middleware requirements</span></li><li><span class='en'>Short-term compute needs (batch jobs، HPC)</span></li></ul>"},
+{id:"f4-06",lec:"4",front:"ما هو PaaS؟",back:"<span class='en'>Platform as a Service</span>: <span class='en'>managed runtime and platform stack</span>.<br>المزوّد يدير <span class='en'>OS، runtime، middleware</span>، والمستخدم ينشر تطبيقاته فقط.<br>أمثلة: <span class='en'>Heroku، Google App Engine، Azure App Service</span>"},
+{id:"f4-07",lec:"4",front:"PaaS: القدرات النموذجية (4)",back:"<ul><li><span class='en'>Managed runtimes (Node، Java، Python، .NET)</span></li><li><span class='en'>Integrated CI/CD pipelines and deployment tooling</span></li><li><span class='en'>Managed databases، caching، message services</span></li><li><span class='en'>Auto-scaling based on app metrics</span></li></ul>"},
+{id:"f4-08",lec:"4",front:"PaaS: نموذج المسؤولية",back:"المزوّد: <span class='en'>OS، runtime، middleware، platform services</span><br>العميل: <span class='en'>application code، configuration، data within app</span>"},
+{id:"f4-09",lec:"4",front:"PaaS: حالات الاستخدام (3)",back:"<ul><li><span class='en'>Rapid development and deployment for web/mobile backends</span></li><li><span class='en'>Microservices frameworks with managed services</span></li><li><span class='en'>Startups and teams prioritizing speed to market</span></li></ul>"},
+{id:"f4-10",lec:"4",front:"ما هو SaaS؟",back:"<span class='en'>Software as a Service</span>: تطبيقات جاهزة للمستخدم يستضيفها المزوّد (<span class='en'>consumer-facing</span>).<br>إدارة تقنية شبه معدومة للعميل، ونموذج اشتراك (<span class='en'>subscription</span>).<br>أمثلة: <span class='en'>Gmail، Salesforce، Office 365</span>"},
+{id:"f4-11",lec:"4",front:"SaaS: القدرات النموذجية (3)",back:"<ul><li><span class='en'>Fully managed application and data storage</span></li><li><span class='en'>User management، roles، built-in features</span></li><li><span class='en'>Integration APIs and extensions (when provided)</span></li></ul>"},
+{id:"f4-12",lec:"4",front:"SaaS: المسؤولية وحالات الاستخدام",back:"المزوّد: الـ <span class='en'>stack</span> بالكامل (<span class='en'>entire stack</span>)<br>العميل: <span class='en'>usage، configuration، data management policies</span><br>الاستخدام: <span class='en'>email، CRM، collaboration، analytics dashboards</span>"},
+{id:"f4-13",lec:"4",front:"الطبقات التسع في جدول المسؤولية (من الأعلى)",back:"<span class='en'>Applications، Data، Runtime، Middleware، O/S، Virtualization، Servers، Storage، Networking</span>"},
+{id:"f4-14",lec:"4",front:"جدول المسؤولية: ماذا تدير أنت في كل نموذج؟",back:"<ul><li><span class='en'>On-site</span>: كل الطبقات التسع</li><li><span class='en'>IaaS</span>: من <span class='en'>Applications</span> إلى <span class='en'>O/S</span> (5 طبقات)، والمزوّد من <span class='en'>Virtualization</span> إلى <span class='en'>Networking</span></li><li><span class='en'>PaaS</span>: <span class='en'>Applications</span> و<span class='en'>Data</span> فقط</li><li><span class='en'>SaaS</span>: لا شيء، فالمزوّد يدير كل الطبقات</li></ul>"},
+{id:"f4-15",lec:"4",front:"Example Services Mapped",back:"<ul><li><span class='en'>IaaS</span>: EC2، Azure VMs، GCE</li><li><span class='en'>PaaS</span>: Heroku، Google App Engine، Azure App Service</li><li><span class='en'>SaaS</span>: Gmail، Salesforce، Dropbox</li></ul>"},
+{id:"f4-16",lec:"4",front:"هرم الأمثلة: ماذا يقدّم كل مستوى؟",back:"<ul><li><span class='en'>SaaS</span>: <span class='en'>Pre-built industry applications</span>: Business process، Collaboration، CRM/ERP/HR</li><li><span class='en'>PaaS</span>: <span class='en'>Composable services for rapid application development</span>: Middleware، Application runtime، Java runtime، Database، Development stack</li><li><span class='en'>IaaS</span>: <span class='en'>Compute، storage and networking resources on-demand</span>: Servers، Networking، Data center fabric، Storage</li></ul>"},
+{id:"f4-17",lec:"4",front:"متى تختار IaaS؟ (3)",back:"<ul><li><span class='en'>Need OS-level control or custom networking</span></li><li><span class='en'>Migrating legacy applications without major refactor</span></li><li><span class='en'>Running specialized workloads (HPC، custom middleware)</span></li></ul>"},
+{id:"f4-18",lec:"4",front:"متى تختار PaaS؟ (3)",back:"<ul><li><span class='en'>Want rapid development and simplified operations</span></li><li><span class='en'>Teams prefer to focus on code over infra maintenance</span></li><li><span class='en'>Microservices with managed backing services</span></li></ul>"},
+{id:"f4-19",lec:"4",front:"متى تستخدم SaaS؟ (3)",back:"<ul><li><span class='en'>Standard business functions where custom dev not required</span></li><li><span class='en'>Fast onboarding and minimal IT overhead</span></li><li><span class='en'>Collaboration، communication، office apps</span></li></ul>"},
+{id:"f4-20",lec:"4",front:"التكلفة و Vendor Lock-in لكل نموذج خدمة",back:"<ul><li><span class='en'>IaaS</span>: تكاليف موارد متوقّعة، وجهد ترحيل متوسط</li><li><span class='en'>PaaS</span>: تسليم أسرع، لكن الاعتماد على المنصة أعلى</li><li><span class='en'>SaaS</span>: اقتصاد اشتراكات، لكن قابلية النقل محدودة (<span class='en'>limited portability</span>)</li></ul>"},
+{id:"f4-21",lec:"4",front:"Decision Flow: ماذا نقيّم قبل الاختيار؟ (4)",back:"<span class='en'>Required control، development velocity، compliance constraints، team skills</span>"},
+{id:"f4-22",lec:"4",front:"Decision Flow: التوصية العملية",back:"<ul><li><span class='en'>SaaS</span> للوظائف القياسية</li><li><span class='en'>PaaS</span> للتطوير السريع</li><li><span class='en'>IaaS</span> للتحكم الكامل أو الترحيلات المعقّدة</li></ul>وقيّم دائمًا <span class='en'>integration/APIs</span> و<span class='en'>exit strategy</span>."},
+{id:"f4-23",lec:"4",front:"مثال ترحيل تطبيق ويب: الخيارات الثلاثة",back:"<ul><li>A: <span class='en'>Lift-and-shift to IaaS</span>: سريع وتعديل قليل في الكود</li><li>B: <span class='en'>Replatform to PaaS</span>: تعديل متوسط وعمليات أقل</li><li>C: <span class='en'>Adopt SaaS alternative</span>: استبدال إذا توافقت الميزات</li></ul>"},
+{id:"f4-24",lec:"4",front:"اعتبارات الأمان لكل نموذج خدمة",back:"<ul><li><span class='en'>IaaS</span>: <span class='en'>secure OS، patching، network controls</span></li><li><span class='en'>PaaS</span>: <span class='en'>secure application code، platform settings، identity integration</span></li><li><span class='en'>SaaS</span>: <span class='en'>data governance، user provisioning، vendor SLAs</span></li></ul>"},
+{id:"f4-25",lec:"4",front:"المراقبة والعمليات لكل نموذج خدمة",back:"<ul><li><span class='en'>IaaS</span>: <span class='en'>full-stack monitoring (OS، network، apps)</span></li><li><span class='en'>PaaS</span>: <span class='en'>platform metrics + app metrics</span>، وضجيج بنية تحتية أقل</li><li><span class='en'>SaaS</span>: التركيز على <span class='en'>usage analytics</span> و<span class='en'>integration health</span></li></ul>"},
+{id:"f4-26",lec:"4",front:"سيناريو: تطبيق رعاية صحية منظَّم (Regulated healthcare app)",back:"غالبًا <span class='en'>Private</span> أو <span class='en'>Hybrid</span> مع <span class='en'>strong IAM</span>."},
+{id:"f4-27",lec:"4",front:"سيناريو: موقع تسويقي فيه ذروات زيارات (spikes)",back:"<span class='en'>Public IaaS/PaaS + CDN</span>"},
+{id:"f4-28",lec:"4",front:"سيناريو: بريد إلكتروني لكل الشركة",back:"<span class='en'>SaaS</span>، مثل Gmail أو Office 365."}
+];
+
+(function () {
+  const S = window.ccStore;
+  const LEC_COLOR = { "1": "var(--l1)", "3": "var(--l3)", "4": "var(--l4)" };
+  const LEC_NAME = { "1": "المحاضرة \u20661+2\u2069", "3": "المحاضرة 3", "4": "المحاضرة 4" };
+  const state = { lec: S.get("fc:lec", "all"), hard: S.get("fc:hard", false), rev: S.get("fc:rev", false), order: CARDS.map((_, i) => i), pos: 0, flipped: false };
+  const $ = id => document.getElementById(id);
+  const box = c => S.get("fc:" + c.id, 1);
+
+  function deck() {
+    return state.order.map(i => CARDS[i]).filter(c => (state.lec === "all" || c.lec === state.lec) && (!state.hard || box(c) === 1));
+  }
+  function stats() {
+    const all = CARDS.filter(c => state.lec === "all" || c.lec === state.lec);
+    const n = [0, 0, 0, 0]; all.forEach(c => n[box(c)]++);
+    $("sTotal").textContent = all.length; $("sB1").textContent = n[1]; $("sB2").textContent = n[2]; $("sB3").textContent = n[3];
+  }
+  function render() {
+    const d = deck(); stats();
+    const stage = $("stage");
+    if (!d.length) {
+      stage.innerHTML = '<div class="empty sec">🎉 لا توجد بطاقات في هذه المجموعة. إذا كنت في وضع «الصعبة فقط» فقد حفظت كل شيء!</div>';
+      $("counter").textContent = ""; $("actions").style.visibility = "hidden"; return;
+    }
+    $("actions").style.visibility = "visible";
+    if (state.pos >= d.length) state.pos = 0;
+    if (state.pos < 0) state.pos = d.length - 1;
+    const c = d[state.pos], b = box(c);
+    const first = state.rev ? c.back : c.front, second = state.rev ? c.front : c.back;
+    const tag = `<span class="tag"><span class="box-badge x${b}">${b}</span>${LEC_NAME[c.lec]}</span>`;
+    stage.innerHTML = `
+      <div class="scene"><div class="flip${state.flipped ? " flipped" : ""}" id="flip" style="--cardc:${LEC_COLOR[c.lec]}" tabindex="0" role="button" aria-label="اقلب البطاقة">
+        <div class="face front">${tag}<span class="side">${state.rev ? "الإجابة" : "السؤال"}</span>
+          <div class="${state.rev ? "a" : "q"}">${first}</div><div class="hint">انقر أو اضغط Space لقلب البطاقة</div></div>
+        <div class="face back">${tag}<span class="side">${state.rev ? "السؤال" : "الإجابة"}</span>
+          <div class="${state.rev ? "q" : "a"}">${second}</div></div>
+      </div></div>`;
+    $("flip").addEventListener("click", flip);
+    $("counter").textContent = `${state.pos + 1} / ${d.length}`;
+    fitHeight();
+  }
+  function fitHeight() {
+    const f = $("flip"); if (!f) return;
+    const faces = f.querySelectorAll(".face");
+    let h = 360;
+    faces.forEach(x => { x.style.position = "relative"; h = Math.max(h, x.scrollHeight); x.style.position = ""; });
+    f.style.minHeight = Math.min(h + 4, 720) + "px";
+  }
+  function flip() { state.flipped = !state.flipped; $("flip")?.classList.toggle("flipped", state.flipped); }
+  function go(d) { state.pos += d; state.flipped = false; render(); }
+  function rate(ok) {
+    const d = deck(); const c = d[state.pos]; if (!c) return;
+    const b = box(c); S.set("fc:" + c.id, ok ? Math.min(3, b + 1) : 1);
+    state.flipped = false;
+    if (state.hard && ok) { render(); } else { go(1); }
+  }
+  function shuffle() {
+    for (let i = state.order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [state.order[i], state.order[j]] = [state.order[j], state.order[i]]; }
+    state.pos = 0; state.flipped = false; render();
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("#lecSeg button").forEach(btn => {
+      btn.setAttribute("aria-pressed", btn.dataset.lec === state.lec);
+      btn.addEventListener("click", () => {
+        state.lec = btn.dataset.lec; S.set("fc:lec", state.lec); state.pos = 0; state.flipped = false;
+        document.querySelectorAll("#lecSeg button").forEach(x => x.setAttribute("aria-pressed", x === btn));
+        render();
+      });
+    });
+    $("hardOnly").checked = state.hard; $("reverse").checked = state.rev;
+    $("hardOnly").addEventListener("change", e => { state.hard = e.target.checked; S.set("fc:hard", state.hard); state.pos = 0; state.flipped = false; render(); });
+    $("reverse").addEventListener("change", e => { state.rev = e.target.checked; S.set("fc:rev", state.rev); state.flipped = false; render(); });
+    $("shuffleBtn").addEventListener("click", shuffle);
+    $("resetBtn").addEventListener("click", () => { CARDS.forEach(c => S.set("fc:" + c.id, 1)); render(); });
+    $("prevBtn").addEventListener("click", () => go(-1));
+    $("nextBtn").addEventListener("click", () => go(1));
+    $("okBtn").addEventListener("click", () => rate(true));
+    $("badBtn").addEventListener("click", () => rate(false));
+    document.addEventListener("keydown", e => {
+      if (/input|textarea|select/i.test(e.target.tagName) && e.target.type !== "checkbox") return;
+      if (e.key === " ") { e.preventDefault(); flip(); }
+      else if (e.key === "ArrowLeft") go(1);      // RTL: اليسار = التالي
+      else if (e.key === "ArrowRight") go(-1);
+      else if (e.key === "1") rate(false);
+      else if (e.key === "2") rate(true);
+    });
+    window.addEventListener("resize", fitHeight);
+    render();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المحاضرة 4 — نماذج الخدمة IaaS / PaaS / SaaS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js"></script>
+<style>
+  .pyramid { display: flex; flex-direction: column; align-items: center; gap: .35rem; margin: 1.4rem 0; }
+  .pyramid .tier { border-radius: 10px; color: #fff; text-align: center; padding: .7rem 1rem; font-weight: 700; line-height: 1.6; }
+  .pyramid .tier .en { color: #fff; display: block; font-size: 1.15rem; }
+  .pyramid .tier small { display: block; font-weight: 400; font-size: .86rem; opacity: .95; }
+  .pyramid .t-saas { width: min(100%, 300px); background: #16a34a; }
+  .pyramid .t-paas { width: min(100%, 470px); background: #d97706; }
+  .pyramid .t-iaas { width: min(100%, 640px); background: #dc2626; }
+  .arrow-note { display: flex; justify-content: space-between; gap: 1rem; font-size: .88rem; color: var(--ink-3); max-width: 640px; margin: 0 auto; }
+  table.cmp td.you, table.cmp td.provider { white-space: nowrap; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .4rem; }
+</style>
+</head>
+<body data-page="l4" data-lec="4">
+<header data-nav></header>
+
+<div class="hero">
+  <div class="inner">
+    <div class="hero-num">4</div>
+    <div>
+      <h1 class="hero-title">نماذج الخدمة السحابية <span class="en">Lecture 4 — Service Models: IaaS, PaaS, SaaS</span></h1>
+      <p class="hero-sub">ماذا تستأجر بالضبط من مزوّد السحابة؟ بنية تحتية، أم منصة، أم برنامجًا جاهزًا؟ وكيف تتوزع المسؤولية بينك وبين المزوّد في كل حالة؟ المحاضرة كاملة (26 شريحة) مشروحة هنا.</p>
+      <div class="hero-meta">
+        <span class="pill l4">26 شريحة</span>
+        <span class="pill">3 نماذج خدمة</span>
+        <span class="pill">جدول المسؤولية: أهم شكل في المحاضرة</span>
+      </div>
+      <div class="hero-progress"><div class="track"><div class="fill"></div></div><span class="txt"></span></div>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+<aside class="toc"></aside>
+<main class="content">
+
+<!-- ===================== 1. Objectives ===================== -->
+<section class="sec" id="objectives" data-slides="1-2">
+  <h2 data-short="أهداف المحاضرة">أهداف المحاضرة <span class="en">Lecture Objectives</span></h2>
+  <p class="lead">المحاضرة الأولى عرّفت نماذج الخدمة الثلاثة في شريحة واحدة. هذه المحاضرة تفصّلها، وتجيب عن أربعة أسئلة تمثّل أهدافها الأربعة:</p>
+  <div class="cards cols-4">
+    <div class="card c-blue"><span class="card-num">1</span><div class="card-title">التعريف الدقيق</div><span class="card-en">Define IaaS, PaaS, SaaS precisely</span><div class="card-body">ما هو كل نموذج بالضبط؟</div></div>
+    <div class="card c-teal"><span class="card-num">2</span><div class="card-title">مقارنة المسؤولية والتحكم</div><span class="card-en">Compare responsibility and control models</span><div class="card-body">من يدير ماذا؟ وكم تتحكم أنت؟</div></div>
+    <div class="card c-violet"><span class="card-num">3</span><div class="card-title">ربط الخدمات الحقيقية بالنماذج</div><span class="card-en">Map real services to each model</span><div class="card-body">EC2 ← IaaS، وHeroku ← PaaS، وGmail ← SaaS…</div></div>
+    <div class="card c-amber"><span class="card-num">4</span><div class="card-title">إرشاد الاختيار حسب السيناريو</div><span class="card-en">Provide guidance for choosing model per scenario</span><div class="card-body">أي نموذج يناسب أي حالة، ولماذا؟</div></div>
+  </div>
+  <div class="callout exam"><strong class="callout-title">🎯 الأهداف هي أسئلة الامتحان</strong>
+    كل هدف يمكن أن يتحول إلى سؤال مقالي: «عرّف…»، و«قارن من حيث المسؤولية…»، و«اذكر أمثلة لكل نموذج…»، و«أي نموذج تختار لهذه الحالة؟ برّر».</div>
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>ما الأهداف الأربعة لهذه المحاضرة؟</summary><div class="answer">التعريف الدقيق للنماذج الثلاثة، ومقارنة المسؤولية والتحكم، وربط الخدمات الحقيقية بكل نموذج، وإرشاد اختيار النموذج حسب السيناريو.</div></details>
+  </div>
+</section>
+
+<!-- ===================== 2. Pyramid & analogy ===================== -->
+<section class="sec" id="pyramid" data-slides="3, 20">
+  <h2 data-short="الهرم والتشبيه">الهرم: ثلاث طبقات من الخدمة <span class="en">The Service Pyramid</span></h2>
+  <p class="lead">تُرسم النماذج الثلاثة على شكل <strong>هرم</strong>: <span class="c en">IaaS</span> في القاعدة، فوقها <span class="c en">PaaS</span>، وفي القمة <span class="c en">SaaS</span>. كل طبقة مبنية فوق التي تحتها.</p>
+
+  <div class="pyramid">
+    <div class="tier t-saas"><span class="en">SaaS</span>Software as a Service: برنامج كخدمة<small>Pre-built industry applications: تطبيقات جاهزة</small></div>
+    <div class="tier t-paas"><span class="en">PaaS</span>Platform as a Service: منصة كخدمة<small>Composable services for rapid application development: خدمات تُركَّب لتطوير التطبيقات بسرعة</small></div>
+    <div class="tier t-iaas"><span class="en">IaaS</span>Infrastructure as a Service: بنية تحتية كخدمة<small>Compute, storage and networking resources on-demand: حوسبة وتخزين وشبكات عند الطلب</small></div>
+  </div>
+  <div class="arrow-note"><span>⬆ كلما صعدت: يزيد ما يديره المزوّد، ويقل تحكمك</span><span>⬇ كلما نزلت: يزيد تحكمك ومسؤوليتك</span></div>
+
+  <h3>ماذا يوجد في كل طبقة؟ <span class="en">Examples for SaaS, PaaS and IaaS</span></h3>
+  <div class="cards cols-3">
+    <div class="card c-green"><div class="card-title">SaaS: تطبيقات جاهزة</div><span class="card-en">Pre-built industry applications</span>
+      <div class="card-body"><ul>
+        <li><span class="en plain">Business process</span>: تطبيقات إدارة عمليات العمل (فواتير، موافقات…)</li>
+        <li><span class="en plain">Collaboration</span>: أدوات التعاون (Teams، Google Docs…)</li>
+        <li><span class="en plain">CRM / ERP / HR</span>: إدارة العملاء، وتخطيط موارد المؤسسة، والموارد البشرية</li>
+      </ul></div></div>
+    <div class="card c-amber"><div class="card-title">PaaS: خدمات تُركَّب للتطوير</div><span class="card-en">Composable services for rapid app development</span>
+      <div class="card-body"><ul>
+        <li><span class="en plain">Middleware</span>: البرمجيات الوسيطة</li>
+        <li><span class="en plain">Application runtime</span>: بيئة تشغيل التطبيق</li>
+        <li><span class="en plain">Java runtime</span>: بيئة تشغيل جافا كمثال</li>
+        <li><span class="en plain">Database</span>: قاعدة بيانات مُدارة</li>
+        <li><span class="en plain">Development stack</span>: حزمة أدوات التطوير</li>
+      </ul></div></div>
+    <div class="card c-red"><div class="card-title">IaaS: موارد خام عند الطلب</div><span class="card-en">Compute, storage &amp; networking on-demand</span>
+      <div class="card-body"><ul>
+        <li><span class="en plain">Servers</span>: خوادم (افتراضية)</li>
+        <li><span class="en plain">Networking</span>: شبكات</li>
+        <li><span class="en plain">Data center fabric</span>: النسيج الداخلي لمركز البيانات الذي يربط الخوادم ببعضها</li>
+        <li><span class="en plain">Storage</span>: تخزين</li>
+      </ul></div></div>
+  </div>
+
+  <div class="callout analogy"><strong class="callout-title">🚗 التشبيه الذي سنستخدمه طوال الصفحة: التنقّل بالسيارة</strong>
+    <div class="table-wrap" style="margin:.6rem 0 0">
+      <table class="cmp" style="min-width:560px">
+        <thead><tr><th>النموذج</th><th>التشبيه</th><th>ماذا تفعل أنت؟</th></tr></thead>
+        <tbody>
+          <tr><th>On-site (محلي)</th><td>🚗 <strong>تملك سيارتك</strong></td><td>تشتريها وتصونها وتؤمّنها وتملؤها وقودًا وتقودها. كل شيء عليك.</td></tr>
+          <tr><th>IaaS</th><td>🔑 <strong>تستأجر سيارة</strong></td><td>الشركة تملك السيارة وتصونها، لكنك أنت من يقود ويختار الطريق ويملأ الوقود.</td></tr>
+          <tr><th>PaaS</th><td>🚕 <strong>تركب تاكسي</strong></td><td>السيارة والسائق جاهزان، وأنت تحدد الوجهة فقط (الوجهة هنا هي كودك).</td></tr>
+          <tr><th>SaaS</th><td>🚌 <strong>تركب الحافلة</strong></td><td>المسار والجدول والسائق كلها جاهزة، وأنت تركب وتستخدم فقط.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>رتّب النماذج الثلاثة في الهرم من القاعدة إلى القمة، وماذا يحدث للتحكم كلما صعدنا؟</summary><div class="answer">IaaS في القاعدة، ثم PaaS، ثم SaaS في القمة. كلما صعدنا قلّ تحكم العميل وزاد ما يديره المزوّد.</div></details>
+    <details class="recall"><summary>اذكر عنصرين من كل طبقة حسب شكل «Examples for SaaS, PaaS and IaaS».</summary><div class="answer">SaaS: Business process، Collaboration، CRM/ERP/HR. PaaS: Middleware، Application runtime، Java runtime، Database، Development stack. IaaS: Servers، Networking، Data center fabric، Storage.</div></details>
+  </div>
+</section>
+
+<!-- ===================== 3. IaaS ===================== -->
+<section class="sec" id="iaas" data-slides="4-7">
+  <h2 data-short="IaaS">البنية التحتية كخدمة <span class="en">IaaS — Infrastructure as a Service</span></h2>
+
+  <div class="def">
+    <span class="def-term">IaaS</span><span class="def-ar">البنية التحتية كخدمة</span>
+    <div class="def-body">
+      <p>يعطيك المزوّد <span class="c">موارد خام</span> (<span class="en">raw resources</span>) <span class="c">افتراضية</span>: <span class="c">قدرة حوسبة</span>، و<span class="c">تخزين</span>، و<span class="c">شبكة</span>. وأنت تدير كل ما فوقها: <span class="c">نظام التشغيل</span> و<span class="c">البرمجيات الوسيطة</span> و<span class="c">التطبيقات</span>.</p>
+      <span class="quote">Infrastructure as a Service: virtualized compute, storage, network. Provision raw resources; customer manages OS, middleware, apps. Examples: EC2, Azure VMs, Google Compute Engine.</span>
+    </div>
+  </div>
+  <p>بعبارة أبسط: تحصل على «كمبيوتر فارغ» في مركز بيانات المزوّد، تختار مواصفاته وتثبّت عليه ما تريد. في تشبيه السيارة: <strong>استأجرت سيارة</strong>، وأنت السائق.</p>
+
+  <div class="callout key"><strong class="callout-title">📌 مصطلح: ما هو الـ Middleware؟</strong>
+    <span class="en">Middleware</span> (البرمجيات الوسيطة) طبقة برمجية تقع <strong>بين نظام التشغيل والتطبيق</strong>، وتقدّم خدمات مشتركة يحتاجها التطبيق، مثل خادم الويب (<span class="en plain">Apache/Nginx</span>) وخادم التطبيقات (<span class="en plain">Tomcat</span>) ووسطاء الرسائل. في IaaS أنت من يثبّتها ويحدّثها.</div>
+
+  <h3>القدرات النموذجية <span class="en">IaaS: Typical Capabilities</span></h3>
+  <div class="cards cols-2">
+    <div class="card c-red"><span class="card-icon">🖥️</span><div class="card-title">آلات افتراضية وقوالب</div><span class="card-en">Virtual machines and templates</span><div class="card-body">تنشئ <span class="c">VM</span> بالمواصفات التي تريدها (CPU وRAM). الـ <span class="en">template</span> نموذج جاهز لإعداد VM تنشئ منه آلات متطابقة بسرعة بدل إعداد كل واحدة يدويًا.</div></div>
+    <div class="card c-blue"><span class="card-icon">💾</span><div class="card-title">تخزين Block وObject</div><span class="card-en">Block and object storage options</span><div class="card-body"><span class="c">Block</span>: قرص يُركَّب على الـ VM مثل الهارد ديسك (مثل EBS). <span class="c">Object</span>: تخزين ملفات وكائنات بحجم كبير، مثل النسخ الاحتياطية والصور والسجلات (مثل S3). راجع المحاضرة <bdi dir="ltr">1+2</bdi>.</div></div>
+    <div class="card c-teal"><span class="card-icon">🌐</span><div class="card-title">شبكات افتراضية</div><span class="card-en">Virtual networking, subnets, security groups</span><div class="card-body">تبني شبكتك الخاصة (<span class="en plain">VPC</span>) وتقسمها إلى <span class="c">subnets</span> عامة وخاصة، وتتحكم في المرور بـ <span class="c">security groups</span>، وهي جدار حماية افتراضي على مستوى الـ VM.</div></div>
+    <div class="card c-violet"><span class="card-icon">📸</span><div class="card-title">لقطات وصور وتوسّع تلقائي</div><span class="card-en">Snapshots, images, auto scaling groups</span><div class="card-body"><ul>
+      <li><span class="c">Snapshot</span>: نسخة من حالة القرص في لحظة معيّنة، تستخدمها للنسخ الاحتياطي والاسترجاع.</li>
+      <li><span class="c">Image</span>: صورة كاملة لنظام جاهز (OS وبرامج) تُنشأ منها VMs جديدة.</li>
+      <li><span class="c">Auto scaling group</span>: مجموعة VMs يزيد عددها تلقائيًا عند ارتفاع الحِمل وينقص عند انخفاضه، وهذا تطبيق مباشر لخاصية <span class="en">rapid elasticity</span>.</li>
+    </ul></div></div>
+  </div>
+
+  <h3>من المسؤول؟ <span class="en">IaaS: Who is Responsible?</span></h3>
+  <div class="vs">
+    <div class="vs-col"><h4>☁ المزوّد <span class="en">Provider</span></h4><ul>
+      <li><span class="c">العتاد المادي</span> <span class="en">physical hardware</span></li>
+      <li><span class="c">الـ Hypervisor</span>: البرنامج الذي يشغّل الـ VMs</li>
+      <li><span class="c">خدمات المنصة الأساسية</span> <span class="en">basic platform services</span></li>
+    </ul></div>
+    <div class="vs-mid">VS</div>
+    <div class="vs-col"><h4>👤 العميل <span class="en">Customer</span></h4><ul>
+      <li><span class="c">صيانة نظام التشغيل</span> <span class="en">OS maintenance</span></li>
+      <li><span class="c">البرمجيات الوسيطة</span> <span class="en">middleware</span></li>
+      <li><span class="c">نشر التطبيقات</span> <span class="en">app deployment</span></li>
+      <li><span class="c">ترقيع الثغرات الأمنية</span> <span class="en">security patching</span></li>
+    </ul></div>
+  </div>
+  <div class="callout warn"><strong class="callout-title">⚠️ فخ شائع</strong>
+    في IaaS، <strong>تحديثات نظام التشغيل الأمنية (<span class="en">patching</span>) مسؤوليتك أنت</strong> وليست مسؤولية المزوّد. إذا اختُرقت الـ VM بسبب ثغرة في نظام تشغيل غير محدَّث، فالخطأ خطأ العميل.</div>
+
+  <h3>حالات الاستخدام <span class="en">IaaS: Use Cases</span></h3>
+  <div class="cards cols-3">
+    <div class="card c-red"><div class="card-title">ترحيل «ارفع وانقل»</div><span class="card-en">Lift-and-shift migrations (legacy apps)</span><div class="card-body">تنقل تطبيقًا قديمًا (<span class="en plain">legacy</span>) كما هو من خوادمك إلى VMs في السحابة دون تعديل الكود. هذه استراتيجية <span class="c">Rehost</span> من المحاضرة 3.</div></div>
+    <div class="card c-amber"><div class="card-title">متطلبات خاصة لنظام التشغيل</div><span class="card-en">Custom OS or middleware requirements</span><div class="card-body">إذا احتاج تطبيقك إصدار نظام تشغيل معيّن أو برمجيات وسيطة خاصة لا تدعمها منصات PaaS، فـ IaaS يعطيك هذه الحرية.</div></div>
+    <div class="card c-blue"><div class="card-title">احتياج حوسبة مؤقت</div><span class="card-en">Short-term compute needs (batch jobs, HPC)</span><div class="card-body"><span class="c">Batch jobs</span>: مهام دفعية تُشغَّل مرة واحدة على كمية بيانات كبيرة ثم تنتهي. <span class="c">HPC</span> (<span class="en plain">High-Performance Computing</span>): حوسبة عالية الأداء مثل المحاكاة العلمية. تستأجر مئات الخوادم لساعات ثم تطفئها، وتدفع على قدر الاستخدام.</div></div>
+  </div>
+
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>عرّف IaaS واذكر ثلاثة أمثلة.</summary><div class="answer">بنية تحتية افتراضية (حوسبة وتخزين وشبكة) يقدّمها المزوّد كموارد خام، ويدير العميل نظام التشغيل والبرمجيات الوسيطة والتطبيقات. أمثلة: Amazon EC2، وAzure VMs، وGoogle Compute Engine.</div></details>
+    <details class="recall"><summary>ما مسؤوليات المزوّد وما مسؤوليات العميل في IaaS؟</summary><div class="answer">المزوّد: العتاد المادي، والـ hypervisor، والخدمات الأساسية. العميل: صيانة نظام التشغيل، والبرمجيات الوسيطة، ونشر التطبيقات، وترقيع الثغرات الأمنية.</div></details>
+    <details class="recall"><summary>ما الفرق بين Snapshot وImage وAuto Scaling Group؟</summary><div class="answer">Snapshot نسخة من القرص في لحظة معيّنة للنسخ الاحتياطي. Image قالب نظام كامل تُنشأ منه VMs جديدة. Auto Scaling Group يزيد عدد الـ VMs أو ينقصه تلقائيًا حسب الحِمل.</div></details>
+  </div>
+</section>
+
+<!-- ===================== 4. PaaS ===================== -->
+<section class="sec" id="paas" data-slides="8-11">
+  <h2 data-short="PaaS">المنصة كخدمة <span class="en">PaaS — Platform as a Service</span></h2>
+
+  <div class="def">
+    <span class="def-term">PaaS</span><span class="def-ar">المنصة كخدمة</span>
+    <div class="def-body">
+      <p>يعطيك المزوّد <span class="c">بيئة تشغيل مُدارة</span> (<span class="en">managed runtime</span>) وحزمة منصة كاملة. <span class="c">المزوّد</span> يدير نظام التشغيل وبيئة التشغيل والبرمجيات الوسيطة، و<span class="c">أنت</span> تنشر تطبيقك (الكود) فقط.</p>
+      <span class="quote">Platform as a Service: managed runtime and platform stack. Provider manages OS, runtime, and middleware; user deploys apps. Examples: Heroku, Google App Engine, Azure App Service.</span>
+    </div>
+  </div>
+  <p>في تشبيه السيارة: <strong>ركبت تاكسي</strong>. تحدد الوجهة (تكتب الكود) ولا تهتم بالقيادة ولا بالصيانة.</p>
+  <div class="callout key"><strong class="callout-title">📌 مصطلح: ما هو الـ Runtime؟</strong>
+    <span class="en">Runtime</span> (بيئة التشغيل) هو البرنامج الذي يحتاجه الكود ليعمل، مثل <span class="en plain">Node.js</span> لكود JavaScript، و<span class="en plain">JVM</span> لجافا، ومفسّر <span class="en plain">Python</span>، و<span class="en plain">.NET</span>. في PaaS يثبّته المزوّد ويحدّثه.</div>
+
+  <h3>القدرات النموذجية <span class="en">PaaS: Typical Capabilities</span></h3>
+  <div class="cards cols-2">
+    <div class="card c-amber"><span class="card-icon">⚙️</span><div class="card-title">بيئات تشغيل مُدارة</div><span class="card-en">Managed runtimes (Node, Java, Python, .NET)</span><div class="card-body">تختار اللغة وترفع الكود، والمنصة تشغّله.</div></div>
+    <div class="card c-blue"><span class="card-icon">🔁</span><div class="card-title">خطوط CI/CD مدمجة</div><span class="card-en">Integrated CI/CD pipelines and deployment tooling</span><div class="card-body"><span class="c">CI/CD</span> (<span class="en plain">Continuous Integration / Continuous Delivery</span>): كل تعديل على الكود يُبنى ويُختبر ويُنشر تلقائيًا. مثال: <code>git push</code> يحدّث التطبيق مباشرة على Heroku.</div></div>
+    <div class="card c-teal"><span class="card-icon">🗄️</span><div class="card-title">قواعد بيانات وتخزين مؤقت ورسائل مُدارة</div><span class="card-en">Managed databases, caching, and message services</span><div class="card-body"><ul>
+      <li><span class="c">Managed DB</span>: قاعدة بيانات يتولى المزوّد تثبيتها ونسخها احتياطيًا وتحديثها.</li>
+      <li><span class="c">Caching</span>: تخزين مؤقت في الذاكرة (مثل Redis) لتسريع الاستجابة.</li>
+      <li><span class="c">Message services</span>: طوابير رسائل تتواصل بها أجزاء النظام بشكل غير متزامن.</li>
+    </ul></div></div>
+    <div class="card c-violet"><span class="card-icon">📈</span><div class="card-title">توسّع تلقائي حسب مقاييس التطبيق</div><span class="card-en">Auto-scaling based on app metrics</span><div class="card-body">المنصة تزيد النسخ أو تنقصها حسب مقاييس التطبيق نفسه، مثل عدد الطلبات وزمن الاستجابة، لا مقاييس الـ VM فقط.</div></div>
+  </div>
+
+  <h3>نموذج المسؤولية <span class="en">PaaS: Responsibility Model</span></h3>
+  <div class="vs">
+    <div class="vs-col"><h4>☁ المزوّد <span class="en">Provider</span></h4><ul>
+      <li><span class="c">نظام التشغيل</span> <span class="en">OS</span></li>
+      <li><span class="c">بيئة التشغيل</span> <span class="en">runtime</span></li>
+      <li><span class="c">البرمجيات الوسيطة</span> <span class="en">middleware</span></li>
+      <li><span class="c">خدمات المنصة</span> <span class="en">platform services</span></li>
+    </ul></div>
+    <div class="vs-mid">VS</div>
+    <div class="vs-col"><h4>👤 العميل <span class="en">Customer</span></h4><ul>
+      <li><span class="c">كود التطبيق</span> <span class="en">application code</span></li>
+      <li><span class="c">الإعدادات</span> <span class="en">configuration</span></li>
+      <li><span class="c">البيانات داخل التطبيق</span> <span class="en">data within app</span></li>
+    </ul></div>
+  </div>
+
+  <h3>حالات الاستخدام <span class="en">PaaS: Use Cases</span></h3>
+  <div class="cards cols-3">
+    <div class="card c-amber"><div class="card-title">تطوير ونشر سريع</div><span class="card-en">Rapid development and deployment for web/mobile backends</span><div class="card-body">الواجهة الخلفية (<span class="en plain">backend</span>) لموقع أو تطبيق جوال تُبنى وتُطلق بسرعة دون إعداد خوادم.</div></div>
+    <div class="card c-teal"><div class="card-title">الخدمات المصغّرة</div><span class="card-en">Microservices frameworks with managed services</span><div class="card-body"><span class="c">Microservices</span>: تقسيم التطبيق إلى خدمات صغيرة مستقلة، كل واحدة تُنشر وحدها. PaaS يوفّر لكل خدمة قاعدة بياناتها وطوابير رسائلها بشكل مُدار.</div></div>
+    <div class="card c-blue"><div class="card-title">الشركات الناشئة</div><span class="card-en">Startups and teams prioritizing speed to market</span><div class="card-body">من يهمه <span class="c">الوصول إلى السوق بسرعة</span> (<span class="en">speed to market</span>) أكثر من التحكم الكامل في البنية.</div></div>
+  </div>
+
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>عرّف PaaS واذكر ثلاثة أمثلة.</summary><div class="answer">بيئة تشغيل وحزمة منصة مُدارة؛ يدير المزوّد نظام التشغيل وبيئة التشغيل والبرمجيات الوسيطة، والعميل ينشر تطبيقه. أمثلة: Heroku، وGoogle App Engine، وAzure App Service.</div></details>
+    <details class="recall"><summary>ما الذي يبقى مسؤولية العميل في PaaS؟</summary><div class="answer">كود التطبيق، والإعدادات، والبيانات داخل التطبيق.</div></details>
+    <details class="recall"><summary>اذكر أربع قدرات نموذجية لـ PaaS.</summary><div class="answer">بيئات تشغيل مُدارة (Node وJava وPython و.NET)، وخطوط CI/CD مدمجة، وقواعد بيانات وتخزين مؤقت وخدمات رسائل مُدارة، وتوسّع تلقائي حسب مقاييس التطبيق.</div></details>
+  </div>
+</section>
+
+<!-- ===================== 5. SaaS ===================== -->
+<section class="sec" id="saas" data-slides="12-14">
+  <h2 data-short="SaaS">البرنامج كخدمة <span class="en">SaaS — Software as a Service</span></h2>
+
+  <div class="def">
+    <span class="def-term">SaaS</span><span class="def-ar">البرنامج كخدمة</span>
+    <div class="def-body">
+      <p><span class="c">تطبيقات جاهزة</span> للمستخدم النهائي <span class="c">يستضيفها المزوّد</span>. إدارتها التقنية من جهة العميل في حدّها الأدنى، وتُدفع عادةً <span class="c">باشتراك</span> (<span class="en">subscription model</span>).</p>
+      <span class="quote">Software as a Service: consumer-facing applications hosted by provider. Minimal technical management for customer; subscription model. Examples: Gmail, Salesforce, Office 365.</span>
+    </div>
+  </div>
+  <p>في تشبيه السيارة: <strong>ركبت الحافلة</strong>. كل شيء جاهز وأنت تستخدم فقط. تفتح المتصفح، تسجّل الدخول، وتعمل.</p>
+  <div class="callout key"><strong class="callout-title">📌 نموذج الاشتراك</strong>
+    بدل شراء رخصة البرنامج مرة واحدة وتثبيته على أجهزتك، تدفع <strong>مبلغًا شهريًا أو سنويًا لكل مستخدم</strong>. هذا يحوّل التكلفة إلى <span class="en">OPEX</span> (مصروف تشغيلي) بدل <span class="en">CAPEX</span> (مصروف رأسمالي).</div>
+
+  <h3>القدرات النموذجية <span class="en">SaaS: Typical Capabilities</span></h3>
+  <div class="cards cols-3">
+    <div class="card c-green"><span class="card-icon">📦</span><div class="card-title">تطبيق وتخزين بيانات مُداران بالكامل</div><span class="card-en">Fully managed application and data storage</span><div class="card-body">المزوّد يدير التطبيق وأين وكيف تُخزَّن البيانات.</div></div>
+    <div class="card c-blue"><span class="card-icon">👥</span><div class="card-title">إدارة المستخدمين والأدوار</div><span class="card-en">User management, roles, and built-in features</span><div class="card-body">تضيف موظفين وتعطيهم أدوارًا (مدير، مستخدم…)، والميزات مدمجة جاهزة.</div></div>
+    <div class="card c-violet"><span class="card-icon">🔌</span><div class="card-title">واجهات تكامل وإضافات</div><span class="card-en">Integration APIs and extensions (when provided)</span><div class="card-body"><span class="c">API</span>: واجهة برمجية تربط التطبيق بأنظمتك الأخرى، مثل ربط Salesforce بنظام المحاسبة. <strong>«عندما يوفّرها المزوّد»</strong>، أي أنها ليست مضمونة دائمًا.</div></div>
+  </div>
+
+  <h3>المسؤولية وحالات الاستخدام <span class="en">SaaS: Responsibility &amp; Use Cases</span></h3>
+  <div class="vs">
+    <div class="vs-col"><h4>☁ المزوّد <span class="en">Provider</span></h4><p style="margin:0">يدير <span class="c">الحزمة كاملة</span> (<span class="en">entire stack</span>): من الشبكة والعتاد حتى التطبيق نفسه.</p></div>
+    <div class="vs-mid">VS</div>
+    <div class="vs-col"><h4>👤 العميل <span class="en">Customer</span></h4><ul>
+      <li><span class="c">الاستخدام</span> <span class="en">usage</span></li>
+      <li><span class="c">الإعدادات</span> <span class="en">configuration</span></li>
+      <li><span class="c">سياسات إدارة البيانات</span> <span class="en">data management policies</span></li>
+    </ul></div>
+  </div>
+  <div class="callout warn"><strong class="callout-title">⚠️ انتبه: حتى في SaaS لست معفى من المسؤولية</strong>
+    في جدول المقارنة تظهر خانة <span class="en">Data</span> كلها تحت إدارة المزوّد في SaaS، أي أنه يخزّنها ويشغّلها. لكن الشريحة 14 تؤكد أن <strong>سياسات إدارة البيانات</strong> مسؤوليتك: من يرى ماذا، ومدة الاحتفاظ، والصلاحيات. إذا شارك موظف ملفًا سريًا للعموم على Dropbox، فهذا خطأ العميل لا المزوّد.</div>
+  <p><strong>حالات الاستخدام:</strong></p>
+  <div class="cards cols-4">
+    <div class="card c-green"><div class="card-title">📧 البريد</div><span class="card-en">Email</span><div class="card-body">Gmail، Outlook</div></div>
+    <div class="card c-blue"><div class="card-title">🤝 إدارة العملاء</div><span class="card-en">CRM</span><div class="card-body"><span class="en plain">Customer Relationship Management</span>، مثل Salesforce</div></div>
+    <div class="card c-violet"><div class="card-title">👥 التعاون</div><span class="card-en">Collaboration</span><div class="card-body">Office 365، Teams، Google Docs</div></div>
+    <div class="card c-amber"><div class="card-title">📊 لوحات التحليلات</div><span class="card-en">Analytics dashboards</span><div class="card-body">لوحات تقارير جاهزة</div></div>
+  </div>
+
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>عرّف SaaS واذكر ثلاثة أمثلة.</summary><div class="answer">تطبيقات جاهزة للمستخدم يستضيفها المزوّد، بإدارة تقنية دنيا من العميل ونموذج اشتراك. أمثلة: Gmail، وSalesforce، وOffice 365 (وDropbox).</div></details>
+    <details class="recall"><summary>ما مسؤوليات العميل في SaaS؟</summary><div class="answer">الاستخدام، والإعدادات، وسياسات إدارة البيانات. المزوّد يدير الحزمة كاملة.</div></details>
+    <details class="recall"><summary>اذكر أربع حالات استخدام لـ SaaS.</summary><div class="answer">البريد الإلكتروني، وإدارة علاقات العملاء (CRM)، والتعاون، ولوحات التحليلات.</div></details>
+  </div>
+</section>
+
+<!-- ===================== 6. Responsibility matrix ===================== -->
+<section class="sec" id="matrix" data-slides="15">
+  <h2 data-short="جدول المسؤولية ⭐">جدول المسؤولية: من يدير ماذا؟ <span class="en">Comparing IaaS / PaaS / SaaS</span></h2>
+  <p class="lead">هذا <strong>أهم شكل في المحاضرة</strong>. تسع طبقات تقنية، وأربعة نماذج، ولكل خانة سؤال واحد: هل تديرها أنت أم المزوّد؟</p>
+
+  <div class="table-wrap">
+    <table class="cmp" style="min-width:560px">
+      <thead><tr><th>الطبقة</th><th>On-site</th><th>IaaS</th><th>PaaS</th><th>SaaS</th></tr></thead>
+      <tbody>
+        <tr><th><span class="en plain">Applications</span> التطبيقات</th><td class="you">أنت</td><td class="you">أنت</td><td class="you">أنت</td><td class="provider">المزوّد</td></tr>
+        <tr><th><span class="en plain">Data</span> البيانات</th><td class="you">أنت</td><td class="you">أنت</td><td class="you">أنت</td><td class="provider">المزوّد</td></tr>
+        <tr><th><span class="en plain">Runtime</span> بيئة التشغيل</th><td class="you">أنت</td><td class="you">أنت</td><td class="provider">المزوّد</td><td class="provider">المزوّد</td></tr>
+        <tr><th><span class="en plain">Middleware</span> البرمجيات الوسيطة</th><td class="you">أنت</td><td class="you">أنت</td><td class="provider">المزوّد</td><td class="provider">المزوّد</td></tr>
+        <tr><th><span class="en plain">O/S</span> نظام التشغيل</th><td class="you">أنت</td><td class="you">أنت</td><td class="provider">المزوّد</td><td class="provider">المزوّد</td></tr>
+        <tr><th><span class="en plain">Virtualization</span> المحاكاة الافتراضية</th><td class="you">أنت</td><td class="provider">المزوّد</td><td class="provider">المزوّد</td><td class="provider">المزوّد</td></tr>
+        <tr><th><span class="en plain">Servers</span> الخوادم</th><td class="you">أنت</td><td class="provider">المزوّد</td><td class="provider">المزوّد</td><td class="provider">المزوّد</td></tr>
+        <tr><th><span class="en plain">Storage</span> التخزين</th><td class="you">أنت</td><td class="provider">المزوّد</td><td class="provider">المزوّد</td><td class="provider">المزوّد</td></tr>
+        <tr><th><span class="en plain">Networking</span> الشبكات</th><td class="you">أنت</td><td class="provider">المزوّد</td><td class="provider">المزوّد</td><td class="provider">المزوّد</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="legend"><span class="you">You manage: تديره أنت</span><span class="provider">Service provider manages: يديره المزوّد</span></div>
+
+  <h3>نفس الجدول كأعمدة طبقات</h3>
+  <div class="stack-row">
+    <div class="stack"><div class="stack-title">On-site<span class="en">كل شيء عليك</span></div>
+      <div class="layer you">Applications</div><div class="layer you">Data</div><div class="layer you">Runtime</div><div class="layer you">Middleware</div><div class="layer you">O/S</div><div class="layer you">Virtualization</div><div class="layer you">Servers</div><div class="layer you">Storage</div><div class="layer you">Networking</div></div>
+    <div class="stack"><div class="stack-title">IaaS<span class="en">5 عليك · 4 على المزوّد</span></div>
+      <div class="layer you">Applications</div><div class="layer you">Data</div><div class="layer you">Runtime</div><div class="layer you">Middleware</div><div class="layer you">O/S</div><div class="layer provider">Virtualization</div><div class="layer provider">Servers</div><div class="layer provider">Storage</div><div class="layer provider">Networking</div></div>
+    <div class="stack"><div class="stack-title">PaaS<span class="en">2 عليك · 7 على المزوّد</span></div>
+      <div class="layer you">Applications</div><div class="layer you">Data</div><div class="layer provider">Runtime</div><div class="layer provider">Middleware</div><div class="layer provider">O/S</div><div class="layer provider">Virtualization</div><div class="layer provider">Servers</div><div class="layer provider">Storage</div><div class="layer provider">Networking</div></div>
+    <div class="stack"><div class="stack-title">SaaS<span class="en">0 عليك · 9 على المزوّد</span></div>
+      <div class="layer provider">Applications</div><div class="layer provider">Data</div><div class="layer provider">Runtime</div><div class="layer provider">Middleware</div><div class="layer provider">O/S</div><div class="layer provider">Virtualization</div><div class="layer provider">Servers</div><div class="layer provider">Storage</div><div class="layer provider">Networking</div></div>
+  </div>
+
+  <div class="mnemo"><strong class="callout-title">🧩 تقنية الحفظ: الأرقام <span class="big">9 · 5 · 2 · 0</span></strong>
+    <p>عدد الطبقات التي <strong>تديرها أنت</strong> من أصل 9: On-site = <strong>9</strong>، IaaS = <strong>5</strong>، PaaS = <strong>2</strong>، SaaS = <strong>0</strong>.</p>
+    <p style="margin:0">ونقاط الانقسام في جملة واحدة: <strong>«IaaS: أنت من الـ OS فما فوق. PaaS: أنت الكود والبيانات فقط. SaaS: أنت تستخدم فقط.»</strong><br>
+    ولترتيب الطبقات التسع من الأعلى إلى الأسفل: <span class="en">A·D·R·M·O·V·S·S·N</span>، أي <span class="en plain">Apps, Data, Runtime, Middleware, OS, Virtualization, Servers, Storage, Networking</span>.</p>
+  </div>
+
+  <div class="callout key"><strong class="callout-title">📌 القاعدة العامة (من المحاضرة <bdi dir="ltr">1+2</bdi>)</strong>
+    <span class="en">Responsibility shifts from customer to provider as you move up</span>: كلما صعدت في الهرم من IaaS إلى SaaS، انتقلت المسؤولية من العميل إلى المزوّد، وقلّ التحكم، وزادت السهولة.</div>
+  <div class="callout exam"><strong class="callout-title">🎯 سؤال متوقَّع جدًا</strong>
+    «قارن بين IaaS وPaaS وSaaS من حيث توزيع المسؤولية بين العميل والمزوّد». أفضل إجابة: <strong>ارسم هذا الجدول</strong> أو الأعمدة الأربعة، ثم اكتب جملة القاعدة العامة، ثم مثالًا لكل نموذج.</div>
+
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>اذكر الطبقات التسع بالترتيب من الأعلى.</summary><div class="answer">Applications، Data، Runtime، Middleware، O/S، Virtualization، Servers، Storage، Networking.</div></details>
+    <details class="recall"><summary>في PaaS، أي الطبقات يديرها العميل؟ وفي IaaS؟</summary><div class="answer">PaaS: Applications وData فقط. IaaS: Applications وData وRuntime وMiddleware وO/S.</div></details>
+    <details class="recall"><summary>أول طبقة تنتقل إلى المزوّد عند الانتقال من On-site إلى IaaS؟ ومن IaaS إلى PaaS؟</summary><div class="answer">من On-site إلى IaaS: Virtualization وما تحتها (Servers وStorage وNetworking). من IaaS إلى PaaS: O/S وMiddleware وRuntime.</div></details>
+  </div>
+</section>
+
+<!-- ===================== 7. Example services ===================== -->
+<section class="sec" id="examples" data-slides="16">
+  <h2 data-short="أمثلة الخدمات">ربط الخدمات الحقيقية بالنماذج <span class="en">Example Services Mapped</span></h2>
+  <div class="cards cols-3">
+    <div class="card c-red"><div class="card-title">IaaS</div>
+      <div class="card-body"><ul>
+        <li><span class="c en plain">Amazon EC2</span> (<span class="en plain">Elastic Compute Cloud</span>): آلات افتراضية من AWS.</li>
+        <li><span class="c en plain">Azure VMs</span>: آلات افتراضية من Microsoft Azure.</li>
+        <li><span class="c en plain">GCE</span> (<span class="en plain">Google Compute Engine</span>): آلات افتراضية من Google Cloud.</li>
+      </ul></div></div>
+    <div class="card c-amber"><div class="card-title">PaaS</div>
+      <div class="card-body"><ul>
+        <li><span class="c en plain">Heroku</span>: منصة ترفع إليها الكود فتشغّله فورًا.</li>
+        <li><span class="c en plain">Google App Engine</span>: منصة Google لتشغيل تطبيقات الويب دون إدارة خوادم.</li>
+        <li><span class="c en plain">Azure App Service</span>: منصة Microsoft لاستضافة تطبيقات الويب والـ APIs.</li>
+      </ul></div></div>
+    <div class="card c-green"><div class="card-title">SaaS</div>
+      <div class="card-body"><ul>
+        <li><span class="c en plain">Gmail</span>: بريد إلكتروني جاهز.</li>
+        <li><span class="c en plain">Salesforce</span>: نظام CRM لإدارة العملاء والمبيعات.</li>
+        <li><span class="c en plain">Dropbox</span>: تخزين ملفات ومشاركتها.</li>
+        <li><span class="c en plain">Office 365</span>: Word وExcel وOutlook وTeams عبر الإنترنت.</li>
+      </ul></div></div>
+  </div>
+  <div class="callout tip"><strong class="callout-title">💡 كيف تميّز النموذج من اسم الخدمة؟</strong>
+    اسأل نفسك: <strong>ماذا أحصل عليه عند الاشتراك؟</strong> آلة فارغة أثبّت عليها نظامًا؟ هذا IaaS. مكان أرفع إليه الكود؟ هذا PaaS. تطبيق أستخدمه مباشرة من المتصفح؟ هذا SaaS.</div>
+  <div class="callout warn"><strong class="callout-title">⚠️ فخ</strong>
+    Dropbox يقدّم <strong>تخزينًا</strong>، لكنه <strong>SaaS لا IaaS</strong>، لأنك تستخدم تطبيقًا جاهزًا ولا تحصل على قرص خام تديره. أما Amazon S3 فهو تخزين على مستوى البنية التحتية.</div>
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>صنّف: Heroku، EC2، Salesforce، Azure App Service، GCE، Dropbox.</summary><div class="answer">IaaS: EC2 وGCE. PaaS: Heroku وAzure App Service. SaaS: Salesforce وDropbox.</div></details>
+  </div>
+</section>
+
+<!-- ===================== 8. When to choose ===================== -->
+<section class="sec" id="when" data-slides="17-19">
+  <h2 data-short="متى تختار كل نموذج">متى تختار كل نموذج؟ <span class="en">When to Choose IaaS / PaaS / SaaS</span></h2>
+  <div class="cards cols-3">
+    <div class="card c-red"><div class="card-title">🔑 اختر IaaS عندما…</div><span class="card-en">When to Choose IaaS</span>
+      <div class="card-body"><ul>
+        <li>تحتاج <span class="c">تحكمًا على مستوى نظام التشغيل</span> أو <span class="c">شبكات مخصّصة</span>. <span class="en plain">Need OS-level control or custom networking</span></li>
+        <li>تنقل <span class="c">تطبيقات قديمة</span> دون إعادة هيكلة كبيرة. <span class="en plain">Migrating legacy applications without major refactor</span></li>
+        <li>تشغّل <span class="c">أحمالًا متخصصة</span> (HPC أو middleware مخصّص). <span class="en plain">Running specialized workloads</span></li>
+      </ul></div></div>
+    <div class="card c-amber"><div class="card-title">🚕 اختر PaaS عندما…</div><span class="card-en">When to Choose PaaS</span>
+      <div class="card-body"><ul>
+        <li>تريد <span class="c">تطويرًا سريعًا</span> و<span class="c">عمليات مبسّطة</span>. <span class="en plain">Want rapid development and simplified operations</span></li>
+        <li>الفريق يفضّل <span class="c">التركيز على الكود</span> لا صيانة البنية. <span class="en plain">Teams prefer to focus on code over infra maintenance</span></li>
+        <li>تبني <span class="c">خدمات مصغّرة</span> مع خدمات داعمة مُدارة. <span class="en plain">Microservices with managed backing services</span></li>
+      </ul></div></div>
+    <div class="card c-green"><div class="card-title">🚌 استخدم SaaS عندما…</div><span class="card-en">When to Use SaaS</span>
+      <div class="card-body"><ul>
+        <li>الوظيفة <span class="c">عمل تجاري قياسي</span> لا يحتاج تطويرًا مخصصًا. <span class="en plain">Standard business functions where custom dev not required</span></li>
+        <li>تريد <span class="c">بدءًا سريعًا</span> و<span class="c">عبئًا أدنى على قسم IT</span>. <span class="en plain">Fast onboarding and minimal IT overhead</span></li>
+        <li>تطبيقات <span class="c">التعاون والتواصل والمكتب</span>. <span class="en plain">Collaboration, communication, and office apps</span></li>
+      </ul></div></div>
+  </div>
+  <div class="callout key"><strong class="callout-title">📌 «Backing services»</strong>
+    الخدمات الداعمة هي ما يعتمد عليه التطبيق ليعمل: قاعدة البيانات، والتخزين المؤقت، وطابور الرسائل، والبريد… في PaaS تحصل عليها <strong>مُدارة</strong>، فلا تثبّتها ولا تصونها.</div>
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>اذكر ثلاث حالات تختار فيها IaaS.</summary><div class="answer">الحاجة إلى تحكم على مستوى نظام التشغيل أو شبكات مخصصة، وترحيل التطبيقات القديمة دون إعادة هيكلة كبيرة، وتشغيل أحمال متخصصة مثل HPC أو middleware مخصّص.</div></details>
+    <details class="recall"><summary>فريق صغير يريد إطلاق API بسرعة ولا يريد إدارة خوادم. ماذا يختار؟</summary><div class="answer">PaaS: تطوير سريع، وتركيز على الكود، وعمليات مبسطة.</div></details>
+  </div>
+</section>
+
+<!-- ===================== 9. Cost & lock-in ===================== -->
+<section class="sec" id="cost" data-slides="21">
+  <h2 data-short="التكلفة والارتهان">التكلفة والارتهان للمزوّد <span class="en">Cost &amp; Vendor Lock-in Considerations</span></h2>
+  <div class="def">
+    <span class="def-term">Vendor lock-in</span><span class="def-ar">الارتهان للمزوّد</span>
+    <div class="def-body"><p>حالة يصبح فيها <span class="c">الانتقال إلى مزوّد آخر صعبًا أو مكلفًا</span> لأن نظامك يعتمد على أدوات المزوّد الحالي وصيغه وخدماته الخاصة.</p></div>
+  </div>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>النموذج</th><th>التكلفة</th><th>الارتهان والانتقال</th></tr></thead>
+      <tbody>
+        <tr><th>IaaS</th><td><span class="c">تكاليف موارد يمكن توقّعها</span> <span class="en">predictable resource costs</span>: تدفع على عدد الـ VMs والتخزين.</td><td><span class="c">جهد ترحيل متوسط</span> <span class="en">migration effort moderate</span>: الـ VM يمكن نقلها لمزوّد آخر بجهد معقول.</td></tr>
+        <tr><th>PaaS</th><td><span class="c">تسليم أسرع</span> <span class="en">faster delivery</span>: توفّر وقت المطوّرين.</td><td><span class="c">اعتماد أعلى على المنصة</span> <span class="en">higher platform dependency</span>: الكود يستخدم خدمات خاصة بالمنصة فيصعب نقله.</td></tr>
+        <tr><th>SaaS</th><td><span class="c">اقتصاد الاشتراكات</span> <span class="en">subscription economy</span>: مبلغ دوري لكل مستخدم.</td><td><span class="c">قابلية نقل محدودة</span> <span class="en">limited portability</span>: بياناتك داخل تطبيق المزوّد وبصيغه.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout tip"><strong class="callout-title">💡 النمط الذي يجب أن تفهمه</strong>
+    كلما صعدت في الهرم <strong>زادت السرعة والسهولة، وزاد معها الارتهان للمزوّد</strong>. السهولة لها ثمن، وهو أنك أصبحت مرتبطًا بالمزوّد.</div>
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>قارن بين النماذج الثلاثة من حيث التكلفة والارتهان.</summary><div class="answer">IaaS: تكاليف موارد يمكن توقّعها، وجهد ترحيل متوسط. PaaS: تسليم أسرع، واعتماد أعلى على المنصة. SaaS: اقتصاد اشتراكات، وقابلية نقل محدودة.</div></details>
+    <details class="recall"><summary>لماذا يكون الارتهان في PaaS أعلى منه في IaaS؟</summary><div class="answer">لأن التطبيق يُبنى على خدمات المنصة الخاصة وأدواتها (runtime وقواعد بيانات مُدارة وأدوات نشر)، بينما الـ VM في IaaS بيئة عامة يسهل نقلها.</div></details>
+  </div>
+</section>
+
+<!-- ===================== 10. Decision flow ===================== -->
+<section class="sec" id="decision" data-slides="22">
+  <h2 data-short="مسار القرار">مسار القرار والإرشاد العملي <span class="en">Decision Flow &amp; Practical Guidance</span></h2>
+  <p class="lead">ثلاث مراحل: <strong>قيّم، ثم أوصِ، ثم تحقّق دائمًا</strong>.</p>
+  <div class="flow">
+    <div class="step c-blue"><span class="step-en">Assess</span><span class="step-ar">قيّم: التحكم المطلوب، وسرعة التطوير، وقيود الامتثال، ومهارات الفريق</span></div>
+    <span class="arrow">←</span>
+    <div class="step c-violet"><span class="step-en">Recommend</span><span class="step-ar">SaaS للوظائف القياسية · PaaS للتطوير السريع · IaaS للتحكم الكامل أو الترحيل المعقّد</span></div>
+    <span class="arrow">←</span>
+    <div class="step c-amber"><span class="step-en">Always evaluate</span><span class="step-ar">التكامل والـ APIs، و<strong>استراتيجية الخروج</strong></span></div>
+  </div>
+  <h3>المرحلة 1: عوامل التقييم الأربعة <span class="en">Assess</span></h3>
+  <div class="cards cols-4">
+    <div class="card c-blue"><div class="card-title">التحكم المطلوب</div><span class="card-en">required control</span><div class="card-body">هل تحتاج التحكم بنظام التشغيل؟</div></div>
+    <div class="card c-teal"><div class="card-title">سرعة التطوير</div><span class="card-en">development velocity</span><div class="card-body">كم تحتاج أن تكون سريعًا؟</div></div>
+    <div class="card c-red"><div class="card-title">قيود الامتثال</div><span class="card-en">compliance constraints</span><div class="card-body">هل هناك قوانين تقيّد مكان البيانات وطريقة معالجتها؟</div></div>
+    <div class="card c-violet"><div class="card-title">مهارات الفريق</div><span class="card-en">team skills</span><div class="card-body">هل لديك مهندسو بنية تحتية؟</div></div>
+  </div>
+  <div class="mnemo"><strong class="callout-title">🧩 للحفظ: عوامل التقييم <span class="big">C · V · C · S</span></strong>
+    <span class="en plain">Control · Velocity · Compliance · Skills</span>
+  </div>
+  <div class="callout key"><strong class="callout-title">📌 استراتيجية الخروج <span class="en">Exit strategy</span></strong>
+    قبل أن تدخل، اعرف كيف ستخرج: كيف تستخرج بياناتك؟ وبأي صيغة؟ وكم يكلّف الانتقال لمزوّد آخر؟ هذا هو الردّ العملي على مشكلة <span class="en">vendor lock-in</span>.</div>
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>ما العوامل الأربعة التي تقيّمها قبل اختيار نموذج الخدمة؟</summary><div class="answer">التحكم المطلوب، وسرعة التطوير، وقيود الامتثال، ومهارات الفريق.</div></details>
+    <details class="recall"><summary>ما الذي يجب تقييمه «دائمًا» بغض النظر عن النموذج؟</summary><div class="answer">التكامل والـ APIs، واستراتيجية الخروج.</div></details>
+  </div>
+</section>
+
+<!-- ===================== 11. Migration example ===================== -->
+<section class="sec" id="migration" data-slides="23">
+  <h2 data-short="مثال الترحيل">مثال ترحيل: نقل تطبيق ويب <span class="en">Migration Example: Moving a Web App</span></h2>
+  <p class="lead">شركة عندها تطبيق ويب على خوادمها وتريد نقله للسحابة. أمامها ثلاثة خيارات، وكل خيار يقابل استراتيجية ترحيل من المحاضرة 3:</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>الخيار</th><th>ماذا يحدث؟</th><th>الإيجابي</th><th>المقابل في المحاضرة 3</th></tr></thead>
+      <tbody>
+        <tr><th>A: <span class="en plain">Lift-and-shift to IaaS</span></th><td>ننقل التطبيق كما هو إلى VMs</td><td><span class="c">سريع</span> و<span class="c">تغيير قليل في الكود</span> (<span class="en">fast, low code change</span>)</td><td><span class="en">Rehost</span></td></tr>
+        <tr><th>B: <span class="en plain">Replatform to PaaS</span></th><td>تعديلات معتدلة ليعمل على منصة مُدارة</td><td><span class="c">تغيير متوسط</span> و<span class="c">عمليات أقل</span> (<span class="en">moderate change, lower ops</span>)</td><td><span class="en">Refactor (Replatform)</span></td></tr>
+        <tr><th>C: <span class="en plain">Adopt SaaS alternative</span></th><td>نستبدل التطبيق بخدمة SaaS جاهزة</td><td>لا تطوير، بشرط <span class="c">تطابق الميزات</span> (<span class="en">replace if feature match</span>)</td><td><span class="en">Rearchitect / Replace</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout warn"><strong class="callout-title">⚠️ شرط الخيار C</strong>
+    الاستبدال بـ SaaS ممكن <strong>فقط إذا كانت ميزات الخدمة الجاهزة تطابق احتياجاتك</strong>. إذا كان تطبيقك يحتوي منطق عمل خاصًا لا يوجد في أي SaaS، فهذا الخيار غير مناسب.</div>
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>اذكر الخيارات الثلاثة لنقل تطبيق ويب للسحابة مع ميزة كل خيار.</summary><div class="answer">A: Lift-and-shift إلى IaaS: سريع وتغيير قليل في الكود. B: Replatform إلى PaaS: تغيير متوسط وعمليات أقل. C: اعتماد بديل SaaS: استبدال إذا تطابقت الميزات.</div></details>
+  </div>
+</section>
+
+<!-- ===================== 12. Security ===================== -->
+<section class="sec" id="security" data-slides="24">
+  <h2 data-short="الأمان لكل نموذج">اعتبارات الأمان لكل نموذج <span class="en">Security Considerations per Model</span></h2>
+  <p class="lead">القاعدة: <strong>تؤمّن ما تديره</strong>. ارجع إلى جدول المسؤولية؛ الطبقات الخضراء (عليك) هي ما يجب أن تؤمّنه.</p>
+  <div class="cards cols-3">
+    <div class="card c-red"><div class="card-title">🔒 IaaS</div>
+      <div class="card-body"><ul>
+        <li><span class="c">تأمين نظام التشغيل</span> <span class="en">secure OS</span> (hardening)</li>
+        <li><span class="c">الترقيع</span> <span class="en">patching</span>: تحديثات أمنية دورية</li>
+        <li><span class="c">ضوابط الشبكة</span> <span class="en">network controls</span>: Security groups وNACLs وتقسيم الشبكة</li>
+      </ul></div></div>
+    <div class="card c-amber"><div class="card-title">🔒 PaaS</div>
+      <div class="card-body"><ul>
+        <li><span class="c">كود تطبيق آمن</span> <span class="en">secure application code</span>: ضد الثغرات مثل SQL injection</li>
+        <li><span class="c">إعدادات المنصة</span> <span class="en">platform settings</span>: ضبطها بشكل صحيح</li>
+        <li><span class="c">تكامل الهوية</span> <span class="en">identity integration</span>: ربط التطبيق بنظام الهوية (IAM أو SSO)</li>
+      </ul></div></div>
+    <div class="card c-green"><div class="card-title">🔒 SaaS</div>
+      <div class="card-body"><ul>
+        <li><span class="c">حوكمة البيانات</span> <span class="en">data governance</span>: من يرى ماذا وأين تُحفظ البيانات</li>
+        <li><span class="c">تهيئة حسابات المستخدمين</span> <span class="en">user provisioning</span>: إنشاء الحسابات وإلغاؤها عند ترك الموظف</li>
+        <li><span class="c">اتفاقيات مستوى الخدمة</span> <span class="en">vendor SLAs</span>: الضمانات التعاقدية للتوافر والأمان</li>
+      </ul></div></div>
+  </div>
+  <div class="callout key"><strong class="callout-title">📌 SLA</strong>
+    <span class="en">Service Level Agreement</span>: عقد يحدد ما يضمنه المزوّد، مثل نسبة التوافر (99.9%) وزمن الاستجابة للمشاكل والتعويض عند الإخلال. في SaaS هو أداتك الأساسية لأنك لا تتحكم في التقنية.</div>
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>ما الذي يركّز عليه العميل أمنيًا في كل من IaaS وPaaS وSaaS؟</summary><div class="answer">IaaS: تأمين نظام التشغيل، والترقيع، وضوابط الشبكة. PaaS: كود تطبيق آمن، وإعدادات المنصة، وتكامل الهوية. SaaS: حوكمة البيانات، وتهيئة حسابات المستخدمين، واتفاقيات SLA مع المزوّد.</div></details>
+  </div>
+</section>
+
+<!-- ===================== 13. Monitoring ===================== -->
+<section class="sec" id="monitoring" data-slides="25">
+  <h2 data-short="المراقبة والعمليات">انعكاسات المراقبة والعمليات <span class="en">Monitoring &amp; Ops Implications</span></h2>
+  <p class="lead">نفس القاعدة: <strong>تراقب ما تديره</strong>. كلما قلّت الطبقات التي تديرها، قلّ ما تراقبه.</p>
+  <div class="cards cols-3">
+    <div class="card c-red"><div class="card-title">📡 IaaS</div><span class="card-en">full-stack monitoring</span><div class="card-body">مراقبة <span class="c">الحزمة كاملة</span>: نظام التشغيل (CPU والذاكرة والقرص)، والشبكة، والتطبيقات.</div></div>
+    <div class="card c-amber"><div class="card-title">📡 PaaS</div><span class="card-en">platform + app metrics</span><div class="card-body"><span class="c">مقاييس المنصة</span> و<span class="c">مقاييس التطبيق</span>، مع <span class="c">ضوضاء أقل من البنية التحتية</span> (<span class="en">less infra noise</span>) لأنك لا ترى تفاصيل الخوادم.</div></div>
+    <div class="card c-green"><div class="card-title">📡 SaaS</div><span class="card-en">usage analytics &amp; integration health</span><div class="card-body">التركيز على <span class="c">تحليلات الاستخدام</span> (من يستخدم ماذا وكم) و<span class="c">سلامة التكامل</span> (هل الربط مع أنظمتك يعمل؟).</div></div>
+  </div>
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>ماذا نعني بـ «less infra noise» في PaaS؟</summary><div class="answer">أن الفريق لا يتلقى تنبيهات ومقاييس عن الخوادم ونظام التشغيل لأن المزوّد يديرها، فيركّز على مقاييس المنصة والتطبيق فقط.</div></details>
+  </div>
+</section>
+
+<!-- ===================== 14. Scenarios ===================== -->
+<section class="sec" id="scenarios" data-slides="26">
+  <h2 data-short="سيناريوهات واقعية">مقايضات واقعية: سيناريوهات قصيرة <span class="en">Real-World Trade-offs</span></h2>
+  <p class="lead">هنا تجمع المحاضِرة <strong>نموذج النشر</strong> (المحاضرة 3) مع <strong>نموذج الخدمة</strong> (هذه المحاضرة). هذا نمط أسئلة «برّر اختيارك».</p>
+  <div class="cards cols-3">
+    <div class="card c-red"><span class="card-num">1</span><div class="card-title">🏥 تطبيق صحي خاضع للتنظيم</div><span class="card-en">Regulated healthcare app → Private or Hybrid + strong IAM</span>
+      <div class="card-body"><strong>الاختيار:</strong> <span class="c">Private</span> أو <span class="c">Hybrid</span>، مع <span class="c">IAM قوي</span>.<br><strong>التبرير:</strong> بيانات المرضى حساسة وتخضع لقوانين (امتثال و<span class="en plain">data residency</span>)، فنحتاج تحكمًا كاملًا. Hybrid يُبقي البيانات الحساسة داخليًا ويستعمل السحابة العامة للأجزاء غير الحساسة. والـ IAM القوي (أقل صلاحية وMFA) يمنع الوصول غير المصرّح.</div></div>
+    <div class="card c-amber"><span class="card-num">2</span><div class="card-title">📈 موقع تسويقي بذروات زيارة</div><span class="card-en">Marketing website with spikes → Public IaaS/PaaS + CDN</span>
+      <div class="card-body"><strong>الاختيار:</strong> <span class="c">Public</span> مع <span class="c">IaaS/PaaS</span> و<span class="c">CDN</span>.<br><strong>التبرير:</strong> الزيارات تقفز فجأة (حملة إعلانية)، والسحابة العامة توفر <span class="en plain">rapid elasticity</span> وتدفع فيها على قدر الاستخدام. البيانات غير حساسة. والـ <span class="en plain">CDN</span> (<span class="en plain">Content Delivery Network</span>) ينشر نسخًا من المحتوى قرب المستخدمين فيسرّع التحميل ويخفف الضغط على الخادم.</div></div>
+    <div class="card c-green"><span class="card-num">3</span><div class="card-title">📧 بريد إلكتروني للشركة كلها</div><span class="card-en">Company-wide email → SaaS</span>
+      <div class="card-body"><strong>الاختيار:</strong> <span class="c">SaaS</span> (مثل Gmail أو Office 365).<br><strong>التبرير:</strong> البريد <span class="en plain">standard business function</span> لا يحتاج تطويرًا مخصصًا، وSaaS يعطي بدءًا سريعًا وعبئًا أدنى على قسم IT. لا معنى لبناء خادم بريد بنفسك.</div></div>
+  </div>
+  <div class="callout exam"><strong class="callout-title">🎯 هيكل إجابة سؤال السيناريو</strong>
+    <ol style="margin:0">
+      <li>حدّد خصائص الحالة: حساسية البيانات، ونمط الحِمل، والميزانية، ومهارات الفريق.</li>
+      <li>اختر <strong>نموذج النشر</strong> (Public أو Private أو Hybrid…) وبرّره.</li>
+      <li>اختر <strong>نموذج الخدمة</strong> (IaaS أو PaaS أو SaaS) وبرّره.</li>
+      <li>أضف ضوابط الأمان (IAM والتشفير) والمكمّلات (CDN والنسخ الاحتياطي).</li>
+      <li>اذكر مخاطرة واحدة أو بديلًا، مثل الارتهان للمزوّد أو استراتيجية الخروج.</li>
+    </ol></div>
+  <div class="recall-box">
+    <h3>🧠 اختبر نفسك</h3>
+    <details class="recall"><summary>لماذا لا نضع تطبيقًا صحيًا منظَّمًا على Public SaaS عام مباشرة؟</summary><div class="answer">لأن البيانات حساسة وتخضع لقيود امتثال وإقامة بيانات، وفي السحابة العامة يكون التحكم أقل. لذلك يُفضَّل Private أو Hybrid مع IAM قوي.</div></details>
+    <details class="recall"><summary>ما دور الـ CDN في سيناريو الموقع التسويقي؟</summary><div class="answer">يخزّن نسخًا من المحتوى في خوادم موزعة قريبة من المستخدمين، فيسرّع التحميل ويمتص ذروات الزيارات.</div></details>
+  </div>
+</section>
+
+<!-- ===================== 15. Big comparison ===================== -->
+<section class="sec" id="big-table" data-slides="ملخّص">
+  <h2 data-short="جدول المقارنة الشامل">جدول المقارنة الشامل <span class="en">IaaS vs PaaS vs SaaS</span></h2>
+  <p class="lead">كل ما في المحاضرة في جدول واحد. هذا الجدول وحده يكفي لإجابة أي سؤال «قارن».</p>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr><th>المعيار</th><th>IaaS</th><th>PaaS</th><th>SaaS</th></tr></thead>
+      <tbody>
+        <tr><th>ماذا تحصل عليه؟</th><td>حوسبة وتخزين وشبكة افتراضية (موارد خام)</td><td>بيئة تشغيل ومنصة مُدارة</td><td>تطبيق جاهز كامل</td></tr>
+        <tr><th>تديره أنت</th><td>OS، Middleware، Runtime، Data، Apps</td><td>كود التطبيق، والإعدادات، والبيانات</td><td>الاستخدام، والإعدادات، وسياسات البيانات</td></tr>
+        <tr><th>يديره المزوّد</th><td>العتاد، والـ Hypervisor، والخدمات الأساسية</td><td>OS، Runtime، Middleware، وخدمات المنصة</td><td>الحزمة كاملة</td></tr>
+        <tr><th>التحكم</th><td class="yes">الأعلى</td><td>متوسط</td><td class="no">الأدنى</td></tr>
+        <tr><th>المرونة</th><td>عالية جدًا (أي OS وأي برنامج)</td><td>متوسطة (ضمن ما تدعمه المنصة)</td><td>منخفضة (ميزات المزوّد فقط)</td></tr>
+        <tr><th>سرعة البدء</th><td>الأبطأ</td><td>سريعة</td><td class="yes">الأسرع (فوري)</td></tr>
+        <tr><th>الارتهان والنقل</th><td>جهد ترحيل متوسط</td><td>اعتماد أعلى على المنصة</td><td>قابلية نقل محدودة</td></tr>
+        <tr><th>نموذج التكلفة</th><td>تكاليف موارد يمكن توقّعها (حسب الاستخدام)</td><td>تسليم أسرع يوفّر تكلفة التطوير</td><td>اشتراك (subscription)</td></tr>
+        <tr><th>تركيز الأمان</th><td>تأمين OS، والترقيع، وضوابط الشبكة</td><td>كود آمن، وإعدادات المنصة، وتكامل الهوية</td><td>حوكمة البيانات، وتهيئة المستخدمين، وSLAs</td></tr>
+        <tr><th>تركيز المراقبة</th><td>الحزمة كاملة (OS والشبكة والتطبيقات)</td><td>مقاييس المنصة والتطبيق (ضوضاء أقل)</td><td>تحليلات الاستخدام وسلامة التكامل</td></tr>
+        <tr><th>أمثلة</th><td>EC2، Azure VMs، GCE</td><td>Heroku، Google App Engine، Azure App Service</td><td>Gmail، Salesforce، Dropbox، Office 365</td></tr>
+        <tr><th>حالات الاستخدام</th><td>Lift-and-shift، وOS مخصّص، وHPC، وBatch jobs</td><td>Backends للويب والجوال، وMicroservices، والشركات الناشئة</td><td>البريد، وCRM، والتعاون، ولوحات التحليلات</td></tr>
+        <tr><th>تشبيه السيارة</th><td>🔑 تستأجر سيارة</td><td>🚕 تاكسي</td><td>🚌 حافلة</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===================== 16. Summary ===================== -->
+<section class="sec" id="summary" data-slides="1-26">
+  <h2 data-short="ملخص في دقيقة">ملخص المحاضرة في دقيقة <span class="en">One-minute Summary</span></h2>
+  <ul>
+    <li><strong>ثلاثة نماذج في هرم:</strong> <span class="c en">IaaS</span> (موارد خام) ← <span class="c en">PaaS</span> (منصة مُدارة) ← <span class="c en">SaaS</span> (تطبيق جاهز). كلما صعدت <span class="c">انتقلت المسؤولية للمزوّد</span> وقلّ تحكمك.</li>
+    <li><strong>جدول المسؤولية:</strong> أنت تدير <span class="c">9 / 5 / 2 / 0</span> طبقات في On-site / IaaS / PaaS / SaaS.</li>
+    <li><strong>IaaS:</strong> أنت تدير OS وMiddleware والتطبيقات والترقيع. مناسب لـ <span class="c">lift-and-shift</span> وOS مخصص وHPC. مثاله EC2.</li>
+    <li><strong>PaaS:</strong> أنت تدير الكود والإعدادات والبيانات. مناسب لـ <span class="c">التطوير السريع</span> والـ microservices. مثاله Heroku.</li>
+    <li><strong>SaaS:</strong> أنت تدير الاستخدام والإعدادات وسياسات البيانات. مناسب لـ <span class="c">الوظائف القياسية</span>. مثاله Gmail.</li>
+    <li><strong>التكلفة والارتهان:</strong> IaaS تكاليف يمكن توقّعها وترحيل متوسط، وPaaS أسرع مع اعتماد أعلى على المنصة، وSaaS اشتراك مع نقل محدود.</li>
+    <li><strong>القرار:</strong> قيّم (<span class="c">Control, Velocity, Compliance, Skills</span>)، ثم أوصِ، ثم قيّم دائمًا التكامل و<span class="c">استراتيجية الخروج</span>.</li>
+    <li><strong>الترحيل:</strong> A Lift-and-shift ← IaaS، وB Replatform ← PaaS، وC Replace ← SaaS.</li>
+    <li><strong>الأمان والمراقبة:</strong> <span class="c">تؤمّن وتراقب ما تديره</span>.</li>
+    <li><strong>السيناريوهات:</strong> الصحة ← Private/Hybrid مع IAM قوي، والتسويق ← Public IaaS/PaaS مع CDN، والبريد ← SaaS.</li>
+  </ul>
+  <div class="page-nav">
+    <a class="prev" href="lec3.html"><small>→ السابق</small>المحاضرة 3: نماذج النشر</a>
+    <a class="next" href="questions.html"><small>التالي ←</small>الأسئلة المقالية</a>
+  </div>
+</section>
+
+</main>
+</div>
+<footer class="site-foot">المحاضرة 4: <span class="en plain">Service Models: IaaS, PaaS, SaaS</span>، مادة <span class="en plain">Cloud Computing</span>.</footer>
+</body>
+</html>

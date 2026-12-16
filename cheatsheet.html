@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورقة المراجعة — مذاكرة Cloud Computing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js"></script>
+<style>
+  .cs-wrap { max-width: 1320px; margin: 0 auto; padding: 1.2rem 1.2rem 4rem; }
+  .cs-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .lec-band { display: flex; align-items: center; gap: .7rem; margin: 1.6rem 0 .8rem; padding: .6rem 1rem; border-radius: 12px; color: #fff; background: var(--bc); }
+  .lec-band h2 { margin: 0; font-size: 1.25rem; }
+  .lec-band .en { color: #fff; opacity: .85; font-weight: 500; font-size: .9rem; }
+  .lec-band .n { font-family: var(--font-en); font-weight: 700; background: rgba(255,255,255,.2); border-radius: 8px; padding: 0 .55rem; }
+  .cs-grid { columns: 3 320px; column-gap: 1rem; }
+  .blk {
+    break-inside: avoid; display: inline-block; width: 100%; margin: 0 0 1rem;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .75rem .95rem;
+    border-top: 4px solid var(--bc); font-size: .9rem; line-height: 1.75;
+  }
+  .blk h3 { margin: 0 0 .35rem; font-size: 1rem; color: var(--bc); display: flex; gap: .4rem; align-items: baseline; flex-wrap: wrap; }
+  .blk h3 .cnt { font-family: var(--font-en); font-size: .72rem; background: var(--bc); color: #fff; border-radius: 5px; padding: 0 .4rem; }
+  .blk ul, .blk ol { margin: .1rem 0 .2rem; padding-inline-start: 1.15em; }
+  .blk li { margin: .1rem 0; }
+  .blk p { margin: 0 0 .35rem; }
+  .blk .en { color: var(--bc); }
+  .blk .muted { color: var(--ink-3); font-size: .82rem; }
+  .chain { font-family: var(--font-en); direction: ltr; unicode-bidi: isolate; display: block; text-align: center; font-weight: 600; background: var(--surface-2); border-radius: 8px; padding: .3rem .5rem; margin: .3rem 0; font-size: .85rem; color: var(--bc); }
+  .l1b { --bc: var(--l1); } .l3b { --bc: var(--l3); } .l4b { --bc: var(--l4); } .xb { --bc: var(--exam); }
+  .mini { width: 100%; border-collapse: collapse; font-size: .8rem; line-height: 1.55; margin: .3rem 0; }
+  .mini th, .mini td { border: 1px solid var(--line); padding: .25rem .35rem; vertical-align: top; text-align: start; }
+  .mini thead th { background: var(--bc); color: #fff; }
+  .mini tbody th { background: color-mix(in srgb, var(--bc) 12%, transparent); color: var(--bc); white-space: nowrap; }
+  .mini td.y { background: var(--you-soft); color: var(--you); text-align: center; font-weight: 700; }
+  .mini td.p { background: var(--provider-soft); color: var(--provider); text-align: center; font-weight: 700; }
+  .wide { column-span: all; }
+  .full { break-inside: avoid; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--bc); border-radius: 12px; padding: .75rem .95rem; margin-bottom: 1rem; font-size: .88rem; }
+  .full h3 { margin: 0 0 .4rem; font-size: 1rem; color: var(--bc); }
+  .full .table-wrap { margin: .3rem 0 0; }
+  .full table.cmp { min-width: 900px; font-size: .8rem; line-height: 1.55; }
+  .full table.cmp th, .full table.cmp td { padding: .35rem .45rem; }
+  .mn { background: var(--key-soft); border-radius: 8px; padding: .35rem .6rem; margin-top: .4rem; font-size: .84rem; }
+  .mn b { color: var(--key); }
+  @media print {
+    @page { size: A4; margin: 10mm; }
+    body { font-size: 9.5pt !important; }
+    .hero, .cs-actions { display: none !important; }
+    .cs-wrap { padding: 0; max-width: none; }
+    .cs-grid { columns: 3; column-gap: 4mm; }
+    .blk, .full { font-size: 8.3pt; line-height: 1.5; padding: 2mm 3mm; margin-bottom: 3mm; box-shadow: none; }
+    .blk h3, .full h3 { font-size: 9.5pt; }
+    .lec-band { margin: 3mm 0 2mm; padding: 1.5mm 3mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .full .table-wrap { overflow: visible; border: 0; }
+    .full table.cmp { min-width: 0; font-size: 7.3pt; }
+    .full table.cmp thead th { position: static; }
+    .full table.cmp tbody th { position: static; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body data-page="cs">
+<header data-nav></header>
+
+<div class="hero">
+  <div class="inner">
+    <div class="hero-num" style="background:linear-gradient(135deg,var(--tip),var(--l3))">📄</div>
+    <div>
+      <h1 class="hero-title">ورقة المراجعة الشاملة <span class="en">One-Page Cheat Sheet: Lectures 1–4</span></h1>
+      <p class="hero-sub">كل شريحة من المحاضرات الأربع مضغوطة في سطر أو سطرين. استخدمها للمراجعة السريعة في الليلة الأخيرة. الأرقام في العناوين هي عدد العناصر التي يجب أن تتذكرها.</p>
+      <div class="hero-meta"><span class="pill l1">1+2 أزرق</span><span class="pill l3">3 أخضر مزرق</span><span class="pill l4">4 بنفسجي</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="cs-wrap">
+  <div class="cs-actions">
+    <button class="icon-btn" onclick="window.print()">🖨 اطبع أو احفظ PDF</button>
+  </div>
+
+  <!-- ===================== LECTURE ⁦1+2⁩ ===================== -->
+  <div class="lec-band" style="--bc:var(--l1)"><span class="n">1+2</span><h2>المقدمة والأساسيات <span class="en">Introduction &amp; Fundamentals</span></h2></div>
+  <div class="cs-grid">
+    <div class="blk l1b"><h3>التعريف <span class="en">Definition</span></h3>
+      <p><span class="en">On-demand network access to shared configurable computing resources</span> (servers، storage، apps) <span class="en">provisioned and released rapidly</span>.</p>
+      <p>ببساطة: بيانات وتطبيقات عبر الإنترنت بدل الخوادم المحلية، وتوفّر <span class="en">flexibility، scalability، efficiency</span>.</p>
+      <p>التشبيه: <span class="en">utility/energy model، pay-for-use</span>، أي مثل فاتورة الكهرباء.</p>
+      <p>فوائد الأعمال: <span class="en">reduced costs، enhanced collaboration، innovation</span>. المستقبل: تغيير طريقة العمل والتفاعل مع التقنية.</p>
+    </div>
+    <div class="blk l1b"><h3>الخصائص الأساسية <span class="cnt">5</span></h3>
+      <ol>
+        <li><span class="en">On-demand self-service</span>: المستخدم يجهّز الموارد بنفسه</li>
+        <li><span class="en">Broad network access</span>: متاحة عبر الشبكة</li>
+        <li><span class="en">Resource pooling</span>: موارد مشتركة بين عدة مستخدمين</li>
+        <li><span class="en">Rapid elasticity</span>: تكبر وتصغر بسرعة</li>
+        <li><span class="en">Measured service</span>: تُقاس وتُفوتر (<span class="en">metering/billing</span>)</li>
+      </ol>
+      <div class="mn"><b>للحفظ:</b> «<span class="en">Self-service → measured usage</span>»: تبدأ بطلب الخدمة بنفسك وتنتهي بالفاتورة.</div>
+    </div>
+    <div class="blk l1b"><h3>مخطط الخصائص <span class="cnt">4</span> <span class="muted">(المرونة × الجدوى الاقتصادية)</span></h3>
+      <ul>
+        <li><span class="en">Scalable</span>: جدوى اقتصادية عبر المرونة ✓✓</li>
+        <li><span class="en">Measured service</span>: جدوى اقتصادية مع مرونة محدودة</li>
+        <li><span class="en">On-demand resources</span>: مرونة، وقد لا تكون اقتصادية</li>
+        <li><span class="en">Traditional infrastructure</span>: لا مرونة ولا جدوى ✗✗</li>
+      </ul>
+    </div>
+    <div class="blk l1b"><h3>نماذج النشر <span class="cnt">4</span></h3>
+      <ul>
+        <li><span class="en">Public</span>: بنية مشتركة يملكها المزوّد. اقتصادية وقابلة للتوسع، لكن فيها <strong>مخاوف أمنية</strong></li>
+        <li><span class="en">Private</span>: بنية مخصّصة. أمان وتحكم أعلى، لكنها <strong>أغلى</strong></li>
+        <li><span class="en">Hybrid</span>: مزيج منسّق (<span class="en">orchestrated mix</span>). توازن ومرونة، لكنها <strong>معقّدة</strong></li>
+        <li><span class="en">Community</span>: لجهات متشابهة. موارد مشتركة، لكن <strong>توفّرها محدود</strong></li>
+      </ul>
+      <p>نختار حسب: <span class="en">control، compliance، latency، cost</span></p>
+    </div>
+    <div class="blk l1b"><h3>نماذج الخدمة <span class="cnt">3</span></h3>
+      <ul>
+        <li><span class="en">IaaS</span>: VMs، storage، network. موارد أساسية</li>
+        <li><span class="en">PaaS</span>: <span class="en">managed runtime/stack</span>. أدوات تطوير</li>
+        <li><span class="en">SaaS</span>: تطبيق كامل جاهز</li>
+      </ul>
+      <p>كلما صعدت ينتقل الأمان والمسؤولية من العميل إلى المزوّد.</p>
+    </div>
+    <div class="blk l1b"><h3>أين يعيش الأمان؟ <span class="en">Where security lives</span></h3>
+      <ul>
+        <li>المزوّد: <span class="en">physical facilities، hypervisor، global infra</span></li>
+        <li>العميل: <span class="en">OS، apps، data، config، IAM</span> (يختلف حسب نموذج الخدمة)</li>
+        <li>أخطاء الإعداد (<span class="en">misconfigurations</span>) غالبًا من جهة <strong>العميل</strong></li>
+      </ul>
+    </div>
+    <div class="blk l1b"><h3>لماذا السحابة؟ الفوائد والتكاليف</h3>
+      <p>الدوافع: <span class="en">Agility، cost model، resilience، speed</span></p>
+      <p>الفوائد: <span class="en">rapid provisioning، OPEX model، global scale، managed services</span>، ومن مخطط الفوائد: <span class="en">scalability، flexibility، cost efficiency، innovation</span></p>
+      <p>التكاليف: <span class="en">CAPEX</span> و<span class="en">OPEX</span>. والخفية منها: <span class="en">egress</span> (نقل البيانات للخارج) و<span class="en">idle / long-lived test resources</span></p>
+    </div>
+    <div class="blk l1b"><h3>المخاطر المبكرة <span class="cnt">4</span> والتخفيف <span class="cnt">4</span></h3>
+      <p>المخاطر: <span class="en">Cost surprises (egress/idle)، misconfigs (security)، vendor lock-in، lack of cloud skills</span></p>
+      <p>التخفيف: <span class="en">Governance، Tagging، IaC، Training</span></p>
+      <div class="mn"><b>للحفظ:</b> 4 مخاطر <span class="en">(Cost، Security، Lock-in، Skills)</span> يقابلها 4 حلول <span class="en">(Governance، Tagging، IaC، Training)</span></div>
+    </div>
+    <div class="blk l1b"><h3><span class="en">VMs vs Containers</span></h3>
+      <ul>
+        <li><span class="en">VM</span>: <span class="en">full OS per instance</span>. عزل أقوى</li>
+        <li><span class="en">Container</span>: <span class="en">share kernel</span>، أسرع إقلاعًا، كثافة أعلى، وعزل أضعف</li>
+        <li><span class="en">Kubernetes</span>: ينسّق الحاويات على نطاق واسع</li>
+      </ul>
+      <span class="chain">VM: Infrastructure → Hypervisor → Guest OS → Bins/Lib → App</span>
+      <span class="chain">Container: Infrastructure → OS → Container Engine → Bins/Lib → App</span>
+      <p>المقايضة الأمنية: <span class="en">kernel sharing vs stronger isolation</span></p>
+    </div>
+    <div class="blk l1b"><h3>الشبكات الافتراضية <span class="en">VPC</span></h3>
+      <ul>
+        <li><span class="en">Subnets</span>: <span class="en">public / private</span></li>
+        <li><span class="en">Routing tables</span>، و<span class="en">IGW</span> (اتصال بالإنترنت) و<span class="en">NAT</span> (خروج فقط للـ private)</li>
+        <li><span class="en">Security Groups</span> = <strong>stateful</strong> (يتذكّر الاتصال)</li>
+        <li><span class="en">NACLs</span> = <strong>stateless</strong> (يجب السماح بالاتجاهين)</li>
+        <li><span class="en">Segmentation</span> لتقليل الـ <span class="en">blast radius</span></li>
+      </ul>
+    </div>
+    <div class="blk l1b"><h3><span class="en">IAM</span></h3>
+      <p>المفاهيم: <span class="en">Principals، roles، policies، least privilege</span>. العناصر: <span class="en">users، groups، roles، policies</span></p>
+      <p>الممارسات: <span class="en">least privilege</span>، وتفضيل <span class="en">roles</span> و<span class="en">short-lived credentials</span>، و<span class="en">MFA</span> للحسابات المميّزة</p>
+      <span class="chain">User/Service Principal → assumes Role → attached to Policy → grants access to Resource</span>
+      <p>يُفرض <span class="en">MFA</span>، وتُسجَّل الأفعال في <span class="en">Audit Logs</span> للامتثال والمراجعة.</p>
+    </div>
+    <div class="blk l1b"><h3>الأسرار والمفاتيح <span class="cnt">5</span></h3>
+      <p>الأدوات: <span class="en">Vaults، KMS، HSM، parameter stores، rotation</span></p>
+      <ul>
+        <li>❌ لا أسرار في الكود أو المستودعات</li>
+        <li>✓ <span class="en">secrets manager/KMS/HSM</span>، مع أتمتة <span class="en">rotation</span> و<span class="en">access auditing</span>، و<span class="en">short-lived credentials</span></li>
+      </ul>
+      <span class="chain">Create → Store (vault) → Retrieve → Rotate → Audit ↺</span>
+    </div>
+    <div class="blk l1b"><h3><span class="en">IaC</span> والأمان <span class="cnt">4</span></h3>
+      <span class="chain">Vulnerable Infra → Code Analysis → Policy Enforcement → Secure Infra</span>
+      <p><span class="en">Code Analysis</span>: كشف <span class="en">anti-patterns</span>. <span class="en">Policy Enforcement</span>: <span class="en">policy gates in CI</span>. النتيجة: إعدادات محمية ومتوافقة.</p>
+    </div>
+    <div class="blk l1b"><h3>التخزين <span class="en">Object، Block، File، DB، Cache</span></h3>
+      <ul>
+        <li><span class="en">Object (S3)</span>: blobs، backups، logs، ويدعم <span class="en">versioning</span> (تاريخ النسخ) و<span class="en">immutability</span> (منع الحذف أو الكتابة فوقه)</li>
+        <li><span class="en">Block (EBS)</span>: أقراص، boot volumes، قواعد البيانات</li>
+        <li><span class="en">File (NFS/EFS)</span>: <span class="en">shared mounts</span></li>
+        <li><span class="en">Glacier</span>: أرشفة طويلة المدى</li>
+        <li><span class="en">Managed DBs</span>: بيانات مهيكلة</li>
+      </ul>
+      <p>الحماية: <span class="en">encryption in transit and at rest</span>، والمفاتيح عبر <span class="en">KMS/HSM</span> (إدارة مركزية).</p>
+    </div>
+    <div class="blk l1b"><h3>المراقبة <span class="en">Logs، metrics، traces، SIEM</span></h3>
+      <ul>
+        <li>اجمع <span class="en">structured logs، metrics، distributed traces</span></li>
+        <li>أرسل سجلات الأمان إلى <span class="en">SIEM</span> للكشف (<span class="en">detection</span>) والجاهزية الجنائية (<span class="en">forensic readiness</span>)</li>
+        <li>حدّد <span class="en">retention</span> وضوابط الوصول</li>
+      </ul>
+    </div>
+    <div class="blk l1b"><h3>أشهر أخطاء الإعداد <span class="cnt">5</span></h3>
+      <ol>
+        <li><span class="en">Public storage buckets</span></li>
+        <li><span class="en">Overly broad IAM policies</span></li>
+        <li><span class="en">Exposed management ports</span></li>
+        <li><span class="en">Missing encryption</span></li>
+        <li><span class="en">Misrouted network ACLs</span></li>
+      </ol>
+      <p>الأثر: <span class="en">data exfiltration</span> أو <span class="en">lateral movement</span></p>
+    </div>
+    <div class="blk l1b"><h3>الامتثال <span class="cnt">4</span></h3>
+      <p>المحاور: <span class="en">Data residency، auditability، contractual SLAs</span></p>
+      <ul>
+        <li>حدّد القيود: <span class="en">residency، retention، access controls</span></li>
+        <li><span class="en">Audit trails</span> وأدلة الامتثال، وأشرك القسم القانوني مبكرًا (طبي ومالي)</li>
+      </ul>
+      <p>القائمة: <span class="en">Residency · Logs · Encryption · Consent</span></p>
+    </div>
+    <div class="blk l1b"><h3>أمان <span class="en">CI/CD</span> <span class="cnt">5</span></h3>
+      <span class="chain">Build → Scan → Sign → Push → Runtime Enforcement</span>
+      <p>Scan: ثغرات · Sign: توقيع رقمي للأصالة · Push: للمستودع · Runtime: حماية أثناء التشغيل</p>
+    </div>
+  </div>
+
+  <!-- ===================== LECTURE 3 ===================== -->
+  <div class="lec-band" style="--bc:var(--l3)"><span class="n">3</span><h2>نماذج النشر <span class="en">Cloud Deployment Models</span></h2></div>
+  <div class="cs-grid">
+    <div class="blk l3b"><h3>الأهداف <span class="cnt">6</span></h3>
+      <p>الخصائص · المزايا والمخاطر · المعمارية والوظائف · تعريف نماذج النشر · حالات الاستخدام · الترحيل وأنماط التكامل الهجين</p>
+      <p class="muted">تكرار للخصائص الخمس: <span class="en">On-demand self-service، Broad network access، Rapid elasticity، Resource pooling، Measured service</span></p>
+    </div>
+    <div class="blk l3b"><h3>المعمارية: <span class="en">Front End / Back End</span></h3>
+      <ul>
+        <li><span class="en">Front End</span>: واجهات العميل (متصفح أو تطبيق الشركة)، أي <span class="en">Client Infrastructure</span>، ثم <span class="en">Internet</span></li>
+        <li><span class="en">Back End</span>: <span class="en">Services، Management، Infrastructure</span></li>
+      </ul>
+      <span class="chain">Application → Service + Cloud Runtime → Storage → Infrastructure</span>
+      <p>على الجانبين: <span class="en">Management</span> و<span class="en">Security</span></p>
+    </div>
+    <div class="blk l3b"><h3>الطبقات <span class="cnt">4</span></h3>
+      <ol>
+        <li><span class="en">User/Client</span>: يبدأ الاتصال</li>
+        <li><span class="en">Network</span>: <span class="en">Internet</span> في العامة و<span class="en">LAN</span> في الخاصة</li>
+        <li><span class="en">Cloud Management</span>: <span class="en">cloud OS</span>، بين الموارد والمستخدم. يتولى <span class="en">scheduling، provisioning</span>، و<span class="en">optimization</span> (server و storage workload consolidation)، و<span class="en">internal governance</span></li>
+        <li><span class="en">Hardware Resource</span>: servers، storage، network</li>
+      </ol>
+    </div>
+    <div class="blk l3b"><h3>المكوّنات <span class="cnt">5</span> <span class="muted">من الأعلى</span></h3>
+      <ol>
+        <li><span class="en">Application</span>: تُنفَّذ فيها التطبيقات</li>
+        <li><span class="en">Platform</span>: تنفّذ التطبيق، وتقع بين البنية والتطبيق</li>
+        <li><span class="en">Virtualized Infrastructure</span>: موارد توفّر القدرة الحاسوبية</li>
+        <li><span class="en">Virtualization</span>: مكوّنات منطقية معزولة ومستقلة فوق الفيزيائي</li>
+        <li><span class="en">Physical hardware</span>: server/storage/datacenters</li>
+      </ol>
+      <div class="mn"><b>للحفظ:</b> الطبقات = <strong>من يتصل وكيف</strong> (User، Network، Mgmt، HW). المكوّنات = <strong>ماذا يعمل فوق ماذا</strong> (App، Platform، VInfra، Virt، HW).</div>
+    </div>
+    <div class="blk l3b"><h3>نموذج النشر: التعريف والمعايير <span class="cnt">4</span></h3>
+      <p><span class="en">Where and how cloud resources are provisioned and who manages them</span>. يحدد <span class="en">control، isolation، operational responsibility</span>.</p>
+      <p>النماذج: <span class="en">Public، Private، Community، Multi-Cloud، Hybrid (= Public + Private)</span></p>
+      <ol>
+        <li><span class="en">Data sensitivity &amp; compliance</span></li>
+        <li><span class="en">Load pattern &amp; scalability</span></li>
+        <li><span class="en">Cost model: CAPEX vs OPEX</span></li>
+        <li><span class="en">Operational capabilities &amp; vendor strategy</span></li>
+      </ol>
+    </div>
+    <div class="blk l3b"><h3><span class="en">Public</span> و<span class="en">Private</span></h3>
+      <p><b>Public</b>: <span class="en">third-party owned، on-demand، multi-tenant، pay-as-you-go</span><br>✓ <span class="en">elasticity، low CAPEX، global footprint، managed services</span><br>✗ <span class="en">less control، data residency، vendor lock-in</span></p>
+      <p><b>Private</b>: <span class="en">dedicated، single organization، on-prem or vendor-hosted (single-tenant)</span><br>✓ <span class="en">control، compliance، predictable performance</span><br>✗ <span class="en">higher OPEX/CAPEX، in-house skills، less elastic</span></p>
+    </div>
+    <div class="blk l3b"><h3><span class="en">Hybrid</span> و<span class="en">Multi-Cloud</span></h3>
+      <p><b>Hybrid</b>: خاصة + عامة مع <span class="en">orchestration</span>. البيانات الحساسة <span class="en">on-prem</span> و<span class="en">burst to public</span> عند الحاجة.<br>الاعتبارات <span class="en">(3)</span>: <span class="en">data gravity &amp; replication</span> · <span class="en">connectivity (VPN، Direct Connect، bandwidth، latency)</span> · <span class="en">unified monitoring &amp; identity</span></p>
+      <p><b>Multi</b>: عدة مزوّدين <strong>عامّين</strong>. الهدف: <span class="en">avoid lock-in، best-of-breed</span><br>✓ <span class="en">resilience، best service selection، negotiation leverage</span><br>✗ <span class="en">operational complexity، higher integration cost، fragmented visibility</span></p>
+    </div>
+    <div class="blk l3b"><h3><span class="en">TCO</span> والإقامة والحوكمة</h3>
+      <p><b>TCO</b>: مباشرة (<span class="en">compute، storage، network</span>) + غير مباشرة (<span class="en">staff، training، migration، integration</span>) + <span class="en">data transfer &amp; egress</span></p>
+      <p><b>Data Residency &amp; Sovereignty</b>: قيود قانونية على مكان البيانات، وتؤثر على اختيار النموذج و<span class="en">cross-border flows</span></p>
+      <p><b>Security &amp; Governance</b>: <span class="en">centralized policy vs distributed controls</span> · <span class="en">identity federation، encryption، key management</span> · <span class="en">auditability &amp; compliance reporting</span></p>
+    </div>
+    <div class="blk l3b"><h3>أنماط التكامل الهجين <span class="cnt">3 أزواج</span></h3>
+      <ul>
+        <li><span class="en">Replication</span>: ينسخ البيانات إلى عدة مواقع ↔ <span class="en">Federation</span>: واجهة موحّدة <strong>دون نسخ</strong></li>
+        <li><span class="en">API Gateway</span>: مدخل مركزي (وصول، أمان، توجيه) ↔ <span class="en">Message Bus</span>: اتصال <span class="en">asynchronous</span> و<span class="en">event-driven</span></li>
+        <li><span class="en">Edge</span>: معالجة قرب المصدر (IoT) لتقليل latency وbandwidth ↔ <span class="en">Cloud Burst</span>: تمدد مؤقت للسحابة عند امتلاء الموارد الداخلية</li>
+      </ul>
+    </div>
+    <div class="blk l3b"><h3>استراتيجيات الترحيل <span class="cnt">3</span></h3>
+      <ol>
+        <li><span class="en">Rehost (Lift &amp; Shift)</span>: بلا تعديل. الأسرع، ومناسب للـ legacy</li>
+        <li><span class="en">Refactor (Replatform)</span>: تعديلات بسيطة، مثل تغيير الـ DB أو خدمات cloud-native</li>
+        <li><span class="en">Rearchitect / Replace</span>: إعادة تصميم أو استبدال. أكبر فائدة، وأكثر وقتًا وموارد</li>
+      </ol>
+    </div>
+    <div class="blk l3b"><h3>دراسة حالة: <span class="en">E-commerce Startup</span></h3>
+      <ul>
+        <li><span class="en">Public cloud</span> للويب والتطبيق والتخزين (<span class="en">elasticity</span>)</li>
+        <li><span class="en">Managed DB + CDN</span> للأداء</li>
+        <li><span class="en">Archive &amp; backup strategy</span> للامتثال</li>
+      </ul>
+    </div>
+  </div>
+  <div class="full l3b">
+    <h3>جدول مقارنة نماذج النشر الخمسة (الجدولان معًا)</h3>
+    <div class="table-wrap" style="--lec:var(--l3);--lec-soft:var(--l3-soft)">
+      <table class="cmp">
+        <thead><tr><th>النموذج</th><th>الملكية</th><th>المزايا</th><th>العيوب</th><th>الأنسب لـ</th><th>الأمان</th><th>الأداء</th><th>الإدارة</th><th>التكلفة</th><th>التوسّع</th></tr></thead>
+        <tbody>
+          <tr><th>Public</th><td>طرف ثالث (AWS، Azure)، بنية مشتركة</td><td>توسّع عالٍ، تكلفة مقدّمة منخفضة، خدمات جاهزة</td><td>تحكم أقل بمكان البيانات، تحديات تنظيمية، lock-in</td><td>شركات ناشئة، تطبيقات ويب، أحمال متغيرة</td><td>قوي من المزوّد، وتحكم داخلي محدود</td><td>جيد، ويتفاوت بسبب الـ tenants</td><td>سهلة، لكن تحتاج فهم أدوات المزوّد</td><td>منخفضة مقدّمًا، pay-as-you-go</td><td>عالٍ جدًا وفوري</td></tr>
+          <tr><th>Private</th><td>مؤسسة واحدة، on-prem أو مستضافة</td><td>تحكم كامل، امتثال أسهل، أداء متوقّع</td><td>استثمار كبير، خبرة داخلية، مرونة أقل</td><td>بنوك، جهات حكومية، بيانات حساسة</td><td>الأعلى، تحكم كامل</td><td>متوقّع وقابل للضبط</td><td>معقّدة، تحتاج فريقًا داخليًا</td><td>مرتفعة (بنية + صيانة)</td><td>محدود، يحتاج شراء أجهزة</td></tr>
+          <tr><th>Hybrid</th><td>عامة + خاصة مع تكامل آمن</td><td>الحساس داخليًا والتوسع بالعامة، توازن التحكم والتكلفة</td><td>أدوات تكامل وشبكات آمنة، الهوية والمراقبة معقّدة</td><td>مؤسسات لديها بيانات حساسة وأحمال تحتاج توسعًا</td><td>مخصّص لكل بيئة، ويحتاج تنسيقًا لتجنّب الثغرات</td><td>جيد إذا وُزّعت الأحمال بحكمة، والتكامل قد يضيف latency</td><td>متوسطة، مراقبة وتكامل</td><td>متوسطة، ميزانية مرنة</td><td>جيد، يتمدد للعامة</td></tr>
+          <tr><th>Multi</th><td>عدة مزوّدين عامّين معًا</td><td>اعتماد أقل على مزوّد واحد، أفضل خدمة لكل وظيفة، قوة تفاوض</td><td>تعقيد تشغيلي (أدوات وسياسات مختلفة)، صعوبة التوحيد</td><td>شركات عالمية، توزيع جغرافي أو وظيفي</td><td>خيارات متنوعة، لكن توحيد السياسات صعب</td><td>يُحسَّن باختيار الأفضل، وعدم التوازن يسبب مشاكل</td><td>معقّدة، تحتاج مراقبة موحّدة</td><td>قد تكون مرتفعة (تكرار)، مع قوة تفاوض</td><td>ممتاز، ويحتاج تخطيطًا</td></tr>
+          <tr><th>Community</th><td>جهات من نفس القطاع، إدارة مشتركة أو طرف ثالث</td><td>تقاسم التكلفة، بنية تعاونية، امتثال خاص بالقطاع</td><td>توسّع محدود، تنسيق وحوكمة مشتركة</td><td>شبكات صحية، تحالفات حكومية، تعليم</td><td>خاص بالقطاع وسياسات مشتركة، ويحتاج توافقًا</td><td>جيد إذا صُمّم تعاونيًا</td><td>تنسيق مستمر، وأسهل من الخاصة إذا وضحت الأدوار</td><td>متوسطة ومشتركة، تحتاج اتفاقيات تمويل</td><td>محدود بقدرة المجتمع</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===================== LECTURE 4 ===================== -->
+  <div class="lec-band" style="--bc:var(--l4)"><span class="n">4</span><h2>نماذج الخدمة <span class="en">Service Models: IaaS، PaaS، SaaS</span></h2></div>
+  <div class="cs-grid">
+    <div class="blk l4b"><h3>الأهداف <span class="cnt">4</span></h3>
+      <p>تعريف النماذج الثلاثة بدقة · مقارنة المسؤولية والتحكم · ربط خدمات حقيقية · إرشاد الاختيار حسب السيناريو</p>
+    </div>
+    <div class="blk l4b"><h3><span class="en">IaaS</span>: Infrastructure as a Service</h3>
+      <p><span class="en">Virtualized compute، storage، network</span>. موارد خام، والعميل يدير <span class="en">OS، middleware، apps</span></p>
+      <p><b>القدرات (4)</b>: <span class="en">VMs &amp; templates · block &amp; object storage · virtual networking، subnets، security groups · snapshots، images، auto scaling groups</span></p>
+      <p><b>المسؤولية</b>: المزوّد يتولى <span class="en">physical HW، hypervisor، basic platform services</span>، والعميل يتولى <span class="en">OS maintenance، middleware، app deployment، security patching</span></p>
+      <p><b>الاستخدام (3)</b>: <span class="en">lift-and-shift (legacy) · custom OS/middleware · short-term compute (batch، HPC)</span></p>
+      <p><b>أمثلة</b>: <span class="en">EC2، Azure VMs، Google Compute Engine</span></p>
+    </div>
+    <div class="blk l4b"><h3><span class="en">PaaS</span>: Platform as a Service</h3>
+      <p><span class="en">Managed runtime and platform stack</span>. المزوّد يدير <span class="en">OS، runtime، middleware</span>، والمستخدم ينشر التطبيق</p>
+      <p><b>القدرات (4)</b>: <span class="en">managed runtimes (Node، Java، Python، .NET) · integrated CI/CD &amp; deployment tooling · managed DBs، caching، messaging · auto-scaling on app metrics</span></p>
+      <p><b>المسؤولية</b>: المزوّد يتولى <span class="en">OS، runtime، middleware، platform services</span>، والعميل يتولى <span class="en">app code، configuration، data within app</span></p>
+      <p><b>الاستخدام (3)</b>: <span class="en">web/mobile backends · microservices with managed services · startups (speed to market)</span></p>
+      <p><b>أمثلة</b>: <span class="en">Heroku، Google App Engine، Azure App Service</span></p>
+    </div>
+    <div class="blk l4b"><h3><span class="en">SaaS</span>: Software as a Service</h3>
+      <p><span class="en">Consumer-facing applications hosted by provider</span>. إدارة تقنية شبه معدومة، و<span class="en">subscription model</span></p>
+      <p><b>القدرات (3)</b>: <span class="en">fully managed app &amp; data storage · user management، roles، built-in features · integration APIs &amp; extensions</span></p>
+      <p><b>المسؤولية</b>: المزوّد يتولى <span class="en">entire stack</span>، والعميل يتولى <span class="en">usage، configuration، data management policies</span></p>
+      <p><b>الاستخدام</b>: <span class="en">email، CRM، collaboration، analytics dashboards</span></p>
+      <p><b>أمثلة</b>: <span class="en">Gmail، Salesforce، Office 365، Dropbox</span></p>
+    </div>
+    <div class="blk l4b"><h3>مصفوفة المسؤولية <span class="cnt">9 طبقات</span></h3>
+      <table class="mini">
+        <thead><tr><th>الطبقة</th><th>On-site</th><th>IaaS</th><th>PaaS</th><th>SaaS</th></tr></thead>
+        <tbody>
+          <tr><th>Applications</th><td class="y">أنت</td><td class="y">أنت</td><td class="y">أنت</td><td class="p">مزوّد</td></tr>
+          <tr><th>Data</th><td class="y">أنت</td><td class="y">أنت</td><td class="y">أنت</td><td class="p">مزوّد</td></tr>
+          <tr><th>Runtime</th><td class="y">أنت</td><td class="y">أنت</td><td class="p">مزوّد</td><td class="p">مزوّد</td></tr>
+          <tr><th>Middleware</th><td class="y">أنت</td><td class="y">أنت</td><td class="p">مزوّد</td><td class="p">مزوّد</td></tr>
+          <tr><th>O/S</th><td class="y">أنت</td><td class="y">أنت</td><td class="p">مزوّد</td><td class="p">مزوّد</td></tr>
+          <tr><th>Virtualization</th><td class="y">أنت</td><td class="p">مزوّد</td><td class="p">مزوّد</td><td class="p">مزوّد</td></tr>
+          <tr><th>Servers</th><td class="y">أنت</td><td class="p">مزوّد</td><td class="p">مزوّد</td><td class="p">مزوّد</td></tr>
+          <tr><th>Storage</th><td class="y">أنت</td><td class="p">مزوّد</td><td class="p">مزوّد</td><td class="p">مزوّد</td></tr>
+          <tr><th>Networking</th><td class="y">أنت</td><td class="p">مزوّد</td><td class="p">مزوّد</td><td class="p">مزوّد</td></tr>
+        </tbody>
+      </table>
+      <div class="mn"><b>للحفظ:</b> عدد الطبقات التي تديرها أنت: <span class="en">9 → 5 → 2 → 0</span> (On-site → IaaS → PaaS → SaaS)</div>
+    </div>
+    <div class="blk l4b"><h3>هرم الأمثلة</h3>
+      <ul>
+        <li><span class="en">SaaS</span>: <span class="en">pre-built industry apps</span>: business process، collaboration، CRM/ERP/HR</li>
+        <li><span class="en">PaaS</span>: <span class="en">composable services for rapid app dev</span>: middleware، app runtime، Java runtime، database، dev stack</li>
+        <li><span class="en">IaaS</span>: <span class="en">compute، storage، networking on-demand</span>: servers، networking، data center fabric، storage</li>
+      </ul>
+    </div>
+    <div class="blk l4b"><h3>متى تختار كل نموذج؟ <span class="cnt">3×3</span></h3>
+      <p><b>IaaS</b>: <span class="en">OS-level control / custom networking · legacy migration without major refactor · specialized workloads (HPC، custom middleware)</span></p>
+      <p><b>PaaS</b>: <span class="en">rapid development &amp; simplified ops · focus on code over infra · microservices with managed backing services</span></p>
+      <p><b>SaaS</b>: <span class="en">standard business functions (no custom dev) · fast onboarding، minimal IT overhead · collaboration، communication، office apps</span></p>
+    </div>
+    <div class="blk l4b"><h3>التكلفة و <span class="en">Lock-in</span></h3>
+      <ul>
+        <li><span class="en">IaaS</span>: تكاليف متوقّعة، وجهد ترحيل متوسط</li>
+        <li><span class="en">PaaS</span>: تسليم أسرع، واعتماد أعلى على المنصة</li>
+        <li><span class="en">SaaS</span>: اقتصاد اشتراكات، و<span class="en">limited portability</span></li>
+      </ul>
+    </div>
+    <div class="blk l4b"><h3><span class="en">Decision Flow</span></h3>
+      <p><b>قيّم (4)</b>: <span class="en">required control، development velocity، compliance constraints، team skills</span></p>
+      <p><b>أوصِ</b>: <span class="en">SaaS</span> للوظائف القياسية، و<span class="en">PaaS</span> للتطوير السريع، و<span class="en">IaaS</span> للتحكم الكامل أو الترحيل المعقّد</p>
+      <p><b>دائمًا</b>: <span class="en">integration/APIs + exit strategy</span></p>
+    </div>
+    <div class="blk l4b"><h3>مثال ترحيل تطبيق ويب <span class="cnt">3</span></h3>
+      <ul>
+        <li>A: <span class="en">Lift-and-shift → IaaS</span>: سريع وتغيير قليل في الكود</li>
+        <li>B: <span class="en">Replatform → PaaS</span>: تغيير متوسط وعمليات أقل</li>
+        <li>C: <span class="en">Adopt SaaS</span>: استبدال إذا توافقت الميزات</li>
+      </ul>
+    </div>
+    <div class="blk l4b"><h3>الأمان والمراقبة لكل نموذج</h3>
+      <table class="mini">
+        <thead><tr><th></th><th>الأمان</th><th>المراقبة</th></tr></thead>
+        <tbody>
+          <tr><th>IaaS</th><td>secure OS، patching، network controls</td><td>full-stack (OS، network، apps)</td></tr>
+          <tr><th>PaaS</th><td>secure app code، platform settings، identity integration</td><td>platform + app metrics، ضجيج أقل</td></tr>
+          <tr><th>SaaS</th><td>data governance، user provisioning، vendor SLAs</td><td>usage analytics، integration health</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="blk l4b"><h3>السيناريوهات ← الإجابة</h3>
+      <ul>
+        <li>تطبيق صحي منظَّم ← <span class="en">Private / Hybrid + strong IAM</span></li>
+        <li>موقع تسويقي فيه ذروات ← <span class="en">Public IaaS/PaaS + CDN</span></li>
+        <li>بريد لكل الشركة ← <span class="en">SaaS</span></li>
+        <li>متجر إلكتروني ناشئ ← <span class="en">Public + managed DB + CDN + backup/archive</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===================== CROSS-LECTURE ===================== -->
+  <div class="lec-band" style="--bc:var(--exam)"><span class="n">★</span><h2>أهم المقارنات <span class="en">Key Comparisons</span></h2></div>
+  <div class="cs-grid">
+    <div class="blk xb"><h3><span class="en">CAPEX vs OPEX</span></h3>
+      <p><span class="en">CAPEX</span>: إنفاق رأسمالي مقدّم (شراء أجهزة ومركز بيانات). يغلب على Private والـ on-site.</p>
+      <p><span class="en">OPEX</span>: إنفاق تشغيلي حسب الاستخدام. هذا هو نموذج السحابة العامة (<span class="en">pay-as-you-go</span>).</p>
+    </div>
+    <div class="blk xb"><h3><span class="en">VM vs Container</span></h3>
+      <p>VM: نظام تشغيل كامل، عزل أقوى، أثقل وأبطأ إقلاعًا. Container: يتشارك الـ kernel، أخف وأسرع وأكثف، وعزل أضعف. وتنسيقها عبر Kubernetes.</p>
+    </div>
+    <div class="blk xb"><h3><span class="en">Security Group vs NACL</span></h3>
+      <p>SG: <strong>stateful</strong>، يتذكّر الاتصال فيُسمح بالرد تلقائيًا. NACL: <strong>stateless</strong>، يجب السماح بالدخول والخروج صراحةً.</p>
+    </div>
+    <div class="blk xb"><h3><span class="en">Replication vs Federation</span></h3>
+      <p>Replication: <strong>ينسخ</strong> البيانات إلى عدة مواقع (توفّر). Federation: <strong>لا ينسخ</strong>، ويعرض بيانات من عدة مصادر في واجهة موحّدة.</p>
+    </div>
+    <div class="blk xb"><h3><span class="en">Hybrid vs Multi-Cloud</span></h3>
+      <p>Hybrid: خاصة + عامة مع تنسيق. Multi: عدة <strong>عامّة</strong> من مزوّدين مختلفين لتجنّب الـ lock-in.</p>
+    </div>
+    <div class="blk xb"><h3><span class="en">Provider vs Customer</span></h3>
+      <p>المزوّد يتولى دائمًا المادي والـ hypervisor. العميل يتولى دائمًا البيانات والإعداد و<span class="en">IAM</span>، ومعظم <span class="en">misconfigs</span> منه. كلما صعدت (IaaS ← PaaS ← SaaS) قلّت مسؤوليتك.</p>
+    </div>
+    <div class="blk xb"><h3>الطبقات <span class="cnt">4</span> vs المكوّنات <span class="cnt">5</span></h3>
+      <p>Layers: User، Network، Management، Hardware. Components: Application، Platform، Virtualized Infra، Virtualization، Physical HW.</p>
+    </div>
+    <div class="blk xb"><h3>نماذج الترحيل ← نماذج الخدمة</h3>
+      <p>Rehost ← IaaS · Replatform/Refactor ← PaaS · Replace ← SaaS (وRearchitect ← cloud-native)</p>
+    </div>
+    <div class="blk xb"><h3><span class="en">Edge vs Cloud Burst</span> · <span class="en">API Gateway vs Message Bus</span></h3>
+      <p>Edge: قرب المصدر لتقليل latency. Burst: تمدد مؤقت عند الامتلاء. Gateway: مدخل مركزي متزامن (وصول، أمان، توجيه). Bus: رسائل غير متزامنة event-driven.</p>
+    </div>
+    <div class="blk xb"><h3>قوائم الأعداد للحفظ</h3>
+      <p>5 خصائص · 4+1 نماذج نشر · 3 نماذج خدمة · 4 طبقات · 5 مكوّنات · 4 معايير اختيار · 3 اعتبارات Hybrid · 3 ترحيل · 3 أزواج تكامل · 5 CI/CD · 5 دورة مفاتيح · 4 IaC · 4 امتثال · 5 misconfigs · 4 مخاطر + 4 تخفيف · 9 طبقات مسؤولية</p>
+    </div>
+  </div>
+</div>
+<footer class="site-foot">ورقة مراجعة مادة <span class="en plain">Cloud Computing</span>: المحاضرات ⁦1+2⁩ و3 و4.</footer>
+</body>
+</html>
