@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بنك أسئلة Cloud Computing — 90 سؤالًا بأسلوب الدكتورة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif;
+  --font-en:"IBM Plex Sans",system-ui,sans-serif;
+  --font-paper:"IBM Plex Serif",Georgia,serif;
+  --bg:#eef0f5; --surface:#fff; --surface-2:#f4f6fa; --paper:#fffdf8;
+  --ink:#18202f; --ink-2:#44506a; --ink-3:#6b7690; --line:#dde2ee; --rule:#c9ccd4;
+  --l1:#2563eb; --l3:#0d9488; --l4:#7c3aed; --acc:#0f766e;
+  --ok:#15803d; --ok-bg:#e8f6ed; --bad:#b91c1c; --bad-bg:#fdecec; --warn:#b45309; --warn-bg:#fff4e0;
+  --radius:14px; --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+}
+[data-theme="dark"]{
+  --bg:#0f1420; --surface:#161d2c; --surface-2:#1c2538; --paper:#1a2131;
+  --ink:#e8ecf5; --ink-2:#b9c2d6; --ink-3:#8b96ae; --line:#2a3550; --rule:#36415c;
+  --ok:#4ade80; --ok-bg:#12301f; --bad:#f87171; --bad-bg:#3a1717; --warn:#fbbf24; --warn-bg:#35280f;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);font-size:17px;line-height:1.75;color:var(--ink);background:var(--bg)}
+a{color:inherit} button{font:inherit;cursor:pointer}
+.en{font-family:var(--font-en)}
+bdi.ltr{direction:ltr;unicode-bidi:isolate}
+
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .bar{max-width:1000px;margin:auto;display:flex;align-items:center;gap:.7rem;padding:.55rem 1rem;flex-wrap:wrap}
+.brand{font-weight:700;display:flex;gap:.5rem;align-items:center;text-decoration:none;white-space:nowrap}
+.brand .logo{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--l1),var(--l4));color:#fff;font-family:var(--font-en);font-size:.8rem;font-weight:700}
+.tabs{display:flex;gap:.3rem;flex-wrap:wrap;margin-inline-start:auto}
+.tab{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);padding:.3rem .8rem;border-radius:999px;font-size:.9rem;font-weight:500}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.tab .dot{display:inline-block;width:.55em;height:.55em;border-radius:50%;margin-inline-end:.35em;vertical-align:middle}
+.icon-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:10px;padding:.25rem .6rem}
+.home-link{font-size:.88rem;color:var(--ink-3);text-decoration:none}
+
+main{max-width:1000px;margin:auto;padding:1.3rem 1rem 5rem}
+.panel{display:none}.panel.active{display:block}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.4rem;box-shadow:var(--shadow);margin-bottom:1rem}
+.hero h1{margin:0 0 .3rem;font-size:1.5rem;line-height:1.4}
+.hero p{margin:.3rem 0;color:var(--ink-2)}
+.scope{border-inline-start:4px solid var(--warn);background:var(--warn-bg);border-radius:10px;padding:.7rem 1rem;margin:.8rem 0;font-size:.95rem}
+.scope b{color:var(--warn)}
+.grid{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem;box-shadow:var(--shadow)}
+.lec-card{border-top:5px solid var(--c);cursor:pointer}
+.lec-card .big{font-family:var(--font-en);font-size:1.9rem;font-weight:700;color:var(--c);line-height:1.1}
+.lec-card h3{margin:.3rem 0 .2rem;font-size:1.05rem}
+.lec-card p{margin:0;color:var(--ink-2);font-size:.92rem}
+.bar-wrap{height:6px;background:var(--surface-2);border-radius:99px;margin-top:.6rem;overflow:hidden}
+.bar-fill{height:100%;background:var(--c);border-radius:99px;width:0}
+.mini{font-size:.82rem;color:var(--ink-3);margin-top:.25rem}
+h2.sec{font-size:1.2rem;margin:1.6rem 0 .7rem;display:flex;align-items:center;gap:.5rem}
+h2.sec::before{content:"";width:6px;height:1.15em;border-radius:3px;background:var(--acc)}
+table.t{width:100%;border-collapse:collapse;font-size:.93rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.t th,.t td{padding:.5rem .7rem;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.t th{background:var(--surface-2);color:var(--ink-2);font-weight:600}
+.t tr:last-child td{border-bottom:0}
+
+/* toolbar + filters */
+.toolbar{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;margin:.2rem 0 1rem}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:.25rem .8rem;font-size:.88rem}
+.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:.42rem .95rem;font-weight:500}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+.stat{margin-inline-start:auto;font-weight:600;font-size:.92rem;color:var(--ink-2)}
+.stat .en{color:var(--ink);font-weight:700}
+
+/* question cards */
+.q{background:var(--paper);border:1px solid var(--rule);border-radius:10px;margin:.7rem 0;padding:.75rem 1rem .85rem;box-shadow:var(--shadow)}
+.q-head{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-bottom:.35rem}
+.q-no{font-family:var(--font-en);font-weight:700;color:var(--ink-3);font-size:.9rem}
+.badge{font-size:.75rem;padding:.05rem .55rem;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);font-weight:500}
+.badge.slide{font-family:var(--font-en);direction:ltr;unicode-bidi:isolate}
+.badge.done-ok{background:var(--ok-bg);color:var(--ok);border-color:transparent}
+.badge.done-bad{background:var(--bad-bg);color:var(--bad);border-color:transparent}
+.stem{direction:ltr;text-align:start;font-family:var(--font-paper);font-size:1.03rem;line-height:1.6;unicode-bidi:isolate}
+.choices{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.45rem;direction:ltr}
+.choices.col{flex-direction:column}
+.choice{display:flex;align-items:center;gap:.5rem;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:.22rem .7rem;font-family:var(--font-en);font-size:.95rem;cursor:pointer;width:fit-content;min-width:8rem}
+.choice input{accent-color:var(--acc);margin:0}
+.choice:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--surface))}
+.choice.right{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.choice.wrong{border-color:var(--bad);text-decoration:line-through}
+.fill-in{font-family:var(--font-en);font-size:1rem;border:0;border-bottom:2px dashed var(--ink-3);background:transparent;color:var(--ink);padding:0 .3rem;width:11rem;text-align:center}
+.fill-in:focus{outline:none;border-bottom-color:var(--acc)}
+textarea.essay{width:100%;min-height:7.5rem;margin-top:.5rem;border:1px solid var(--line);border-radius:8px;padding:.55rem .75rem;font-family:var(--font-en);font-size:.97rem;line-height:1.6;background:var(--surface);color:var(--ink);direction:ltr;resize:vertical}
+.q-actions{display:flex;gap:.4rem;margin-top:.55rem;flex-wrap:wrap}
+.q-actions .btn{padding:.25rem .8rem;font-size:.88rem}
+.fb{display:none;margin-top:.55rem;border-top:1px dashed var(--line);padding-top:.5rem;font-size:.93rem;color:var(--ink-2)}
+.q.checked .fb,.show-all .fb{display:block}
+.q.ok{background:color-mix(in srgb,var(--ok-bg) 70%,var(--paper))}
+.q.bad{background:color-mix(in srgb,var(--bad-bg) 70%,var(--paper))}
+.verdict{font-weight:700}
+.q.ok .verdict{color:var(--ok)} .q.bad .verdict{color:var(--bad)}
+.ans{font-family:var(--font-en);font-weight:700;color:var(--ink);direction:ltr;unicode-bidi:isolate}
+.model{direction:ltr;text-align:start;font-family:var(--font-en);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.55rem .8rem;margin:.4rem 0;line-height:1.65;color:var(--ink);unicode-bidi:isolate}
+.keys{list-style:none;padding:0;margin:.3rem 0}
+.keys li{display:flex;gap:.5rem;align-items:flex-start;padding:.15rem 0}
+.keys input{margin-top:.45rem;accent-color:var(--ok)}
+.keys .pts{margin-inline-start:auto;font-family:var(--font-en);color:var(--ink-3);font-weight:700}
+
+/* paper (random exam) */
+.paper{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:1.1rem 1.2rem 1.4rem;box-shadow:var(--shadow)}
+.p-head{text-align:center;border:1px solid var(--rule);padding:.6rem;line-height:1.6;font-size:.92rem}
+.p-head b{display:block;font-size:1rem}
+.p-instr{text-align:center;font-weight:700;font-size:.92rem;margin:.6rem 0}
+.p-sec{border:1px solid var(--rule);border-top:0;padding:.6rem .9rem}
+.p-sec:first-of-type{border-top:1px solid var(--rule)}
+.p-sec h4{direction:ltr;text-align:start;font-family:var(--font-en);margin:.1rem 0 .3rem;text-decoration:underline;display:flex;justify-content:space-between}
+.p-sec .q{box-shadow:none;border-color:var(--line)}
+.score{font-weight:700;padding:.35rem 1rem;border-radius:10px;background:var(--ink);color:var(--surface);display:none}
+.score.show{display:inline-block}
+.timer{font-family:var(--font-en);font-weight:700;padding:.3rem .8rem;border-radius:10px;background:var(--surface);border:1px solid var(--line);direction:ltr;unicode-bidi:isolate}
+.lec-picks{display:flex;gap:.4rem;flex-wrap:wrap}
+
+@media (max-width:640px){ .choice{min-width:0} .fill-in{width:8.5rem} .stat{margin-inline-start:0;width:100%} }
+@media print{
+  .top,.toolbar,.q-actions,.no-print{display:none!important}
+  body{background:#fff;font-size:13px} main{padding:0}
+  .panel{display:none!important}.panel.active{display:block!important}
+  .q{box-shadow:none;break-inside:avoid;margin:.4rem 0}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#home"><span class="logo">90</span><span>بنك أسئلة <span class="en" style="font-weight:500;color:var(--ink-3)">Cloud Computing</span></span></a>
+    <nav class="tabs" id="tabs"></nav>
+    <button class="icon-btn" id="themeBtn" title="الوضع الليلي">◐</button>
+    <a class="home-link" href="../index.html">موقع المذاكرة</a>
+  </div>
+</header>
+<main id="main"></main>
+
+<script>
+/* =====================================================================
+   بنك الأسئلة — 30 سؤالًا لكل محاضرة بأسلوب الدكتورة رؤى البناء
+   لكل محاضرة: 8 صح/خطأ · 8 اختيار · 8 أكمل الفراغ · 6 مقالي
+   النطاق: المحاضرة 1+2 كاملة · المحاضرة 3 كاملة · المحاضرة 4 الشرائح 1–15 فقط
+   t: tf | mcq | fill | essay   ·  sl: رقم الشريحة في ملف PDF
+   ===================================================================== */
+const L12="⁦1+2⁩";
+const LECS=[
+{id:"l1",name:"المحاضرة "+L12,short:L12,color:"var(--l1)",file:"Lec 1+2",link:"../lec1-2.html",
+ desc:"التعريف، والخصائص، ونماذج النشر والخدمة، والمسؤولية الأمنية، والتكلفة، والـ VMs والحاويات، والشبكات، وIAM، والأسرار، وIaC، والتخزين، وSIEM، وأخطاء الإعداد، والامتثال، وCI/CD.",
+ qs:[
+ {t:"tf",sl:3,q:"Cloud computing provides on-demand network access to shared configurable computing resources that can be provisioned and released rapidly.",a:true,w:"التعريف العملي في الشريحة حرفيًا. ويُشبَّه بنموذج المرافق (utility/energy model): تدفع حسب الاستخدام."},
+ {t:"tf",sl:4,q:"Measured service ensures cost-effectiveness with unlimited flexibility.",a:false,w:"في رسم المصفوفة: Measured service ensures cost-effectiveness with <b>limited</b> flexibility. الذي يجمع المرونة والتكلفة الفعّالة هو Scalable."},
+ {t:"tf",sl:4,q:"On-demand resources offer flexibility but may not be cost-effective.",a:true,w:"جملة من نوع «ميزة… but… عيب»، والدكتورة تحب هذا النمط. سعر الساعة عند الطلب أعلى، والموارد المنسية تستمر في الاستهلاك."},
+ {t:"tf",sl:6,q:"In a public cloud, the infrastructure is dedicated to a single organization.",a:false,w:"Public: provider-owned <b>shared</b> infra. أما المخصّصة لمؤسسة واحدة (dedicated infra) فهي Private."},
+ {t:"tf",sl:8,q:"Responsibility shifts from the provider to the customer as you move up from IaaS to SaaS.",a:false,w:"مقلوبة. الصحيح: Responsibility shifts from <b>customer to provider</b> as you move up."},
+ {t:"tf",sl:13,q:"Each virtual machine runs a full operating system, while containers share the host kernel.",a:true,w:"VMs: full OS per instance. Containers: share kernel, faster start, higher density."},
+ {t:"tf",sl:15,q:"Security groups are stateful, while network ACLs (NACLs) are stateless.",a:true,w:"هذه هي الصيغة الصحيحة. توقّع أن تأتي في الاختبار مقلوبة لتكون False."},
+ {t:"tf",sl:21,q:"Security logs are forwarded to a SIEM mainly to reduce storage costs.",a:false,w:"الهدف: detection and forensic readiness، أي اكتشاف الهجمات والجاهزية للتحقيق الجنائي الرقمي، وليس توفير التخزين."},
+ {t:"mcq",sl:5,q:"Which essential characteristic allows users to provision computing resources by themselves without human interaction with the provider?",o:["Resource pooling","On-demand self-service","Measured service","Broad network access"],a:1,w:"On-demand self-service: المستخدم يطلب الموارد ويديرها بنفسه. Measured = الفوترة، وPooling = المشاركة، وBroad = الوصول من أي جهاز."},
+ {t:"mcq",sl:4,q:"In the cloud characteristics matrix, which option combines flexibility with cost-effectiveness?",o:["Traditional Infrastructure","On-Demand Resources","Scalable","Measured Service"],a:2,w:"Scalable resources enhance cost-effectiveness through flexibility. وTraditional Infrastructure هو الربع الأسوأ."},
+ {t:"mcq",sl:10,q:"A company is surprised by high charges for transferring data out of its cloud provider. Which hidden cost is this?",o:["CAPEX","Egress charges","Ingress charges","Licensing fees"],a:1,w:"Egress = إخراج البيانات من السحابة، وهو مدفوع وتكلفة مخفية. الإدخال (Ingress) مجاني غالبًا."},
+ {t:"mcq",sl:11,q:"A team forgets to delete test servers after a project ends. Which early risk does this represent?",o:["Vendor lock-in","Cost surprises (idle resources)","Data residency","Kernel sharing"],a:1,w:"Common risks: cost surprises (egress/idle). العلاج: governance وtagging وIaC وtraining."},
+ {t:"mcq",sl:13,q:"Which technology orchestrates containers at scale?",o:["Hypervisor","Kubernetes","NAT gateway","SIEM"],a:1,w:"Kubernetes orchestrates containers at scale. أما الـ Hypervisor فيشغّل الـ VMs."},
+ {t:"mcq",sl:17,q:"Where should application secrets such as API keys and database passwords be stored?",o:["Inside the source code","In a public repository","In a secrets manager / KMS / HSM","In a shared spreadsheet"],a:2,w:"Don't store secrets in code or repos. استخدم secrets manager أو KMS أو HSM، وأتمت التدوير (rotation) ومراجعة الوصول."},
+ {t:"mcq",sl:19,q:"Several servers need to access the same shared folder at the same time. Which storage type is the best fit?",o:["Object (S3)","Block (EBS)","File (NFS)","Cache"],a:2,w:"File (NFS) for shared mounts. Object للـ blobs، وBlock للأقراص، وmanaged DBs للبيانات المهيكلة."},
+ {t:"mcq",sl:16,q:"Which practice most directly protects privileged accounts from stolen passwords?",o:["Enabling MFA","Using long-lived credentials","Making storage public","Disabling access auditing"],a:0,w:"Enable MFA for privileged accounts. ومعه least privilege وroles وshort-lived credentials."},
+ {t:"fill",sl:5,q:"The five essential characteristics are on-demand self-service, broad network access, resource pooling, rapid elasticity, and ____.",a:["measured service","measured"],s:"measured service",w:"الخامسة: Measured service (metering/billing)."},
+ {t:"fill",sl:10,q:"Cloud adoption moves spending from CAPEX to the ____ model.",a:["opex","operational expenditure","operating expenditure"],s:"OPEX",w:"Benefits: rapid provisioning, OPEX model, global scale, managed services."},
+ {t:"fill",sl:11,q:"Cloud risks are mitigated with governance, tagging, ____, and training.",a:["iac","infrastructure as code"],s:"IaC (Infrastructure as Code)",w:"Mitigate with governance, tagging, IaC, training."},
+ {t:"fill",sl:16,q:"The main IAM elements are users, groups, roles, and ____.",a:["policies","policy"],s:"policies",w:"IAM elements: users, groups, roles, policies."},
+ {t:"fill",sl:16,q:"Following least privilege, prefer roles and ____ credentials.",a:["short-lived","short lived","shortlived","temporary"],s:"short-lived",w:"Prefer roles & short-lived credentials; enable MFA for privileged accounts."},
+ {t:"fill",sl:18,q:"In IaC security, policy gates are implemented in the ____ pipeline.",a:["ci","ci/cd","ci cd","continuous integration"],s:"CI",w:"مراحل الرسم: Vulnerable Infrastructure ← Code Analysis ← Policy Enforcement (policy gates in CI) ← Secure Infrastructure."},
+ {t:"fill",sl:24,q:"CI/CD pipeline security sequence: Build → Scan → Sign → ____ → Runtime Enforcement.",a:["push"],s:"Push",w:"Build ← Scan ← Sign ← Push ← Runtime Enforcement."},
+ {t:"fill",sl:23,q:"When mapping regulations to architecture, involve ____ early for medical/financial projects.",a:["legal","legal team","lawyers"],s:"legal",w:"Identify regulatory constraints, maintain audit trails, and involve legal early."},
+ {t:"essay",sl:"3, 5",q:"Define cloud computing and explain its five essential characteristics.",
+  m:"Cloud computing is on-demand network access to shared configurable computing resources (servers, storage, apps) that can be provisioned and released rapidly, following a pay-for-use utility model. Its five essential characteristics are: (1) on-demand self-service — users provision resources themselves; (2) broad network access — services are accessible over standard networks from any device; (3) resource pooling — resources are shared across users and applications; (4) rapid elasticity — resources scale up and down quickly; (5) measured service — usage is metered for billing.",
+  k:[["تعريف السحابة بكلمات الشريحة (on-demand, shared, provisioned and released rapidly)",.75],["on-demand self-service وbroad network access مع شرح",.75],["resource pooling وrapid elasticity مع شرح",.75],["measured service (metering/billing)، والإشارة إلى نموذج pay-for-use",.75]]},
+ {t:"essay",sl:"8, 9",q:"Explain the difference between provider and customer security responsibilities in the cloud.",
+  m:"The provider secures the physical facilities, the hypervisor and the global infrastructure. The customer is responsible for the OS, applications, data, configuration and IAM, depending on the service model. Responsibility shifts from customer to provider as we move up from IaaS to PaaS to SaaS. Most misconfigurations are customer-side, so customers must manage access and settings carefully.",
+  k:[["مسؤوليات المزوّد: physical facilities وhypervisor وglobal infra",.75],["مسؤوليات العميل: OS وapps وdata وconfig وIAM",.75],["أنها تتغيّر حسب نموذج الخدمة (shifts as you move up)",.75],["أن أخطاء الإعداد غالبًا customer-side",.75]]},
+ {t:"essay",sl:"10, 12",q:"Compare CAPEX and OPEX, and explain the hidden costs of cloud adoption.",
+  m:"CAPEX (capital expenditure) is a large upfront payment to buy assets such as servers and data centers. OPEX (operational expenditure) is a recurring pay-as-you-go cost; cloud adoption moves spending from CAPEX to OPEX. Hidden costs include egress charges (moving data out of the provider) and idle or long-lived test resources that keep running. They are mitigated with governance and tagging.",
+  k:[["تعريف CAPEX (دفع مقدّم لشراء أصول)",.75],["تعريف OPEX (دفع دوري حسب الاستخدام) وأن السحابة تنقلنا إليه",.75],["التكاليف المخفية: egress وidle/long-lived test resources",.75],["العلاج: governance وtagging",.75]]},
+ {t:"essay",sl:15,q:"Explain the difference between security groups and network ACLs, and how segmentation limits the blast radius.",
+  m:"Security groups are stateful: return traffic for an allowed request is automatically allowed, and they protect instances. Network ACLs are stateless: inbound and outbound rules are evaluated separately, and they work at the subnet level. Virtual networks are built from subnets (public/private), routing tables, IGW/NAT, security groups and NACLs. Segmentation divides the network so that if one part is compromised, the damage (blast radius) stays limited.",
+  k:[["Security groups = stateful",.75],["NACLs = stateless",.75],["مكوّنات الشبكة: subnets (public/private) وrouting tables وIGW/NAT",.75],["segmentation تحصر أثر الاختراق (limit blast radius)",.75]]},
+ {t:"essay",sl:18,q:"Explain what Infrastructure as Code (IaC) is and how it improves cloud security.",
+  m:"IaC means defining servers, networks and storage in code files instead of creating them manually. Configurations become repeatable, reviewable and testable. Security improves because the code goes through code analysis to detect anti-patterns and through policy enforcement (policy gates in CI) before deployment. This turns vulnerable infrastructure into secure, compliant infrastructure.",
+  k:[["تعريف IaC (البنية في ملفات كود بدل الإعداد اليدوي)",.75],["الفائدة: قابلة للتكرار والمراجعة",.75],["Code Analysis لاكتشاف الـ anti-patterns",.75],["Policy gates in CI ← Secure Infrastructure",.75]]},
+ {t:"essay",sl:22,q:"Describe the top cloud misconfiguration issues and their impact.",
+  m:"Frequent mistakes are public storage buckets, overly broad IAM policies, exposed management ports, missing encryption, and misrouted network ACLs. Each one can lead to data exfiltration or lateral movement by attackers. They are prevented with least privilege, encryption with proper key management, security groups and private subnets, and IaC policy checks.",
+  k:[["public storage buckets وoverly broad IAM",.75],["exposed management ports وmissing encryption وmisrouted ACLs",.75],["الأثر: data exfiltration وlateral movement",.75],["علاج واحد على الأقل (least privilege / encryption / IaC)",.75]]}
+ ]},
+{id:"l3",name:"المحاضرة 3",short:"3",color:"var(--l3)",file:"Lec 3",link:"../lec3.html",
+ desc:"المعمارية (Front/Back End، والطبقات الأربع، والمكوّنات الخمسة)، ونماذج النشر الخمسة وجداول المقارنة، وTCO، والسيادة، والحوكمة، وأنماط التكامل، واستراتيجيات الترحيل.",
+ qs:[
+ {t:"tf",sl:4,q:"The Front End includes the client interfaces, such as a browser or an app, that help users access cloud computing.",a:true,w:"Front End = client interfaces، مثال: Browser أو app. أما Back End فهو Services وManagement وInfrastructure."},
+ {t:"tf",sl:5,q:"The Hardware Resource Layer is a software that acts as an interface between the resources and the user.",a:false,w:"هذا وصف Layer 3 (Cloud Management Layer)، أي الـ cloud OS. أما Layer 4 فهو العتاد الفعلي: servers وstorage وnetwork components."},
+ {t:"tf",sl:6,q:"In the components of cloud computing architecture, the platform lies between the infrastructure and the application.",a:true,w:"Platform: responsible for the execution of the application. This platform is between the infrastructure and the application."},
+ {t:"tf",sl:7,q:"A deployment model determines control, isolation, and operational responsibility.",a:true,w:"تعريف نموذج النشر: where and how cloud resources are provisioned and who manages them. وهو يحدّد control وisolation وoperational responsibility."},
+ {t:"tf",sl:11,q:"Public cloud requires high CAPEX but offers full control over the infrastructure.",a:false,w:"العكس: Public pros: elasticity و<b>low CAPEX</b>. وcons: <b>less control</b>."},
+ {t:"tf",sl:12,q:"A private cloud can be on-premises or hosted by a vendor as a single-tenant environment.",a:true,w:"Private: dedicated resources for a single organization; can be on-premises or hosted by a vendor (single-tenant)."},
+ {t:"tf",sl:17,q:"Multi-cloud lowers integration cost and improves visibility across environments.",a:false,w:"Multi-cloud cons: operational complexity، و<b>higher integration cost</b>، و<b>fragmented visibility</b>."},
+ {t:"tf",sl:20,q:"Data transfer and egress charges should be included when estimating the Total Cost of Ownership.",a:true,w:"TCO: direct (compute, storage, network)، وindirect (staff, training, migration, integration)، وdata transfer & egress charges."},
+ {t:"mcq",sl:5,q:"Which layer of cloud architecture allows users to connect to the cloud, primarily through the Internet in a public cloud or a LAN in a private cloud?",o:["User/Client Layer","Network Layer","Cloud Management Layer","Hardware Resource Layer"],a:1,w:"Layer 2 (Network Layer). والفرق: Internet للعامة وLAN للخاصة."},
+ {t:"mcq",sl:6,q:"Which component is the process of making isolated logical components over the existing physical resources?",o:["Application","Platform","Virtualization","Physical hardware"],a:2,w:"Virtualization: making logical components of resources over the existing physical resources; they are isolated and independent."},
+ {t:"mcq",sl:9,q:"Which of the following is NOT one of the primary criteria for choosing a deployment model?",o:["Data sensitivity and compliance needs","Expected load pattern and scalability needs","Cost model preference (CAPEX vs OPEX)","The programming language of the application"],a:3,w:"المعايير الأربعة: data sensitivity & compliance، وload pattern & scalability، وcost model (CAPEX vs OPEX)، وoperational capabilities & vendor strategy."},
+ {t:"mcq",sl:14,q:"A company wants to keep sensitive data on-premises while bursting to the public cloud during peak demand. Which deployment model fits best?",o:["Public cloud","Private cloud","Hybrid cloud","Community cloud"],a:2,w:"Hybrid: combination of private and public with orchestration; keep sensitive data on-prem, burst to public for scale."},
+ {t:"mcq",sl:24,q:"A company wants to redesign its application to fully leverage cloud capabilities. Which migration strategy is this?",o:["Rehost","Refactor","Rearchitect","Lift and shift"],a:2,w:"Rearchitect / Replace: redesign the app to fully leverage the cloud. له أكبر فائدة طويلة المدى لكنه يحتاج وقتًا وموارد أكثر."},
+ {t:"mcq",sl:18,q:"Several universities with shared goals want to share infrastructure costs under joint governance. Which model fits best?",o:["Multi-cloud","Community cloud","Public cloud","Private cloud"],a:1,w:"Community: shared by organizations within a specific community or sector. مناسبة لشبكات الرعاية الصحية والتحالفات الحكومية والمؤسسات التعليمية."},
+ {t:"mcq",sl:21,q:"Legal constraints on where data may be stored, and their impact on cross-border data flows, are discussed under:",o:["Data Residency & Sovereignty","Cloud Burst","Data Federation","Edge Processing"],a:0,w:"Data Residency & Sovereignty: Legal/regulatory constraints on where data may reside; impact on deployment choice and cross-border flows."},
+ {t:"mcq",sl:23,q:"An IoT company wants to analyze sensor data near the source to reduce latency and bandwidth usage. Which pattern fits?",o:["Cloud Burst","API Gateway","Edge Processing","Data Replication"],a:2,w:"Edge Processing: performs data analysis near the source (e.g., IoT devices) to reduce latency and bandwidth usage."},
+ {t:"fill",sl:5,q:"The Cloud Management Layer provides resource management, optimization, and internal cloud ____.",a:["governance"],s:"governance",w:"Layer 3: resource management (scheduling, provisioning)، وoptimization (server consolidation)، وinternal cloud governance."},
+ {t:"fill",sl:6,q:"The lowest component of cloud architecture is the ____ hardware, provided by server and storage units.",a:["physical"],s:"physical",w:"المكوّنات الخمسة من الأعلى: Application ← Platform ← Virtualized Infrastructure ← Virtualization ← Physical hardware."},
+ {t:"fill",sl:10,q:"Public cloud is on-demand, ____, and pay-as-you-go.",a:["multi-tenant","multitenant","multi tenant"],s:"multi-tenant",w:"Public: resources owned and operated by third-party providers; on-demand, multi-tenant, pay-as-you-go."},
+ {t:"fill",sl:15,q:"Hybrid cloud key considerations include data gravity and ____ strategy.",a:["replication"],s:"replication",w:"Hybrid considerations: data gravity & replication strategy، وconnectivity (VPN, Direct Connect)، وunified monitoring and identity."},
+ {t:"fill",sl:16,q:"The intent of multi-cloud is to avoid vendor lock-in and leverage ____ services.",a:["best-of-breed","best of breed","bestofbreed"],s:"best-of-breed",w:"Multi-Cloud intent: avoid vendor lock-in, leverage best-of-breed services."},
+ {t:"fill",sl:20,q:"Indirect TCO costs include staff, training, ____, and integration.",a:["migration"],s:"migration",w:"Direct: compute, storage, network. Indirect: staff, training, migration, integration."},
+ {t:"fill",sl:22,q:"Security & governance implications include identity ____, encryption, and key management.",a:["federation"],s:"federation",w:"Centralized vs distributed controls، وidentity federation, encryption, key management، وauditability & compliance reporting."},
+ {t:"fill",sl:24,q:"The Rehost migration strategy is also known as ____.",a:["lift and shift","lift-and-shift","lift & shift"],s:"lift and shift",w:"Rehost (Lift and Shift): move apps without modifying architecture; fastest and simplest; ideal for legacy systems."},
+ {t:"essay",sl:5,q:"Explain the four layers of cloud architecture.",
+  m:"Layer 1, the User/Client Layer, contains all users or clients and is where the user initiates the connection. Layer 2, the Network Layer, allows users to connect to the cloud: the Internet for a public cloud or a LAN for a private cloud. Layer 3, the Cloud Management Layer, is software that acts as an interface between resources and users (cloud OS); it handles scheduling, provisioning, optimization and governance. Layer 4, the Hardware Resource Layer, contains the actual servers, storage and network components.",
+  k:[["Layer 1 User/Client: حيث يبدأ الاتصال",.75],["Layer 2 Network: Internet للعامة وLAN للخاصة",.75],["Layer 3 Cloud Management: cloud OS، وscheduling وprovisioning وgovernance",.75],["Layer 4 Hardware: servers وstorage وnetwork",.75]]},
+ {t:"essay",sl:6,q:"Describe the five components of cloud computing architecture.",
+  m:"(1) Application: the upper layer where applications are executed. (2) Platform: responsible for executing the application; it lies between the infrastructure and the application. (3) Virtualized Infrastructure: the resources over which other components work, providing computational capability. (4) Virtualization: making isolated, independent logical components over the existing physical resources. (5) Physical hardware: provided by server and storage units.",
+  k:[["Application وPlatform (بين البنية والتطبيق)",.75],["Virtualized Infrastructure (القدرة الحسابية)",.75],["Virtualization (مكوّنات منطقية معزولة فوق العتاد)",.75],["Physical hardware (servers وstorage)، مع الترتيب الصحيح",.75]]},
+ {t:"essay",sl:"18, 19",q:"Compare public, private and hybrid cloud in terms of security, cost and scalability.",
+  m:"Public cloud: strong vendor security (encryption, IAM) but limited internal control; low initial cost with pay-as-you-go; extremely high scalability. Private cloud: the highest security with full control over network, encryption, access and data location; high cost due to dedicated infrastructure and maintenance; limited scalability because it requires buying hardware. Hybrid cloud: tailored security per environment but needs careful coordination; moderate cost with flexible budgeting; good scalability by expanding into the public cloud while keeping sensitive data on-premises.",
+  k:[["العامة: أمان المزوّد مع تحكم محدود، وتكلفة منخفضة، وتوسّع عالٍ جدًا",1],["الخاصة: أعلى أمان وتحكم كامل، وتكلفة عالية، وتوسّع محدود",1],["الهجينة: أمان مخصّص يحتاج تنسيقًا، وتكلفة متوسطة، وتوسّع جيد",1]]},
+ {t:"essay",sl:23,q:"Explain the difference between an API Gateway and a Message Bus.",
+  m:"An API Gateway acts as a centralized entry point for services, managing access, security, and routing of requests. A Message Bus enables asynchronous communication between systems and is ideal for event-driven architectures. The difference: the gateway controls how clients reach services (synchronous request entry point), while the message bus lets systems exchange events without waiting for each other.",
+  k:[["API Gateway: centralized entry point",.75],["يدير access وsecurity وrouting",.75],["Message Bus: asynchronous communication",.75],["مناسب لـ event-driven architectures، مع ذكر الفرق صراحة",.75]]},
+ {t:"essay",sl:23,q:"Explain the difference between Edge Processing and Cloud Burst, giving an example of each.",
+  m:"Edge Processing performs data analysis near the source, such as IoT devices, to reduce latency and bandwidth usage; for example, a factory analyzes sensor readings locally. Cloud Burst temporarily expands workloads to the cloud when on-premises resources reach capacity; for example, an online store uses the public cloud during holiday sales. Edge moves processing closer to the data, while Cloud Burst moves extra load out to the cloud.",
+  k:[["Edge: تحليل قرب المصدر لتقليل latency وbandwidth",.75],["مثال Edge (IoT)",.75],["Cloud Burst: توسّع مؤقت إلى السحابة عند امتلاء الموارد الداخلية",.75],["مثال Cloud Burst، والفرق صراحة",.75]]},
+ {t:"essay",sl:24,q:"Compare the three migration strategies: Rehost, Refactor, and Rearchitect/Replace. Which one offers the most long-term benefits?",
+  m:"Rehost (lift and shift) moves applications to the cloud without modifying their architecture; it is the fastest and simplest, ideal for legacy systems. Refactor (replatform) makes minimal changes to optimize the application for the cloud, such as switching databases or using cloud-native services, without redesigning the whole system. Rearchitect/Replace redesigns the application to fully leverage the cloud or replaces it with a cloud-native solution. Rearchitect/Replace offers the most long-term benefits but requires more time and resources.",
+  k:[["Rehost: بدون تعديل، والأسرع، ومناسب للـ legacy",.75],["Refactor: تعديلات بسيطة (تغيير قاعدة البيانات أو cloud-native) بلا إعادة تصميم",.75],["Rearchitect/Replace: إعادة تصميم أو استبدال",.75],["الأكثر فائدة على المدى الطويل هو Rearchitect، مع أنه يحتاج وقتًا وموارد",.75]]}
+ ]},
+{id:"l4",name:"المحاضرة 4 (الشرائح 1–15)",short:"4",color:"var(--l4)",file:"Lec 4",link:"../lec4.html",
+ desc:"تعريف IaaS وPaaS وSaaS، وقدرات كل نموذج، ومن المسؤول، وحالات الاستخدام، والهرم، وجدول المسؤولية (الطبقات التسع). ما بعد الشريحة 15 غير مقرر.",
+ qs:[
+ {t:"tf",sl:4,q:"IaaS provides virtualized compute, storage, and network resources.",a:true,w:"Infrastructure as a Service: virtualized compute, storage, network. والعميل يدير OS وmiddleware وapps."},
+ {t:"tf",sl:6,q:"In IaaS, the provider is responsible for OS maintenance and security patching.",a:false,w:"Customer: OS maintenance, middleware, app deployment, security patching. Provider: physical hardware, hypervisor, basic platform services."},
+ {t:"tf",sl:5,q:"Snapshots, images, and auto scaling groups are typical IaaS capabilities.",a:true,w:"IaaS capabilities: VMs and templates، وblock and object storage، وvirtual networking/subnets/security groups، وsnapshots/images/auto scaling groups."},
+ {t:"tf",sl:10,q:"In PaaS, the customer is responsible for application code, configuration, and data within the app.",a:true,w:"PaaS: Provider = OS, runtime, middleware, platform services. Customer = application code, configuration, data within app."},
+ {t:"tf",sl:9,q:"Auto-scaling based on app metrics is a typical capability of SaaS.",a:false,w:"هذه من قدرات <b>PaaS</b>: managed runtimes، وintegrated CI/CD، وmanaged DBs/caching/message services، وauto-scaling based on app metrics."},
+ {t:"tf",sl:12,q:"SaaS requires heavy technical management from the customer.",a:false,w:"SaaS: <b>minimal</b> technical management for customer; subscription model."},
+ {t:"tf",sl:14,q:"In SaaS, the provider manages the entire stack, while the customer handles usage, configuration, and data management policies.",a:true,w:"نص الشريحة 14 حرفيًا."},
+ {t:"tf",sl:15,q:"According to the responsibility comparison, virtualization is managed by the customer in IaaS.",a:false,w:"في IaaS يدير المزوّد 4 طبقات: Virtualization وServers وStorage وNetworking. ويدير العميل 5: Apps وData وRuntime وMiddleware وO/S."},
+ {t:"mcq",sl:8,q:"Which of the following is an example of PaaS?",o:["Amazon EC2","Google App Engine","Gmail","Azure VMs"],a:1,w:"PaaS: Heroku وGoogle App Engine وAzure App Service. وEC2 وAzure VMs من IaaS، وGmail من SaaS."},
+ {t:"mcq",sl:7,q:"Which of the following is a typical IaaS use case?",o:["Company-wide email","Lift-and-shift migration of legacy apps","CRM subscription","Collaboration tools"],a:1,w:"IaaS use cases: lift-and-shift migrations (legacy apps)، وcustom OS or middleware، وshort-term compute (batch jobs, HPC)."},
+ {t:"mcq",sl:9,q:"Which service model provides managed runtimes (Node, Java, Python, .NET) and integrated CI/CD pipelines?",o:["IaaS","PaaS","SaaS","On-site"],a:1,w:"PaaS typical capabilities."},
+ {t:"mcq",sl:11,q:"A startup prioritizes speed to market and needs to build a mobile backend rapidly. Which service model fits best?",o:["IaaS","PaaS","SaaS","Private cloud"],a:1,w:"PaaS use cases: rapid development for web/mobile backends، وmicroservices، وstartups prioritizing speed to market. ولاحظ المشتّت Private cloud، فهو نموذج نشر وليس نموذج خدمة."},
+ {t:"mcq",sl:12,q:"Which service model offers consumer-facing applications hosted by the provider on a subscription basis?",o:["IaaS","PaaS","SaaS","Community cloud"],a:2,w:"SaaS: consumer-facing applications hosted by provider; minimal management; subscription model."},
+ {t:"mcq",sl:6,q:"In IaaS, who is responsible for the hypervisor?",o:["The customer","The provider","Both equally","The application developer"],a:1,w:"IaaS Provider: physical hardware, hypervisor, basic platform services."},
+ {t:"mcq",sl:15,q:"Out of the nine layers in the responsibility comparison, how many does the customer manage in PaaS?",o:["9","5","2","0"],a:2,w:"9 · 5 · 2 · 0: On-site = 9، IaaS = 5، PaaS = 2 (Applications وData)، SaaS = 0."},
+ {t:"mcq",sl:13,q:"Which of the following is a typical SaaS capability?",o:["Virtual machines and templates","Managed runtimes","User management, roles, and built-in features","Block and object storage options"],a:2,w:"SaaS capabilities: fully managed app & data storage، وuser management/roles/built-in features، وintegration APIs & extensions."},
+ {t:"fill",sl:4,q:"In IaaS, the customer provisions raw resources and manages the OS, ____, and apps.",a:["middleware"],s:"middleware",w:"Provision raw resources; customer manages OS, middleware, apps."},
+ {t:"fill",sl:4,q:"IaaS examples include EC2, Azure VMs, and Google ____ Engine.",a:["compute"],s:"Compute",w:"Examples: EC2, Azure VMs, Google Compute Engine (GCE)."},
+ {t:"fill",sl:7,q:"IaaS is suitable for short-term compute needs such as batch jobs and ____.",a:["hpc","high performance computing","high-performance computing"],s:"HPC",w:"Short-term compute needs (batch jobs, HPC)."},
+ {t:"fill",sl:8,q:"PaaS provides a managed ____ and platform stack.",a:["runtime"],s:"runtime",w:"Platform as a Service: managed runtime and platform stack. Provider manages OS, runtime, middleware; user deploys apps."},
+ {t:"fill",sl:10,q:"In PaaS, the provider manages the OS, runtime, middleware, and platform ____.",a:["services","service"],s:"services",w:"PaaS Responsibility Model: Provider = OS, runtime, middleware, platform services."},
+ {t:"fill",sl:11,q:"PaaS use cases include ____ frameworks with managed services.",a:["microservices","microservice","micro services"],s:"Microservices",w:"PaaS use cases: rapid development, microservices frameworks with managed services, startups."},
+ {t:"fill",sl:12,q:"SaaS examples include Gmail, Salesforce, and Office ____.",a:["365"],s:"365",w:"Examples: Gmail, Salesforce, Office 365."},
+ {t:"fill",sl:14,q:"SaaS use cases include email, CRM, collaboration, and analytics ____.",a:["dashboards","dashboard"],s:"dashboards",w:"Use cases: email, CRM, collaboration, analytics dashboards."},
+ {t:"essay",sl:"4, 8, 12",q:"Define IaaS, PaaS and SaaS precisely, and give one example of each.",
+  m:"IaaS (Infrastructure as a Service) provides virtualized compute, storage and network; the customer provisions raw resources and manages the OS, middleware and apps (e.g., Amazon EC2). PaaS (Platform as a Service) provides a managed runtime and platform stack; the provider manages the OS, runtime and middleware, and the user deploys apps (e.g., Heroku, Google App Engine). SaaS (Software as a Service) provides consumer-facing applications hosted by the provider with minimal technical management on a subscription model (e.g., Gmail, Salesforce, Office 365).",
+  k:[["IaaS: تعريف ومثال",1],["PaaS: تعريف ومثال",1],["SaaS: تعريف ومثال",1]]},
+ {t:"essay",sl:"6, 7",q:"Explain who is responsible for what in IaaS, and describe the typical use cases of IaaS.",
+  m:"In IaaS, the provider is responsible for the physical hardware, the hypervisor and basic platform services. The customer is responsible for OS maintenance, middleware, application deployment and security patching. Typical use cases are lift-and-shift migrations of legacy apps, workloads with custom OS or middleware requirements, and short-term compute needs such as batch jobs and HPC.",
+  k:[["المزوّد: hardware وhypervisor وbasic platform services",.75],["العميل: OS maintenance وmiddleware وapp deployment وpatching",.75],["الاستخدام: lift-and-shift للـ legacy، وcustom OS/middleware",.75],["الاستخدام: short-term compute (batch, HPC)",.75]]},
+ {t:"essay",sl:"6, 7, 10",q:"Explain the fundamental difference between IaaS and PaaS in terms of responsibility. When is IaaS the better choice despite the extra management effort?",
+  m:"In IaaS, the provider manages hardware and the hypervisor, while the customer manages the OS, middleware, runtime, applications and patching. In PaaS, the provider also manages the OS, runtime and middleware, leaving only the application code, configuration and data to the customer. So IaaS gives more control but more work, and PaaS gives less control but faster development. IaaS is better when the application needs a custom OS or middleware, when migrating legacy apps by lift-and-shift, or for short-term compute such as batch jobs and HPC.",
+  k:[["IaaS: العميل يدير من الـ OS فما فوق",.75],["PaaS: المزوّد يدير OS وruntime وmiddleware، والعميل يدير الكود والبيانات",.75],["الفرق: تحكم أكبر مقابل عبء إدارة أكبر",.75],["متى IaaS أفضل: custom OS/middleware، وlegacy lift-and-shift، وbatch/HPC",.75]]},
+ {t:"essay",sl:"10, 14",q:"Explain the functional difference between PaaS and SaaS from the customer's perspective.",
+  m:"In PaaS, the customer receives a managed platform on which it develops and deploys its own application code; it is responsible for the code, configuration and data within the app, while the provider manages the OS, runtime and middleware. In SaaS, the customer receives a ready-made application; the provider manages the entire stack, and the customer only handles usage, configuration and data management policies. PaaS suits building custom apps (e.g., mobile backends), while SaaS suits standard functions such as email and CRM.",
+  k:[["PaaS: العميل يبني وينشر كوده، ومسؤول عن code وconfig وdata",1],["SaaS: تطبيق جاهز، والمزوّد يدير الـ entire stack، والعميل يتولى usage وconfig وpolicies",1],["مثال أو حالة استخدام لكلٍّ منهما",1]]},
+ {t:"essay",sl:15,q:"Using the responsibility comparison, explain how management responsibility shifts from On-site to IaaS, PaaS and SaaS.",
+  m:"There are nine layers: Applications, Data, Runtime, Middleware, O/S, Virtualization, Servers, Storage and Networking. On-site, the customer manages all nine. In IaaS, the provider takes Virtualization, Servers, Storage and Networking, and the customer keeps five layers (Applications to O/S). In PaaS, the provider also manages Runtime, Middleware and O/S, so the customer manages only Applications and Data. In SaaS, the provider manages all nine layers. Responsibility moves from the customer to the provider as we move up.",
+  k:[["ذكر الطبقات التسع",.75],["On-site = 9 وIaaS = 5 (حد الانقسام عند الـ Virtualization)",.75],["PaaS = 2 (Apps وData) وSaaS = 0",.75],["القاعدة: المسؤولية تنتقل إلى المزوّد كلما صعدنا",.75]]},
+ {t:"essay",sl:"9, 11",q:"Describe the typical capabilities of PaaS and give two of its use cases.",
+  m:"PaaS typically offers managed runtimes (Node, Java, Python, .NET), integrated CI/CD pipelines and deployment tooling, managed databases, caching and message services, and auto-scaling based on app metrics. Use cases include rapid development and deployment of web/mobile backends, microservices frameworks with managed services, and startups or teams prioritizing speed to market.",
+  k:[["managed runtimes وCI/CD",.75],["managed databases/caching/message services",.75],["auto-scaling based on app metrics",.75],["حالتا استخدام (backends / microservices / startups)",.75]]}
+ ]}
+];
+
+/* ===================================================================== */
+const store={get(k,d){try{const v=localStorage.getItem("cce:"+k);return v===null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem("cce:"+k,JSON.stringify(v))}catch{}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>String(s).toLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim().replace(/^(a|an|the) /,"");
+const LET=["A","B","C","D"];
+const TYPE={tf:"صح / خطأ",mcq:"اختيار",fill:"أكمل الفراغ",essay:"مقالي"};
+const PTS={tf:1,mcq:1,fill:1.5,essay:3};
+LECS.forEach(L=>L.qs.forEach((q,i)=>{q.id=L.id+"-"+(i+1);q.lec=L}));
+const ALL=LECS.flatMap(L=>L.qs);
+const byId=Object.fromEntries(ALL.map(q=>[q.id,q]));
+
+/* theme shared with main site */
+const root=document.documentElement;
+(function(){let t;try{t=JSON.parse(localStorage.getItem("cc:theme"))}catch{}root.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})();
+document.getElementById("themeBtn").onclick=()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("cc:theme",JSON.stringify(root.dataset.theme))}catch{}};
+
+/* ---------- question rendering ---------- */
+function qHTML(q,n,ctx){
+  const nm=ctx+"-"+q.id;
+  let body="";
+  if(q.t==="tf") body=`<div class="choices">${["True","False"].map(v=>`<label class="choice" data-v="${v}"><input type="radio" name="${nm}" value="${v}">${v}</label>`).join("")}</div>`;
+  if(q.t==="mcq") body=`<div class="choices col">${q.o.map((o,j)=>`<label class="choice" data-v="${j}"><input type="radio" name="${nm}" value="${j}">${LET[j]}) ${esc(o)}</label>`).join("")}</div>`;
+  const stem=q.t==="fill"?esc(q.q).replace("____",'<input class="fill-in" type="text" autocomplete="off" spellcheck="false" aria-label="blank">'):esc(q.q);
+  if(q.t==="essay") body=`<textarea class="essay" placeholder="Write your answer in English…"></textarea>`;
+  const ansTxt=q.t==="tf"?(q.a?"True":"False"):q.t==="mcq"?LET[q.a]+") "+q.o[q.a]:q.t==="fill"?q.s:"";
+  const fb=q.t==="essay"
+    ?`<div class="fb"><div class="model">${esc(q.m)}</div><div style="font-weight:600">قيّم إجابتك (النقاط التي كتبتها):</div><ul class="keys">${q.k.map((k,j)=>`<li><input type="checkbox" data-k="${j}" id="${nm}-k${j}"><label for="${nm}-k${j}">${esc(k[0])}</label><span class="pts">${k[1]}</span></li>`).join("")}</ul><div>درجتك: <b class="en ess-score">0</b> / 3 · <a href="${q.lec.link}" target="_blank" rel="noopener">افتح الشرح في الملخص</a></div></div>`
+    :`<div class="fb"><span class="verdict"></span> الإجابة: <span class="ans">${esc(ansTxt)}</span><div>${q.w}</div><a href="${q.lec.link}" target="_blank" rel="noopener" style="font-size:.85rem;color:var(--ink-3)">افتح الشرح في الملخص</a></div>`;
+  return `<article class="q" data-id="${q.id}">
+    <div class="q-head"><span class="q-no">${n}.</span><span class="badge">${TYPE[q.t]}</span><span class="badge slide">${q.lec.file} · Slide ${q.sl}</span><span class="badge state"></span></div>
+    <div class="stem">${stem}</div>${body}
+    <div class="q-actions"><button class="btn primary" data-act="check">${q.t==="essay"?"اعرض الإجابة النموذجية":"تحقّق"}</button><button class="btn" data-act="clear">مسح</button></div>
+    ${fb}</article>`;
+}
+function checkQ(card,q){
+  if(q.t==="essay"){card.classList.add("checked");return null}
+  let ok=false;
+  card.querySelectorAll(".choice").forEach(c=>c.classList.remove("right","wrong"));
+  if(q.t==="tf"||q.t==="mcq"){
+    const r=card.querySelector("input[type=radio]:checked");
+    const right=q.t==="tf"?(q.a?"True":"False"):String(q.a);
+    ok=!!r&&r.value===right;
+    card.querySelector(`.choice[data-v="${right}"]`).classList.add("right");
+    if(r&&!ok) r.parentElement.classList.add("wrong");
+  } else {
+    const v=norm(card.querySelector(".fill-in").value);
+    ok=!!v&&q.a.some(a=>norm(a)===v);
+  }
+  card.classList.add("checked"); card.classList.toggle("ok",ok); card.classList.toggle("bad",!ok);
+  card.querySelector(".verdict").textContent=ok?"✓ صحيح":"✗ خطأ";
+  return ok;
+}
+function essayScore(card,q){let s=0;card.querySelectorAll(".keys input").forEach((x,j)=>{if(x.checked)s+=q.k[j][1]});card.querySelector(".ess-score").textContent=+s.toFixed(2);return s}
+function clearQ(card){
+  card.querySelectorAll("input[type=radio],input[type=checkbox]").forEach(x=>x.checked=false);
+  card.querySelectorAll(".fill-in,textarea").forEach(x=>x.value="");
+  card.querySelectorAll(".choice").forEach(c=>c.classList.remove("right","wrong"));
+  card.classList.remove("checked","ok","bad");
+  const ess=card.querySelector(".ess-score"); if(ess) ess.textContent="0";
+}
+
+/* ---------- panels ---------- */
+const TABS=[{id:"home",label:"الرئيسية",color:"#64748b"},...LECS.map(L=>({id:L.id,label:L.name,color:L.color})),{id:"paper",label:"ورقة عشوائية",color:"#b45309"}];
+const tabsEl=document.getElementById("tabs"), main=document.getElementById("main");
+tabsEl.innerHTML=TABS.map(t=>`<button class="tab" data-t="${t.id}" aria-selected="false"><span class="dot" style="background:${t.color}"></span>${t.label}</button>`).join("");
+
+function homeHTML(){
+  const count=t=>ALL.filter(q=>q.t===t).length;
+  return `<section class="panel" id="p-home">
+  <div class="hero"><h1>بنك أسئلة: 30 سؤالًا لكل محاضرة بأسلوب الدكتورة</h1>
+   <p>90 سؤالًا مأخوذة من جمل الشرائح نفسها، بنفس أنواع الاختبار: صح/خطأ، واختيار من متعدد، وأكمل الفراغ، ومقالي. لكل سؤال رقم الشريحة، والإجابة، وشرح بالعربي.</p>
+   <div class="scope"><b>نطاق المقرر:</b> المحاضرة ${L12} كاملة، والمحاضرة 3 كاملة، والمحاضرة 4 <b>من الشريحة 1 إلى 15 فقط</b>. ما بعد الشريحة 15 (Example Services Mapped وما بعدها) غير مقرر، ولا يوجد عنه أي سؤال هنا.</div>
+  </div>
+  <div class="grid">${LECS.map(L=>`<div class="card lec-card" style="--c:${L.color}" data-go="${L.id}"><div class="big">${L.short}</div><h3>${L.name}</h3><p>${L.desc}</p><div class="bar-wrap"><div class="bar-fill" data-prog="${L.id}"></div></div><div class="mini" data-progtxt="${L.id}"></div></div>`).join("")}
+   <div class="card lec-card" style="--c:#b45309" data-go="paper"><div class="big">10</div><h3>ورقة اختبار عشوائية</h3><p>ورقة بنفس هيكل الاختبار (2 صح/خطأ، و2 اختيار، و2 فراغ، ومقالي واحد) من المحاضرات التي تختارها، مع مؤقت ساعة وتصحيح من 10.</p></div>
+  </div>
+  <h2 class="sec">توزيع الأسئلة</h2>
+  <table class="t"><thead><tr><th>المحاضرة</th><th>صح / خطأ</th><th>اختيار</th><th>أكمل</th><th>مقالي</th><th>المجموع</th></tr></thead><tbody>
+   ${LECS.map(L=>`<tr><td>${L.name}</td>${["tf","mcq","fill","essay"].map(t=>`<td class="en">${L.qs.filter(q=>q.t===t).length}</td>`).join("")}<td class="en"><b>${L.qs.length}</b></td></tr>`).join("")}
+   <tr><th>المجموع</th>${["tf","mcq","fill","essay"].map(t=>`<th class="en">${count(t)}</th>`).join("")}<th class="en">${ALL.length}</th></tr>
+  </tbody></table>
+  <h2 class="sec">كيف تستخدمه</h2>
+  <div class="card"><ol style="margin:0;padding-inline-start:1.2rem">
+   <li>ابدأ بمحاضرة، وأجب عن السؤال قبل أن تضغط «تحقّق».</li>
+   <li>في الفراغات اكتب المصطلح الإنجليزي كما في الشريحة، لأن الدكتورة تنقل الجملة حرفيًا.</li>
+   <li>في المقالي اكتب إجابتك أولًا، ثم اعرض النموذجية وأشّر النقاط التي كتبتها (كل نقطة لها درجة).</li>
+   <li>استخدم فلتر «أخطائي فقط» لمراجعة ما أخطأت فيه، ثم جرّب «ورقة عشوائية» بالمؤقت.</li>
+   <li>زر «اطبع الورقة» يطبع أسئلة المحاضرة، ومعها الإجابات إن فعّلت «اعرض كل الإجابات».</li>
+  </ol></div>
+  </section>`;
+}
+function lecHTML(L){
+  return `<section class="panel" id="p-${L.id}" style="--acc:${L.color}">
+   <div class="hero"><h1>${L.name}: 30 سؤالًا</h1><p>${L.desc}</p>${L.id==="l4"?`<div class="scope"><b>تنبيه:</b> الأسئلة من الشرائح 1 إلى 15 فقط (حتى جدول Comparing IaaS / PaaS / SaaS). ما بعدها غير مقرر.</div>`:""}</div>
+   <div class="toolbar no-print" data-filters>
+     ${[["all","الكل"],["tf","صح / خطأ"],["mcq","اختيار"],["fill","أكمل"],["essay","مقالي"],["wrong","أخطائي فقط"]].map(([v,l],i)=>`<button class="chip" data-f="${v}" aria-pressed="${i===0}">${l}</button>`).join("")}
+     <span class="stat" data-stat></span>
+   </div>
+   <div class="toolbar no-print">
+     <button class="btn" data-act="showall">👁 اعرض كل الإجابات</button>
+     <button class="btn" data-act="resetall">↺ مسح كل إجاباتي</button>
+     <button class="btn" data-act="print">🖨 اطبع الورقة</button>
+   </div>
+   <div data-list>${L.qs.map((q,i)=>qHTML(q,i+1,"lec")).join("")}</div>
+  </section>`;
+}
+function paperShellHTML(){
+  return `<section class="panel" id="p-paper" style="--acc:#b45309">
+   <div class="hero"><h1>ورقة اختبار عشوائية من 10 درجات</h1><p>اختر المحاضرات، ثم اضغط «ورقة جديدة». كل ورقة تُسحب عشوائيًا من البنك بنفس هيكل اختبار الدكتورة.</p>
+    <div class="toolbar"><span>المحاضرات:</span><span class="lec-picks">${LECS.map(L=>`<button class="chip" data-pick="${L.id}" aria-pressed="true">${L.name}</button>`).join("")}</span></div>
+    <div class="toolbar"><button class="btn primary" data-act="new">🎲 ورقة جديدة</button><button class="btn" data-act="timer">⏱ ابدأ المؤقت</button><span class="timer" data-timer>60:00</span><button class="btn" data-act="grade">✔ صحّح الورقة</button><button class="btn" data-act="print">🖨 اطبع</button><span class="score" data-score></span></div>
+   </div>
+   <div data-paper></div>
+  </section>`;
+}
+main.innerHTML=homeHTML()+LECS.map(lecHTML).join("")+paperShellHTML();
+
+function show(id){
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===id));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id==="p-"+id));
+  history.replaceState(null,"","#"+id); store.set("tab",id); scrollTo({top:0});
+  if(id==="home") refreshProgress();
+}
+tabsEl.onclick=e=>{const b=e.target.closest(".tab");if(b)show(b.dataset.t)};
+document.querySelectorAll("[data-go]").forEach(c=>c.onclick=()=>show(c.dataset.go));
+document.querySelector(".brand").onclick=e=>{e.preventDefault();show("home")};
+
+/* ---------- lecture behaviour + persistence ---------- */
+const results=store.get("res",{}); // id -> 1 (ok) / 0 (wrong) / essay score
+const answers=store.get("ans",{});
+function saveCard(card){
+  const id=card.dataset.id, r=card.querySelector("input[type=radio]:checked"), f=card.querySelector(".fill-in"), t=card.querySelector("textarea");
+  answers[id]={v:r?r.value:f?f.value:t?t.value:"",k:[...card.querySelectorAll(".keys input")].map(x=>x.checked)};
+  store.set("ans",answers);
+}
+function setState(card,q){
+  const b=card.querySelector(".state"), r=results[q.id];
+  b.className="badge state"; b.textContent="";
+  if(r==null) return;
+  if(q.t==="essay"){b.textContent=r+" / 3";b.classList.add(r>=2.25?"done-ok":"done-bad")}
+  else {b.textContent=r?"✓ صحيح":"✗ خطأ";b.classList.add(r?"done-ok":"done-bad")}
+}
+function updateStat(L){
+  const P=document.getElementById("p-"+L.id), done=L.qs.filter(q=>results[q.id]!=null), ok=done.filter(q=>q.t==="essay"?results[q.id]>=2.25:results[q.id]===1);
+  P.querySelector("[data-stat]").innerHTML=`أُجيب: <span class="en">${done.length}</span>/30 · صحيح: <span class="en">${ok.length}</span>`;
+}
+function refreshProgress(){
+  LECS.forEach(L=>{const done=L.qs.filter(q=>results[q.id]!=null).length, ok=L.qs.filter(q=>q.t==="essay"?results[q.id]>=2.25:results[q.id]===1).length;
+    const bar=document.querySelector(`[data-prog="${L.id}"]`); if(bar) bar.style.width=(done/30*100)+"%";
+    const tx=document.querySelector(`[data-progtxt="${L.id}"]`); if(tx) tx.textContent=done?`أُجيب ${done}/30 · صحيح ${ok}`:"لم تبدأ بعد";});
+}
+LECS.forEach(L=>{
+  const P=document.getElementById("p-"+L.id);
+  P.querySelectorAll(".q").forEach(card=>{
+    const q=byId[card.dataset.id], a=answers[q.id];
+    if(a){const r=card.querySelector(`input[type=radio][value="${a.v}"]`);if(r)r.checked=true;const f=card.querySelector(".fill-in");if(f)f.value=a.v;const t=card.querySelector("textarea");if(t)t.value=a.v;(a.k||[]).forEach((c,j)=>{const x=card.querySelectorAll(".keys input")[j];if(x)x.checked=c})}
+    if(results[q.id]!=null){checkQ(card,q); if(q.t==="essay") essayScore(card,q)}
+    setState(card,q);
+    card.addEventListener("input",()=>saveCard(card));
+    card.addEventListener("change",e=>{if(e.target.matches(".keys input")){results[q.id]=essayScore(card,q);store.set("res",results);setState(card,q);updateStat(L);saveCard(card)}});
+    card.querySelector('[data-act="check"]').onclick=()=>{const ok=checkQ(card,q); if(q.t==="essay"){results[q.id]=essayScore(card,q)} else results[q.id]=ok?1:0; store.set("res",results); setState(card,q); updateStat(L); saveCard(card)};
+    card.querySelector('[data-act="clear"]').onclick=()=>{clearQ(card);delete results[q.id];delete answers[q.id];store.set("res",results);store.set("ans",answers);setState(card,q);updateStat(L)};
+    card.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".fill-in"))card.querySelector('[data-act="check"]').click()});
+  });
+  const chips=P.querySelectorAll("[data-filters] .chip");
+  chips.forEach(ch=>ch.onclick=()=>{chips.forEach(c=>c.setAttribute("aria-pressed",c===ch));const f=ch.dataset.f;
+    P.querySelectorAll(".q").forEach(card=>{const q=byId[card.dataset.id];let vis=f==="all"||q.t===f;if(f==="wrong")vis=results[q.id]!=null&&(q.t==="essay"?results[q.id]<2.25:results[q.id]===0);card.style.display=vis?"":"none"})});
+  P.querySelector('[data-act="showall"]').onclick=e=>{P.classList.toggle("show-all");e.target.textContent=P.classList.contains("show-all")?"🙈 أخفِ الإجابات":"👁 اعرض كل الإجابات"};
+  P.querySelector('[data-act="resetall"]').onclick=()=>{P.querySelectorAll(".q").forEach(card=>{clearQ(card);const q=byId[card.dataset.id];delete results[q.id];delete answers[q.id];setState(card,q)});store.set("res",results);store.set("ans",answers);updateStat(L)};
+  P.querySelector('[data-act="print"]').onclick=()=>print();
+  updateStat(L);
+});
+
+/* ---------- random paper ---------- */
+(function(){
+  const P=document.getElementById("p-paper"), box=P.querySelector("[data-paper]"), scoreEl=P.querySelector("[data-score]"), tEl=P.querySelector("[data-timer]");
+  let paper=[], tId=null, left=3600;
+  P.querySelectorAll("[data-pick]").forEach(c=>c.onclick=()=>{c.setAttribute("aria-pressed",c.getAttribute("aria-pressed")!=="true");if(![...P.querySelectorAll("[data-pick]")].some(x=>x.getAttribute("aria-pressed")==="true"))c.setAttribute("aria-pressed","true")});
+  const pickN=(arr,n)=>{const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)};
+  function build(ids){
+    paper=ids.map(id=>byId[id]).filter(Boolean);
+    const sec=(t,title,marks)=>{const qs=paper.filter(q=>q.t===t);return `<div class="p-sec"><h4><span>${title}</span><span>${marks}</span></h4>${qs.map((q,i)=>qHTML(q,i+1,"paper")).join("")}</div>`};
+    const lecNames=[...new Set(paper.map(q=>q.lec.name))].join(" · ");
+    box.innerHTML=`<div class="paper"><div class="p-head"><b>اختبار تجريبي — الحوسبة السحابية</b>${lecNames}</div>
+      <div class="p-instr">مستعينًا بالله أجب عن الآتي مراعيًا أن مدة الاختبار ساعة واحدة فقط</div>
+      ${sec("tf","Q1) True / False","2")}${sec("mcq","Q2) Multiple Choice","2")}${sec("fill","Q3) Fill in the Blanks","3")}${sec("essay","Q4) Essay","3")}</div>`;
+    box.querySelectorAll(".q-actions").forEach(a=>a.remove());
+    scoreEl.classList.remove("show"); store.set("paper",ids);
+    box.querySelectorAll(".keys input").forEach(x=>x.addEventListener("change",()=>{if(scoreEl.classList.contains("show"))grade()}));
+  }
+  function newPaper(){
+    const lecs=[...P.querySelectorAll("[data-pick]")].filter(c=>c.getAttribute("aria-pressed")==="true").map(c=>c.dataset.pick);
+    const pool=ALL.filter(q=>lecs.includes(q.lec.id));
+    const ids=[...pickN(pool.filter(q=>q.t==="tf"),2),...pickN(pool.filter(q=>q.t==="mcq"),2),...pickN(pool.filter(q=>q.t==="fill"),2),...pickN(pool.filter(q=>q.t==="essay"),1)].map(q=>q.id);
+    build(ids); stopT(); left=3600; tEl.textContent="60:00";
+  }
+  function grade(){
+    let s=0;
+    box.querySelectorAll(".q").forEach(card=>{const q=byId[card.dataset.id];const ok=checkQ(card,q);if(q.t==="essay")s+=essayScore(card,q);else if(ok)s+=PTS[q.t]});
+    scoreEl.textContent=`الدرجة: ${+s.toFixed(2)} / 10`; scoreEl.classList.add("show"); stopT();
+  }
+  const fmt=x=>String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0");
+  function stopT(){clearInterval(tId);tId=null;P.querySelector('[data-act="timer"]').textContent="⏱ ابدأ المؤقت"}
+  P.querySelector(".hero").addEventListener("click",e=>{const a=e.target.closest("[data-act]")?.dataset.act;
+    if(a==="new")newPaper(); if(a==="grade")grade(); if(a==="print")print();
+    if(a==="timer"){if(tId){stopT();return}P.querySelector('[data-act="timer"]').textContent="⏸ أوقف";tId=setInterval(()=>{left--;tEl.textContent=fmt(Math.max(left,0));if(left<=0){stopT();grade()}},1000)}});
+  const saved=store.get("paper",null); if(saved&&saved.length===7&&saved.every(id=>byId[id])) build(saved); else newPaper();
+})();
+
+const start=(location.hash||"").slice(1)||store.get("tab","home");
+show(TABS.some(t=>t.id===start)?start:"home");
+</script>
+</body>
+</html>

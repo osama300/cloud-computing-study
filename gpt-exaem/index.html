@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أوراق الحوسبة السحابية • ١٢٠ سؤالًا</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e42;--teal:#086252;--line:#c8d3d0;--paper:#fffefa}
+body{margin:auto;max-width:1070px;padding:0 clamp(14px,4vw,48px) 60px;background:#f4f4ed;color:var(--ink);font:16px/1.7 "Geeza Pro",Tahoma,sans-serif}
+header,.bar,.meter,.section{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:22px 0 14px;border-bottom:2px solid var(--ink);font-weight:bold}
+.brand{font:700 12px Verdana;letter-spacing:1.6px}
+a{color:var(--teal)}header svg{vertical-align:middle;margin-left:8px}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.35;margin:26px 0 8px}
+p{margin:0 0 12px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);margin:24px 0 0}
+button,select{cursor:pointer;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:5px;padding:6px 12px}
+button:hover,select:hover,label:hover{background:#e3eee9}
+nav button{border-radius:0;text-align:right;padding:12px 14px;border-width:1px 0 3px;font-weight:bold}
+nav span{display:block;font-size:14px;font-weight:400}
+button[aria-pressed=true],.primary{background:var(--teal);color:white;border-color:var(--teal)}
+.primary:hover{background:#064c41}
+.bar,.meter{padding:12px 0;gap:8px}
+.bar{border-bottom:1px solid var(--line)}
+.bar select{margin-left:auto;background:var(--paper)}
+progress{flex:1;min-width:55px;max-width:220px;height:10px;accent-color:var(--teal)}
+#result{color:var(--teal);font-weight:bold}
+.sheet{background:var(--paper);border:1px solid var(--line);padding:clamp(14px,4vw,42px);font:19px/1.5 Georgia,serif}
+.section{border-bottom:2px solid var(--ink);padding-bottom:8px;margin:26px 0 0;font-size:23px}
+.section:first-child{margin-top:0}
+small,.ref{font:600 12px/1.5 Verdana;color:var(--teal)}
+article{border-bottom:1px solid #dfe5df;padding:19px 0}
+.q{display:grid;grid-template-columns:32px 1fr}
+.num{font:bold 14px/2 Verdana;color:var(--teal)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin:9px 0 0 32px}
+.tf{display:flex;gap:24px}
+label{cursor:pointer;padding:4px;display:flex;align-items:baseline;gap:6px;font-size:17px}
+input{accent-color:var(--teal)}
+input[type=text],textarea{display:block;font:inherit;width:calc(100% - 32px);margin:12px 0 0 32px;border:0;border-bottom:1px solid #758f8d;padding:5px 8px;color:inherit;background:#f2f6f1}
+textarea{resize:vertical;min-height:120px}
+.actions{margin:9px 0 0;text-align:right}
+.actions button{font:14px Tahoma,sans-serif;color:var(--teal);border:0;text-decoration:underline;text-underline-offset:4px}
+.key{padding:14px;background:#e6f3eb;margin:8px 0 0;overflow-wrap:anywhere}
+.key p{margin:6px 0}
+.ar,.status{font:16px/1.7 Tahoma,sans-serif}
+.status{color:var(--teal);font-weight:bold}
+.miss{background:#fff0df}.miss .status{color:#87460e}
+footer{padding-top:16px;font-size:14px}
+.printhead,.lines{display:none}
+@media(max-width:680px){nav{grid-template-columns:1fr 1fr}nav button{padding:9px}body{font-size:15px}.sheet{font-size:17px}.opts:not(.tf){grid-template-columns:1fr}label{font-size:16px}.section{font-size:19px}.bar{justify-content:start}.bar select{width:100%}.meter{font-size:14px}button{padding:6px 9px}header{font-size:14px}.brand{font-size:10px}.q{grid-template-columns:26px 1fr}}
+@page{size:A4;margin:15mm 16mm}
+@media print{
+body{padding:0;background:white;max-width:none}body>*:not(main){display:none}
+.sheet{border:0;padding:0;font:12pt/1.35 Georgia,serif}
+.sheet+.sheet,.section:not(:first-of-type){break-before:page}
+.printhead{display:block;font:700 10pt Verdana;margin-bottom:8mm;border-bottom:1px solid;padding-bottom:3mm}
+.section{font-size:16pt;margin:0 0 3mm;break-after:avoid}
+article{break-inside:avoid;padding:3mm 0}
+label{font-size:10.5pt;padding:0}.opts{margin-top:2mm;gap:1mm 4mm;grid-template-columns:1fr 1fr!important}
+.actions,.status,input,textarea,.key,.ref{display:none!important}
+.lines{display:block;height:35mm;margin-left:32px;background:repeating-linear-gradient(transparent 0 8mm,#ccc 8mm 8.2mm);print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.withkey .key,.withkey .ref{display:block!important}
+.withkey .lines,.withkey .opts{display:none}
+.withkey .section{break-before:auto; margin:4mm 0 1mm}
+.withkey .key{background:none;margin:0 0 0 32px;padding:0}.withkey .key p{margin:1mm 0;font-size:11pt}.withkey .ar{font-size:10pt}.withkey article{padding:2mm 0}.withkey .ref{font-size:9pt}
+}
+</style>
+<header><div><svg width="35" height="25" viewBox="0 0 38 25" fill="none" stroke="#086252" stroke-width="2.5"><path d="M8 21a6 6 0 1 1 1-12 10 10 0 0 1 19 1 6 6 0 1 1 1 11Z"/><path d="m13 14 4 4 8-9"/></svg>الحوسبة السحابية</div><div class="brand" dir="ltr">CLOUD COMPUTING / 120</div></header>
+<h1>أوراق التدريب للنصفي</h1>
+<p>٣٠ سؤالًا لكل ورقة على نمط A وB. المحاضرات الثلاث الأولى كاملة، والرابعة حتى الصفحة ١٥ شاملة.</p>
+<nav aria-label="اختر المحاضرة"></nav>
+<div class="bar"><select aria-label="نوع السؤال" id="filter"><option value="-1">كل الأسئلة (30)</option><option value="0">صح وخطأ (8)</option><option value="1">اختيار (9)</option><option value="2">أكمل (9)</option><option value="3">مقالي (4)</option></select>
+<button id="grade" class="primary">تصحيح الورقة</button><button id="review">عرض الحلول</button><button id="reset">إعادة</button></div>
+<div class="meter"><span id="count"></span><progress max="30" value="0"></progress><span id="result" aria-live="polite"></span></div>
+<main></main>
+<footer><div class="bar"><b>نسخ PDF للطباعة</b><a href="questions.pdf">الأوراق الأربع بلا حلول</a><a href="answers.pdf">مفتاح الإجابات والشرح</a></div><div class="bar"><b>طباعة الورقة كاملة</b><button onclick="paper(false)">أسئلة فقط</button><button onclick="paper(true)">مع الحلول</button><button onclick="paper(false,true)">كل المحاضرات</button></div>
+<p>وردت المحاضرتان ١ و٢ في ملف واحد. قُسّم الملف للتدريب بعد الصفحة ١٢. أرقام الصفحات في الحلول تتبع ملفات المحاضرات الأصلية. الأسئلة تدريبية، والتصحيح الآلي يشمل ٢٦ سؤالًا لكل ورقة. قارن إجابات المقالي الأربع بالنموذج بنفسك.</p>
+<span id="save">تُحفظ إجاباتك في هذا المتصفح.</span></footer>
+<script src="bank.js"></script>
+<script>
+const $=q=>document.querySelector(q), names=['أساسيات السحابة','التقنيات والأمان','المعمارية والنشر','نماذج الخدمة'],ranges=['1–12','13–24','1–25','1–15'], titles=['True / False','Multiple Choice','Fill in the Blanks','Short Answer'],letters='ABCD'
+const bank=raw.map((text,l)=>text.split('\n').map((line,i)=>{
+ let [page,q,key,ar]=line.split('|'),type=i<8?0:i<17?1:i<26?2:3,opts=[]
+ if(type===0)opts=['True','False']
+ if(type===1){opts=key.split(';');key=opts.shift();opts.splice(([2,0,3,1,1,3,0,2,1][i-8]+l)%4,0,key)}
+ const accept=type===2?(key.startsWith('CI/CD')?['CI/CD','CI CD','CICD']:key.split('/')):[key]
+ return {page,q,ar,opts,type,accept,i,key:accept[0]}
+}))
+const norm=x=>x.toLowerCase().replace(/[^a-z0-9]/g,'')
+const esc=x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const correct=(q,v)=>q.accept.some(a=>norm(a)===norm(v))
+let current=Math.max(0,['#1','#2','#3','#4'].indexOf(location.hash)),data=bank.map(()=>Array(30).fill('')),graded=[false,false,false,false],opened=bank.map(()=>new Set()),printing=false
+const storage='cloud.gpt.120.v1'
+try{const d=JSON.parse(localStorage.getItem(storage));if(d?.length===4&&d.every(r=>Array.isArray(r)&&r.length===30&&r.every(x=>typeof x==='string')))data=d}catch{$('#save').textContent='تبقى الإجابات حتى إغلاق الصفحة.'}
+function save(){try{localStorage.setItem(storage,JSON.stringify(data))}catch{$('#save').textContent='تبقى الإجابات حتى إغلاق الصفحة.'}}
+function stats(){
+ const v=data[current]
+ $('#count').textContent='أجبت عن '+v.filter(x=>x.trim()).length+' من 30'
+ $('progress').value=v.filter(x=>x.trim()).length
+ $('#result').textContent=graded[current]?'الصحيح '+bank[current].filter(q=>q.type!==3&&correct(q,v[q.i])).length+' من 26 · المقالي ذاتي':''
+ $('#review').textContent=opened[current].size===30?'إخفاء الحلول':'عرض الحلول'
+}
+function sheet(l,printMode=false){
+ let html='<div class="sheet" lang="en" dir="ltr"><div class="printhead">CLOUD COMPUTING &nbsp; / &nbsp; WORKSHEET 0'+(l+1)+' &nbsp; · &nbsp; Lec '+(l<2?'1+2':l+1)+' &nbsp; · &nbsp; pp. '+ranges[l]+'</div>',prev=-1
+ for(const x of bank[l]){
+ const {i,q,type,opts,key,page,ar}=x,v=printMode?'':data[l][i],reveal=printMode||opened[l].has(i),mark=graded[l]&&type!==3&& !printMode
+ if(!printMode && +$('#filter').value>=0 && +$('#filter').value!==type)continue
+ if(prev!==type){html+='<h2 class="section">'+titles[type]+'<small>0'+(l+1)+' / '+letters[type]+'</small></h2>';prev=type}
+ let input=opts.length?'<div class="opts '+(type?'':'tf')+'">'+opts.map((a,j)=>'<label><input type="radio" name="q'+l+'-'+i+'" value="'+esc(a)+'" '+(v===a?'checked':'')+'><span>'+(type?letters[j]+') ':'')+esc(a)+'</span></label>').join('')+'</div>':type===2?'<input type="text" aria-label="Blank '+(i+1)+'" autocomplete="off" value="'+esc(v)+'">':'<textarea aria-label="Answer '+(i+1)+'">'+esc(v)+'</textarea><div class="lines"></div>'
+ html+='<article data-i="'+i+'"><div class="q"><span class="num">'+String(i+1).padStart(2,'0')+'</span><span>'+esc(q).replace('_____','_______________')+'</span></div>'+input+'<div class="actions" dir="rtl"><button aria-expanded="'+reveal+'">'+(reveal?'إخفاء الإجابة':type===3?'الإجابة المقالية الجاهزة':'عرض الإجابة')+'</button></div><div class="key '+(mark&&!correct(x,v)?'miss':'')+'" '+(reveal?'':'hidden')+'><div class="status" dir="rtl">'+(mark?(correct(x,v)?'صحيح':v.trim()?'راجع إجابتك':'لم تُجب'):'')+'</div><small class="ref">Lec '+(l<2?'1+2':l+1)+' · p. '+page+'</small><p>'+(type===1?letters[opts.indexOf(key)]+') ':'')+esc(key)+'</p><div dir="rtl" lang="ar" class="ar">'+ar+'</div></div></article>'
+ }
+ return html+'</div>'
+}
+function draw(){
+ $('nav').innerHTML=names.map((n,l)=>'<button aria-pressed="'+(l===current)+'" data-l="'+l+'">'+(l+1)+' · '+n+'<span>ص <bdi>'+ranges[l]+'</bdi></span></button>').join('')
+ $('main').innerHTML=sheet(current);stats()
+}
+function switchTo(l){current=l;$('#filter').value='-1';draw()}
+$('nav').onclick=e=>{let b=e.target.closest('button');if(b){location.hash=+b.dataset.l+1;switchTo(+b.dataset.l)}}
+window.onhashchange=()=>{let n=Number(location.hash.slice(1));if([1,2,3,4].includes(n)&&current!==n-1)switchTo(n-1)}
+$('#filter').onchange=draw
+$('main').oninput=e=>{
+ const a=e.target.closest('article'),i=+a.dataset.i,v=e.target.value,x=bank[current][i]
+ data[current][i]=v
+ if(graded[current]&&i<26){a.querySelector('.key').classList.toggle('miss',!correct(x,v));a.querySelector('.status').textContent=correct(x,v)?'صحيح':v.trim()?'راجع إجابتك':'لم تُجب'}
+ stats();save()
+}
+$('main').onclick=e=>{
+ if(!e.target.matches('button'))return
+ let a=e.target.closest('article'),i=+a.dataset.i,s=opened[current],key=a.querySelector('.key')
+ if(s.has(i))s.delete(i);else s.add(i)
+ key.hidden=!s.has(i);e.target.setAttribute('aria-expanded',!key.hidden);e.target.textContent=key.hidden?(i>=26?'الإجابة المقالية الجاهزة':'عرض الإجابة'):'إخفاء الإجابة';stats()
+}
+function reveal(all){opened[current]=new Set(all?bank[current].map(x=>x.i):[]);draw()}
+$('#grade').onclick=()=>{graded[current]=true;reveal(true)}
+$('#review').onclick=()=>reveal(opened[current].size!==30)
+$('#reset').onclick=()=>{if(confirm('مسح إجابات هذه الورقة وحدها؟')){data[current].fill('');graded[current]=false;save();reveal(false)}}
+function prepare(keys,all){
+ printing=true;document.body.classList.toggle('withkey',keys)
+ $('main').innerHTML=(all?[0,1,2,3]:[current]).map(l=>sheet(l,true)).join('')
+}
+function paper(keys,all=false){prepare(keys,all);window.print()}
+onbeforeprint=()=>{if(!printing)prepare(false,false)}
+onafterprint=()=>{printing=false;document.body.classList.remove('withkey');draw()}
+draw()
+const exportMode=new URLSearchParams(location.search).get('print')
+if(exportMode)prepare(exportMode==='answers',true)
+</script></html>

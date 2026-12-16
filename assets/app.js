@@ -9,6 +9,7 @@
     { href: "flashcards.html", label: "البطاقات", key: "f" },
     { href: "cheatsheet.html", label: "ورقة المراجعة", key: "cs" },
     { href: "exams.html", label: "نماذج الاختبار", key: "ex" },
+    { href: "claude-exam/index.html", label: "بنك 90 سؤالًا", key: "bank" },
   ];
   const store = {
     get(k, d) { try { const v = localStorage.getItem("cc:" + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
